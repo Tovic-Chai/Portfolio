@@ -1,6 +1,6 @@
 ---
 id: ucwit-2026
-title: UCWIT2026 논문 발표
+title: UCWIT2026 — MIDI 음표와 페달을 이용한 양손 3D 피아노 연주 모션 생성
 subtitle: 제19회 유비쿼터스 및 웹정보기술 학술심포지움
 category: research
 tags:
@@ -12,36 +12,36 @@ period:
   end: 2026-11-27
   dateSource: web
 stages:
-  - note: ""
-    name: 논문 제출
+  - name: 논문 제출
     start: ""
     end: 2026-11-19
-  - note: ""
-    name: 사전등록
+    note: ""
+  - name: 사전등록
     start: 2026-11-25
     end: ""
-  - note: ""
-    name: 학술대회 (경북대)
+    note: ""
+  - name: 포스터 발표 (P-22)
     start: 2026-11-27
-    end: 2026-11-28
+    end: ""
+    note: 16:30~17:30, 경북대 크리에이티브파크
 organization: 한국정보과학회 영남지부 · 경북대
 status: done
 featured: false
 visibility: public
 result:
-  summary: 1차 통과, 2026-11-27 발표
+  summary: 1차 통과, 포스터 발표 (P-22)
   rank: null
   total: null
   award: ""
 skills: []
 record:
   when: ""
-  what: 학부연구생으로 논문 투고
+  what: 학부연구생으로 논문 투고. MIDI 음표와 페달 정보로 양손 3D 피아노 연주 모션 생성
   why: ""
   myRole: ""
   difficulty: ""
   solution: ""
-  outcome: 1차 통과, 11월 27일 발표
+  outcome: 1차 통과, 11월 27일 포스터 발표
   learned: ""
   extra: ""
 media: []
@@ -50,5 +50,9 @@ sources:
   - label: UCWIT2026
     url: https://ucwit2026.knu.ac.kr
     note: 일정 출처
+  - label: UCWIT2026 프로그램
+    url: https://ucwit2026.knu.ac.kr/program.html
+    note: 논문 제목·발표 번호
 updated: 2026-12-05
+team: 공저자 (제2저자), 학부연구생
 ---

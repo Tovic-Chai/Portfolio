@@ -51,6 +51,7 @@
   --block: #2d4a37; /* 색 블록 섹션 배경 */
   --block-fg: #f3ecdd;
   --cat: #e8572a;
+  --cat-ink: #f3ecdd; /* 강조색 위 글자색 */
   color-scheme: light;
 }
 
@@ -68,7 +69,7 @@
 /* 카테고리별 강조색 */
 [data-cat='competition'] { --cat: #e8572a; }
 [data-cat='research'] { --cat: #2e6fc0; }
-[data-cat='project'] { --cat: #f4b323; }
+[data-cat='project'] { --cat: #f4b323; --cat-ink: #1a1a17; }
 [data-cat='study'], [data-cat='assignment'], [data-cat='reading'] { --cat: #2d4a37; }
 [data-cat='travel'] { --cat: #16336e; }
 [data-cat='special'] { --cat: #e8572a; }
@@ -76,7 +77,8 @@
 :root[data-theme='dark'] [data-cat='research'] { --cat: #6fa4ea; }
 :root[data-theme='dark'] [data-cat='travel'] { --cat: #8fb4ec; }
 :root[data-theme='dark'] :is([data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat: #8fbf9d; }
-:root[data-theme='dark'] [data-cat='activity'] { --cat: #efe7d6; }
+:root[data-theme='dark'] [data-cat='activity'] { --cat: #efe7d6; --cat-ink: #1a1a17; }
+:root[data-theme='dark'] :is([data-cat='research'], [data-cat='travel'], [data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat-ink: #1a1a17; }
 
 @layer base {
   html {

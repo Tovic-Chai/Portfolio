@@ -10,3 +10,6 @@ timeline:
   end: "2027-02"
 # 비어 있는 기록 양식 칸을 "미작성"으로 표시 (false = 숨김)
 showEmptySlots: true
+# 메인 페이지 "주요 성과"에 보여줄 대표 경험 수 (대표 경험 중 프로젝트·여행 제외, 최신순)
+home:
+  highlights: 6

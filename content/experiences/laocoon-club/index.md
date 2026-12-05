@@ -32,8 +32,8 @@ record:
   difficulty: ""
   solution: ""
   outcome: "CIGN-mini 실험: 원본 100%, 진폭 파괴 100%, 위상 파괴 50.8%"
-  learned: ""
-  extra: "발표 후 정정 메모: OpenAI 복소수 신경망 연구 언급은 오류, RoPE·PoPE 존재"
+  learned: 발표 때 OpenAI 복소수 신경망 연구를 언급했으나 실제로는 복소수를 활용한 연구였음 (RoPE, PoPE)
+  extra: ""
 media: []
 links: []
 updated: 2026-12-05

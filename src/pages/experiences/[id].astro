@@ -52,7 +52,7 @@ const meta = [
   <!-- 머리 -->
   <section class="relative overflow-hidden border-b border-line">
     <div class="absolute inset-y-0 left-0 w-2 bg-[var(--cat)]" aria-hidden="true"></div>
-    <div class="wrap py-14 md:py-20">
+    <div class="wrap py-10 md:py-14">
       <nav class="mb-6 flex items-center gap-2 text-sm text-muted" aria-label="위치">
         <a href={url('/archive/')} class="hover:text-flame">아카이브</a>
         <span aria-hidden="true">/</span>
@@ -64,7 +64,7 @@ const meta = [
           {subTitle && <p class="mt-4 max-w-[40rem] text-xl text-muted">{subTitle}</p>}
           {e.subtitle && <p class="mt-3 text-lg"><Star class="mr-1 inline size-4 text-[var(--cat)]" />{e.subtitle}</p>}
           <div class="mt-6 flex flex-wrap gap-2">
-            {e.tags.map((t) => <a href={url(`/search/?tag=${encodeURIComponent(t)}`)} class="chip chip-outline hover:bg-[var(--cat)] hover:text-paper">#{t}</a>)}
+            {e.tags.map((t) => <a href={url(`/search/?tag=${encodeURIComponent(t)}`)} class="chip chip-outline hover:bg-[var(--cat)] hover:text-[var(--cat-ink)]">#{t}</a>)}
           </div>
         </div>
         {
@@ -120,7 +120,7 @@ const meta = [
         e.links.length > 0 && (
           <div class="mt-8 flex flex-col items-start gap-2">
             {e.links.map((l) => (
-              <a href={l.url} class="chip bg-[var(--cat)]! text-paper!" rel="noopener">{l.label}</a>
+              <a href={l.url} class="chip bg-[var(--cat)]! text-[var(--cat-ink)]!" rel="noopener">{l.label}</a>
             ))}
           </div>
         )

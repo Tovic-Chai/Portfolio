@@ -2,11 +2,14 @@
   "AI": [
     "ksc-2026-mind-not-node",
     "ai-on-creator-2026",
+    "ai-on-innovator-2026",
     "kisti-koaltq-2026",
     "oibc-2026",
     "ceo-club",
+    "arc-prize-2026",
     "scpc-2026-ai-harness",
     "nypc-2026",
+    "etri-human-understanding-2026",
     "kcc-2026-cign",
     "dacon-structure-stability"
   ],
@@ -39,9 +42,36 @@
     "ai-on-creator-2026",
     "dacon-web-minigame"
   ],
+  "시계열 예측": [
+    "ai-on-creator-2026",
+    "oibc-2026"
+  ],
+  "Leaflet": [
+    "ai-on-creator-2026"
+  ],
+  "아이디어톤": [
+    "adsa-ideathon-2026"
+  ],
+  "발표": [
+    "adsa-ideathon-2026",
+    "laocoon-club"
+  ],
+  "팀 프로젝트": [
+    "adsa-ideathon-2026",
+    "kisti-koaltq-2026"
+  ],
   "학부연구생": [
     "ucwit-2026",
     "undergrad-researcher"
+  ],
+  "데이터 분석": [
+    "ai-on-innovator-2026"
+  ],
+  "임베딩": [
+    "ai-on-innovator-2026"
+  ],
+  "공공 안전": [
+    "ai-on-innovator-2026"
   ],
   "VLM": [
     "kisti-koaltq-2026"
@@ -54,13 +84,6 @@
   "웹 접근성": [
     "kisti-koaltq-2026"
   ],
-  "팀 프로젝트": [
-    "kisti-koaltq-2026",
-    "adsa-ideathon-2026"
-  ],
-  "시계열 예측": [
-    "oibc-2026"
-  ],
   "에너지": [
     "oibc-2026"
   ],
@@ -69,18 +92,22 @@
     "ceo-club",
     "developer-club"
   ],
-  "발표": [
-    "laocoon-club",
-    "adsa-ideathon-2026"
-  ],
   "복소수 신경망": [
     "laocoon-club",
+    "complex-handwriting",
     "kcc-2026-cign"
   ],
   "양자컴퓨팅": [
     "laocoon-club"
   ],
+  "손글씨": [
+    "complex-handwriting"
+  ],
+  "생성 모델": [
+    "complex-handwriting"
+  ],
   "연구": [
+    "complex-handwriting",
     "undergrad-researcher",
     "pianohand"
   ],
@@ -97,7 +124,14 @@
     "pianohand",
     "scpc-2026-ai-harness"
   ],
+  "추론": [
+    "arc-prize-2026"
+  ],
+  "Kaggle": [
+    "arc-prize-2026"
+  ],
   "AI 에이전트": [
+    "arc-prize-2026",
     "scpc-2026-ai-harness"
   ],
   "하네스": [
@@ -114,6 +148,25 @@
   ],
   "넥슨": [
     "nypc-2026"
+  ],
+  "Java": [
+    "java-final-practice"
+  ],
+  "수업": [
+    "java-final-practice",
+    "c-hanoi"
+  ],
+  "실습": [
+    "java-final-practice"
+  ],
+  "라이프로그": [
+    "etri-human-understanding-2026"
+  ],
+  "시계열": [
+    "etri-human-understanding-2026"
+  ],
+  "헬스케어": [
+    "etri-human-understanding-2026"
   ],
   "게임": [
     "dacon-web-minigame",
@@ -135,8 +188,15 @@
   "물리 추론": [
     "dacon-structure-stability"
   ],
-  "아이디어톤": [
-    "adsa-ideathon-2026"
+  "앱": [
+    "fridge-tidy-up",
+    "dakku"
+  ],
+  "기획": [
+    "fridge-tidy-up"
+  ],
+  "MVP": [
+    "fridge-tidy-up"
   ],
   "해외": [
     "fukuoka-2025"
@@ -151,6 +211,27 @@
     "fukuoka-2025",
     "lg-discovery-tour"
   ],
+  "C": [
+    "c-hanoi"
+  ],
+  "재귀": [
+    "c-hanoi"
+  ],
+  "알고리즘": [
+    "c-hanoi"
+  ],
+  "고교": [
+    "highschool-smartfarm"
+  ],
+  "아두이노": [
+    "highschool-smartfarm"
+  ],
+  "IoT": [
+    "highschool-smartfarm"
+  ],
+  "하드웨어": [
+    "highschool-smartfarm"
+  ],
   "Unity": [
     "jangwang-game"
   ],
@@ -159,9 +240,6 @@
   ],
   "픽셀 아트": [
     "jangwang-game"
-  ],
-  "앱": [
-    "dakku"
   ],
   "Flutter": [
     "dakku"

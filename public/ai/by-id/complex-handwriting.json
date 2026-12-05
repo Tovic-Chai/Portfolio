@@ -1,0 +1,39 @@
+{
+  "id": "complex-handwriting",
+  "title": "복소수 신경망 기반 한글 손글씨 생성",
+  "category": "research",
+  "tags": [
+    "복소수 신경망",
+    "손글씨",
+    "생성 모델",
+    "연구"
+  ],
+  "period": {
+    "start": "2026-10",
+    "end": "",
+    "dateSource": "notion"
+  },
+  "status": "planned",
+  "featured": false,
+  "skills": [],
+  "record": {
+    "what": "복소수 신경망으로 개인 한글 손글씨를 생성하는 연구 설계",
+    "extra": "데이터 수집 계획: 태블릿 10문장 + A4 10문장\nDAKKU 손글씨 폰트(complex-font)와 연결"
+  },
+  "links": [],
+  "media": [],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-05",
+    "basedOn": [
+      "record",
+      "result"
+    ],
+    "inferredSkills": [
+      "연구 설계"
+    ]
+  },
+  "file": "content/experiences/complex-handwriting/index.md",
+  "updated": "2026-12-05"
+}

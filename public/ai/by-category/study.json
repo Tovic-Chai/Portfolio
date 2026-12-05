@@ -7,5 +7,69 @@
     "description": "수업, 학습, 어학, 학업 기록",
     "order": 4
   },
-  "experiences": []
+  "experiences": [
+    {
+      "id": "java-final-practice",
+      "title": "자바프로그래밍 기말 실습 정리",
+      "category": "study",
+      "tags": [
+        "Java",
+        "수업",
+        "실습"
+      ],
+      "period": {
+        "start": "2026-06",
+        "end": "",
+        "dateSource": "notion"
+      },
+      "status": "done",
+      "featured": false,
+      "skills": [],
+      "record": {
+        "what": "자바프로그래밍 기말 대비 실습 정리: HashMap, 파일 입출력, Swing 계산기 (시험 범위 6~9장)"
+      },
+      "links": [],
+      "media": [],
+      "file": "content/experiences/java-final-practice/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "c-hanoi",
+      "title": "C언어 — 하노이의 탑",
+      "category": "study",
+      "tags": [
+        "C",
+        "재귀",
+        "알고리즘",
+        "수업"
+      ],
+      "period": {
+        "start": "2025-11",
+        "end": "",
+        "dateSource": "notion"
+      },
+      "status": "done",
+      "featured": false,
+      "skills": [],
+      "record": {
+        "what": "하노이의 탑 코드 작성, 재귀 호출 순서를 직접 비유로 정리"
+      },
+      "links": [],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "알고리즘 이해"
+        ]
+      },
+      "file": "content/experiences/c-hanoi/index.md",
+      "updated": "2026-12-05"
+    }
+  ]
 }

@@ -10,7 +10,7 @@
   "experiences": [
     {
       "id": "ksc-2026-mind-not-node",
-      "title": "KSC2026 학부생 논문 — 감정은 노드로 이루어져있는가?",
+      "title": "KSC2026 학부생 논문 — 감정은 노드로 이루어지는가?",
       "category": "research",
       "tags": [
         "AI",
@@ -44,10 +44,10 @@
           "note": ""
         },
         {
-          "name": "학술대회 (경주 HICO)",
-          "start": "2026-12-21",
-          "end": "2026-12-23",
-          "note": ""
+          "name": "포스터 발표 (P7.6-02)",
+          "start": "2026-12-23",
+          "end": "",
+          "note": "11:00~12:30, 경주 HICO"
         }
       ],
       "organization": "한국정보과학회",
@@ -55,7 +55,7 @@
       "status": "ongoing",
       "featured": true,
       "result": {
-        "summary": "1차 통과",
+        "summary": "1차 통과, 포스터 발표 예정 (P7.6-02)",
         "rank": null,
         "total": null,
         "award": ""
@@ -63,9 +63,11 @@
       "skills": [],
       "record": {
         "what": "인공지능 이론 분야 학부생 논문. 감정은 노드가 아니라 결핍 그래프들이 시간에 따라 상호작용하며 생기는 국소 창발 패턴이라는 가설 검증",
+        "why": "\"복합적인 감정은 기본 감정들의 조합만으로 충분히 표현할 수 있는가?\" → 감정이라는 결과보다 원인(결핍)을 먼저 보는 방향으로 전환",
         "myRole": "연구실 소속 없이 단독 연구·논문 작성",
         "outcome": "1차 통과",
-        "extra": "정확도: 노드 1개 약 60%, 노드 2개 81.6%, 그래프 전체 85.0%, 그래프+시간 97.8%"
+        "learned": "아직 감정이 창발했다고 하기는 이름",
+        "extra": "관련 실험 (라오콘 발표 기준): 행동 정확도 0.888\n패턴 판별: 노드 1개 약 60%, 노드 2개 81.6%, 그래프 전체 85.0%, 그래프+시간 97.8%\nedge 제거 시 관계 문제 100% → 26.8%, 시간 제거 시 결핍 문제 0.920 → 0.418"
       },
       "links": [],
       "media": [],
@@ -74,6 +76,11 @@
           "label": "KSC2026",
           "url": "https://www.kiise.or.kr/conference/main/index.do?CC=ksc&CS=2026",
           "note": "일정 출처"
+        },
+        {
+          "label": "KSC2026 논문 목록",
+          "url": "http://sub.kiise.or.kr/conference/2026/KSC/paper_index.asp",
+          "note": "논문 제목·발표 번호"
         }
       ],
       "ai": {
@@ -95,7 +102,7 @@
     },
     {
       "id": "ucwit-2026",
-      "title": "UCWIT2026 논문 발표",
+      "title": "UCWIT2026 — MIDI 음표와 페달을 이용한 양손 3D 피아노 연주 모션 생성",
       "subtitle": "제19회 유비쿼터스 및 웹정보기술 학술심포지움",
       "category": "research",
       "tags": [
@@ -122,25 +129,26 @@
           "note": ""
         },
         {
-          "name": "학술대회 (경북대)",
+          "name": "포스터 발표 (P-22)",
           "start": "2026-11-27",
-          "end": "2026-11-28",
-          "note": ""
+          "end": "",
+          "note": "16:30~17:30, 경북대 크리에이티브파크"
         }
       ],
       "organization": "한국정보과학회 영남지부 · 경북대",
+      "team": "공저자 (제2저자), 학부연구생",
       "status": "done",
       "featured": false,
       "result": {
-        "summary": "1차 통과, 2026-11-27 발표",
+        "summary": "1차 통과, 포스터 발표 (P-22)",
         "rank": null,
         "total": null,
         "award": ""
       },
       "skills": [],
       "record": {
-        "what": "학부연구생으로 논문 투고",
-        "outcome": "1차 통과, 11월 27일 발표"
+        "what": "학부연구생으로 논문 투고. MIDI 음표와 페달 정보로 양손 3D 피아노 연주 모션 생성",
+        "outcome": "1차 통과, 11월 27일 포스터 발표"
       },
       "links": [],
       "media": [],
@@ -149,9 +157,53 @@
           "label": "UCWIT2026",
           "url": "https://ucwit2026.knu.ac.kr",
           "note": "일정 출처"
+        },
+        {
+          "label": "UCWIT2026 프로그램",
+          "url": "https://ucwit2026.knu.ac.kr/program.html",
+          "note": "논문 제목·발표 번호"
         }
       ],
       "file": "content/experiences/ucwit-2026/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "complex-handwriting",
+      "title": "복소수 신경망 기반 한글 손글씨 생성",
+      "category": "research",
+      "tags": [
+        "복소수 신경망",
+        "손글씨",
+        "생성 모델",
+        "연구"
+      ],
+      "period": {
+        "start": "2026-10",
+        "end": "",
+        "dateSource": "notion"
+      },
+      "status": "planned",
+      "featured": false,
+      "skills": [],
+      "record": {
+        "what": "복소수 신경망으로 개인 한글 손글씨를 생성하는 연구 설계",
+        "extra": "데이터 수집 계획: 태블릿 10문장 + A4 10문장\nDAKKU 손글씨 폰트(complex-font)와 연결"
+      },
+      "links": [],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "연구 설계"
+        ]
+      },
+      "file": "content/experiences/complex-handwriting/index.md",
       "updated": "2026-12-05"
     },
     {
@@ -175,6 +227,9 @@
       "record": {
         "when": "2학년 2학기 10월부터",
         "what": "오디오와 3D 손 자세로 피아노 연주를 평가하고 LLM으로 자연어 피드백을 생성하는 연구",
+        "why": "교수님이 신디사이저와 모션캡처를 활용한 논문을 써 보라고 함",
+        "myRole": "피아노 연주 평가 데이터셋 분석 (10/5), 관련 논문 한국어 번역 (10/7), 연구가설 작성 (10/13), 저널 확장 계획 (11/30), 데이터셋 신청 (11/30)",
+        "difficulty": "음정·박자·운지 동시 평가, 카메라와 음의 시간 차, 손에 가려지는 부분 → 카메라 3대",
         "extra": "장비: OptiTrack PrimeX 13W, Yamaha MODX8+\nMultimedia Tools and Applications 저널 준비"
       },
       "links": [],
@@ -197,7 +252,7 @@
     },
     {
       "id": "kcc-2026-cign",
-      "title": "KCC2026 학부생 논문 — 간섭 게이팅을 통한 복소수 동적 신경망 우위 현상 해석",
+      "title": "KCC2026 학부생 논문 — 간섭 게이팅을 통한 복소수 그래프 신경망의 위상 우위 현상 해석",
       "category": "research",
       "tags": [
         "AI",
@@ -230,10 +285,10 @@
           "note": ""
         },
         {
-          "name": "학술대회 (제주 ICC)",
-          "start": "2026-06-24",
-          "end": "2026-06-26",
-          "note": ""
+          "name": "포스터 발표 (P7.8-05)",
+          "start": "2026-06-26",
+          "end": "",
+          "note": "09:00~10:30, 제주 ICC"
         }
       ],
       "organization": "한국정보과학회",
@@ -241,7 +296,7 @@
       "status": "done",
       "featured": true,
       "result": {
-        "summary": "1차 통과, 포스터 발표",
+        "summary": "1차 통과, 포스터 발표 (P7.8-05)",
         "rank": null,
         "total": null,
         "award": ""
@@ -249,9 +304,11 @@
       "skills": [],
       "record": {
         "what": "인공지능 이론 분야 학부생 논문. 간섭 게이팅 기반 복소수 신경망(CIGN)의 위상 우위 현상 해석",
-        "myRole": "연구실 소속 없이 단독 연구·논문 작성·포스터 발표",
-        "outcome": "1차 통과, 포스터 발표 (3시간 포스터 세션)",
-        "extra": "위상 무작위화 시 43.8%, 진폭 제거 시 97.7% (차이 54%p)\n방향 신호가 뚜렷한 데이터에서 기존 최고 모델보다 높은 성능"
+        "why": "\"Phase Matters More\" 현상(위상이 진폭보다 중요)을 아무도 설명하지 못함",
+        "myRole": "연구실 소속 없이 단독 연구·논문 작성·포스터 발표\n위상 = 뼈대, 간섭 = 스위치, 진폭 = 세기로 나눈 삼중 인코딩과 파라미터 없는 cos 게이트 모델(CIGN) 설계",
+        "outcome": "1차 통과, 포스터 발표 (3시간 포스터 세션)\n위상 파괴 시 43.8%, 진폭 파괴 시 97.7%, 원본 100%\nDSBM 데이터에서 flow 0.75 이상이면 MagNet 등 모든 기준 모델보다 높음, 약한 신호(0.55~0.65)에서는 MagNet이 더 안정적",
+        "learned": "한계: 합성 데이터만 사용, 유의성 검정·구성요소별 ablation 없음",
+        "extra": "세션: P7.8 인공지능 이론, 단독 저자\n발표 대본 작성 2026-06-16 ~ 06-22"
       },
       "links": [],
       "media": [],
@@ -260,6 +317,11 @@
           "label": "KCC2026",
           "url": "https://www.kiise.or.kr/conference/main/index.do?CC=kcc&CS=2026",
           "note": "일정 출처"
+        },
+        {
+          "label": "KCC2026 발표 논문집",
+          "url": "https://kcc2026.kiise.or.kr/Proceedings/data/PB.pdf",
+          "note": "논문 제목·포스터 번호"
         }
       ],
       "ai": {

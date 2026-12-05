@@ -29,13 +29,13 @@ const today = new Date().toISOString().slice(0, 10);
     <Fragment slot="kicker">타임라인</Fragment>
   </PageHero>
 
-  <section class="wrap py-14 md:py-20">
+  <section class="wrap py-10 md:py-14">
     <TimelineGraph items={experiences} />
   </section>
 
-  <section class="bg-[var(--block)] py-16 text-[var(--block-fg)] md:py-24" data-scene>
+  <section class="bg-[var(--block)] py-12 text-[var(--block-fg)] md:py-16" data-scene>
     <div class="wrap">
-      <h2 class="display mb-12 text-[clamp(2.2rem,5vw,3.6rem)]" data-split>날짜순 일정</h2>
+      <h2 class="display mb-8 text-[clamp(1.8rem,4vw,2.6rem)]" data-split>날짜순 일정</h2>
       <div class="relative" data-draw-scope>
         <svg class="pointer-events-none absolute top-0 left-[7.25rem] hidden h-full w-1 md:block" preserveAspectRatio="none" viewBox="0 0 2 100" aria-hidden="true">
           <line x1="1" x2="1" y1="0" y2="100" stroke="var(--color-mustard)" stroke-width="2" vector-effect="non-scaling-stroke" data-draw="scrub" />

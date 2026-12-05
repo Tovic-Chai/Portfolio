@@ -23,16 +23,7 @@
     "outcome": "체험판 배포, 개발 화면 37장 정리",
     "extra": "기술: Flutter, Dart, Drift(SQLite), Supabase, Android/Windows, Handfont Studio(Python)"
   },
-  "links": [
-    {
-      "label": "DAKKU GitHub",
-      "url": "https://github.com/Tovic-Chai/DAKKU"
-    },
-    {
-      "label": "complex-font GitHub",
-      "url": "https://github.com/Tovic-Chai/complex-font"
-    }
-  ],
+  "links": [],
   "media": [],
   "ai": {
     "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",

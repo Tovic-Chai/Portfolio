@@ -1,0 +1,39 @@
+{
+  "id": "fridge-tidy-up",
+  "title": "Refrigerator Tidy Up",
+  "subtitle": "냉장고 재료 관리 앱 기획",
+  "category": "project",
+  "tags": [
+    "앱",
+    "기획",
+    "MVP"
+  ],
+  "period": {
+    "start": "2026-03-25",
+    "end": "",
+    "dateSource": "notion"
+  },
+  "status": "planned",
+  "featured": false,
+  "skills": [],
+  "record": {
+    "what": "3D 냉장고 화면으로 재료 관리, 레시피·유튜브 연동, 칼로리 기록 앱 기획",
+    "outcome": "기능 목록과 MVP 우선순위 정리"
+  },
+  "links": [],
+  "media": [],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-05",
+    "basedOn": [
+      "record",
+      "result"
+    ],
+    "inferredSkills": [
+      "서비스 기획"
+    ]
+  },
+  "file": "content/experiences/fridge-tidy-up/index.md",
+  "updated": "2026-12-05"
+}

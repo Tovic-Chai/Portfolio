@@ -40,7 +40,7 @@ const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
         {c?.image ? (
           <Image src={c.image} alt={c.media.alt} widths={[480, 800]} sizes="(min-width: 768px) 33vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
-          <div class="flex size-full items-end p-5 text-paper/90">
+          <div class="flex size-full items-end p-5 text-[var(--cat-ink)]">
             <span class="display-en text-5xl opacity-30">{e.title.slice(0, 1)}</span>
           </div>
         )}

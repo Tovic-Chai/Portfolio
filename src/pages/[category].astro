@@ -35,7 +35,7 @@ const others = categories.filter((x) => x.id !== c.id);
     <Fragment slot="kicker">분류별 기록</Fragment>
   </PageHero>
 
-  <div class="wrap py-16 md:py-24">
+  <div class="wrap py-10 md:py-14">
     {
       list.length === 0 && (
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -51,7 +51,7 @@ const others = categories.filter((x) => x.id !== c.id);
       c.layout === 'ranking' && list.length > 0 && (
         <>
           <RankChart />
-          <h2 class="display mt-24 mb-6 text-4xl" data-split>전체 기록</h2>
+          <h2 class="display mt-16 mb-4 text-3xl" data-split>전체 기록</h2>
           <div class="border-t border-line">
             {list.map((e) => (
               <ExpCard e={e} variant="rank" />
@@ -79,7 +79,7 @@ const others = categories.filter((x) => x.id !== c.id);
               </h2>
               {e.title.includes(' — ') && <p class="mt-1 text-muted">{e.title.split(' — ')[0]}</p>}
               {e.record.what && <p class="prose-ko mt-4">{e.record.what}</p>}
-              {e.result.summary && <p class="mt-4 inline-block bg-[var(--cat)] px-3 py-1 text-sm font-semibold text-paper">{e.result.summary}</p>}
+              {e.result.summary && <p class="mt-4 inline-block bg-[var(--cat)] px-3 py-1 text-sm font-semibold text-[var(--cat-ink)]">{e.result.summary}</p>}
               {e.stages.length > 0 && (
                 <div class="mt-8">
                   <StageTrack stages={e.stages} />
@@ -150,9 +150,12 @@ const others = categories.filter((x) => x.id !== c.id);
       c.layout === 'map' && list.length > 0 && (
         <>
           <TravelMap items={list} />
-          <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
             {list.map((e) => (
               <ExpCard e={e} variant="tile" />
+            ))}
+            {Array.from({ length: Math.max(3 - list.length, 1) }).map(() => (
+              <div class="empty-slot min-h-56 justify-center text-center">다음 여행 자리</div>
             ))}
           </div>
         </>
@@ -167,7 +170,7 @@ const others = categories.filter((x) => x.id !== c.id);
             {list.map((e, i) => (
               <a
                 href={expUrl(e)}
-                class="flex w-14 shrink-0 items-start justify-center rounded-t-sm bg-[var(--cat)] px-1 pt-3 text-sm text-paper [writing-mode:vertical-rl] hover:-translate-y-2 transition-transform"
+                class="flex w-14 shrink-0 items-start justify-center rounded-t-sm bg-[var(--cat)] px-1 pt-3 text-sm text-[var(--cat-ink)] [writing-mode:vertical-rl] hover:-translate-y-2 transition-transform"
                 style={`height:${180 + (i % 3) * 22}px`}
               >
                 {e.title}

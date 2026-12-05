@@ -34,10 +34,6 @@ record:
   learned: ""
   extra: "기술: Flutter, Dart, Drift(SQLite), Supabase, Android/Windows, Handfont Studio(Python)"
 media: []
-links:
-  - label: DAKKU GitHub
-    url: https://github.com/Tovic-Chai/DAKKU
-  - label: complex-font GitHub
-    url: https://github.com/Tovic-Chai/complex-font
+links: []
 updated: 2026-12-05
 ---

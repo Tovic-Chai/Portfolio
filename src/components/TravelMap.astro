@@ -14,7 +14,7 @@ const places = items.flatMap((e) =>
 {
   places.length > 0 ? (
     <div class="overflow-hidden rounded-2xl ring-1 ring-line">
-      <div class="travel-map h-[clamp(320px,55vh,560px)] w-full bg-paper-2" data-places={JSON.stringify(places)} role="region" aria-label="여행 지도" />
+      <div class="travel-map h-[clamp(320px,55vh,560px)] w-full bg-surface" data-places={JSON.stringify(places)} role="region" aria-label="여행 지도" />
       <ul class="flex flex-wrap gap-x-5 gap-y-1 bg-surface px-5 py-3 text-sm">
         {places.map((p) => (
           <li>

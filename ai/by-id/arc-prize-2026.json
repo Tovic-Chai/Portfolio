@@ -1,0 +1,40 @@
+{
+  "id": "arc-prize-2026",
+  "title": "ARC Prize 2026 — ARC-AGI-3",
+  "category": "competition",
+  "tags": [
+    "AI",
+    "추론",
+    "Kaggle",
+    "AI 에이전트"
+  ],
+  "period": {
+    "start": "2026-09",
+    "end": "",
+    "dateSource": "notion"
+  },
+  "organization": "ARC Prize (Kaggle)",
+  "status": "ongoing",
+  "featured": false,
+  "skills": [],
+  "record": {
+    "what": "ARC-AGI-3 참가. 9월 2일 기본 베이스 구성",
+    "extra": "SCPC에서 만든 하네스 Trellis 구조 재활용 계획"
+  },
+  "links": [],
+  "media": [],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-05",
+    "basedOn": [
+      "record",
+      "result"
+    ],
+    "inferredSkills": [
+      "문제 해결 전략"
+    ]
+  },
+  "file": "content/experiences/arc-prize-2026/index.md",
+  "updated": "2026-12-05"
+}

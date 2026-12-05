@@ -23,19 +23,26 @@ result:
 skills: []
 record:
   when: ""
-  what: 10초 안에 구조물이 불안정해질 확률 예측. 시각 기반 구조물 안정성 예측 + 도메인 일반화
+  what: 시뮬레이션 10초 동안 구조물의 stable/unstable 확률 예측 (평가 LogLoss). 시각 기반 구조물 안정성 예측 + 도메인 일반화
   why: ""
   myRole: ""
   difficulty: ""
-  solution: 물리 특징(feature) 활용
+  solution: |-
+    물리 특징(feature) 활용
+    아이디어: 사진에서 물체 위치·개수를 파악한 뒤 물리 법칙 적용
   outcome: 프라이빗 17위 / 907명, 퍼블릭 28위
   learned: ""
-  extra: ""
+  extra: |-
+    데이터: 학습 1,000개(고정 환경), 검증 100개, 평가 1,000개(광원·카메라 무작위)
+    LogLoss 코드 줄 단위 분석
 media: []
 links: []
 sources:
   - label: DACON 대회 페이지
     url: https://dacon.io/competitions/official/236686
     note: 일정 출처
+  - label: 머니투데이 기사
+    url: https://www.mt.co.kr/industry/2026/04/06/2026040613323082857
+    note: 참가 규모 857명 (기사) — 대회 페이지 910명, 사용자 기록 907명
 updated: 2026-12-05
 ---

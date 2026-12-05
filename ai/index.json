@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-05",
   "scope": "public",
-  "count": 20,
+  "count": 28,
   "categories": [
     {
       "id": "competition",
@@ -67,7 +67,7 @@
   "experiences": [
     {
       "id": "ksc-2026-mind-not-node",
-      "title": "KSC2026 학부생 논문 — 감정은 노드로 이루어져있는가?",
+      "title": "KSC2026 학부생 논문 — 감정은 노드로 이루어지는가?",
       "category": "research",
       "period": "2026.10.26 – 2026.12.23",
       "tags": [
@@ -84,20 +84,35 @@
       "id": "ai-on-creator-2026",
       "title": "제1회 WISIAN AI ON! 공모전 — AI 크리에이터 부문 최우수상",
       "category": "competition",
-      "period": "2026.11.30 – 2026.12.03",
+      "period": "2026.10.01 – 2026.12.03",
       "tags": [
         "AI",
         "공공데이터",
         "생성형 AI",
         "관광",
-        "웹"
+        "웹",
+        "시계열 예측",
+        "Leaflet"
       ],
       "featured": true,
       "file": "content/experiences/ai-on-creator-2026/index.md"
     },
     {
+      "id": "adsa-ideathon-2026",
+      "title": "ADSA+ EXPO 2026 아이디어톤",
+      "category": "competition",
+      "period": "2026.11.27",
+      "tags": [
+        "아이디어톤",
+        "발표",
+        "팀 프로젝트"
+      ],
+      "featured": false,
+      "file": "content/experiences/adsa-ideathon-2026/index.md"
+    },
+    {
       "id": "ucwit-2026",
-      "title": "UCWIT2026 논문 발표",
+      "title": "UCWIT2026 — MIDI 음표와 페달을 이용한 양손 3D 피아노 연주 모션 생성",
       "category": "research",
       "period": "2026.11.19 – 2026.11.27",
       "tags": [
@@ -107,6 +122,20 @@
       ],
       "featured": false,
       "file": "content/experiences/ucwit-2026/index.md"
+    },
+    {
+      "id": "ai-on-innovator-2026",
+      "title": "제1회 WISIAN AI ON! 공모전 — AI 이노베이터 부문 출품",
+      "category": "competition",
+      "period": "2026.10.01 – 2026.11.20",
+      "tags": [
+        "AI",
+        "데이터 분석",
+        "임베딩",
+        "공공 안전"
+      ],
+      "featured": false,
+      "file": "content/experiences/ai-on-innovator-2026/index.md"
     },
     {
       "id": "kisti-koaltq-2026",
@@ -151,6 +180,20 @@
       "file": "content/experiences/laocoon-club/index.md"
     },
     {
+      "id": "complex-handwriting",
+      "title": "복소수 신경망 기반 한글 손글씨 생성",
+      "category": "research",
+      "period": "2026.10",
+      "tags": [
+        "복소수 신경망",
+        "손글씨",
+        "생성 모델",
+        "연구"
+      ],
+      "featured": false,
+      "file": "content/experiences/complex-handwriting/index.md"
+    },
+    {
       "id": "undergrad-researcher",
       "title": "학부연구생",
       "category": "research",
@@ -192,6 +235,20 @@
       "file": "content/experiences/pianohand/index.md"
     },
     {
+      "id": "arc-prize-2026",
+      "title": "ARC Prize 2026 — ARC-AGI-3",
+      "category": "competition",
+      "period": "2026.09",
+      "tags": [
+        "AI",
+        "추론",
+        "Kaggle",
+        "AI 에이전트"
+      ],
+      "featured": false,
+      "file": "content/experiences/arc-prize-2026/index.md"
+    },
+    {
       "id": "scpc-2026-ai-harness",
       "title": "2026 SCPC AI 챌린지 — AI 하네스 제작",
       "category": "competition",
@@ -221,8 +278,35 @@
       "file": "content/experiences/nypc-2026/index.md"
     },
     {
+      "id": "java-final-practice",
+      "title": "자바프로그래밍 기말 실습 정리",
+      "category": "study",
+      "period": "2026.06",
+      "tags": [
+        "Java",
+        "수업",
+        "실습"
+      ],
+      "featured": false,
+      "file": "content/experiences/java-final-practice/index.md"
+    },
+    {
+      "id": "etri-human-understanding-2026",
+      "title": "제5회 ETRI 휴먼이해 인공지능 논문경진대회",
+      "category": "competition",
+      "period": "2026.05 – 2026.06",
+      "tags": [
+        "AI",
+        "라이프로그",
+        "시계열",
+        "헬스케어"
+      ],
+      "featured": false,
+      "file": "content/experiences/etri-human-understanding-2026/index.md"
+    },
+    {
       "id": "kcc-2026-cign",
-      "title": "KCC2026 학부생 논문 — 간섭 게이팅을 통한 복소수 동적 신경망 우위 현상 해석",
+      "title": "KCC2026 학부생 논문 — 간섭 게이팅을 통한 복소수 그래프 신경망의 위상 우위 현상 해석",
       "category": "research",
       "period": "2026.04.30 – 2026.06.26",
       "tags": [
@@ -264,17 +348,17 @@
       "file": "content/experiences/dacon-structure-stability/index.md"
     },
     {
-      "id": "adsa-ideathon-2026",
-      "title": "ADSA+ 2026 동국대 WISE 아이디어톤",
-      "category": "competition",
-      "period": "2026",
+      "id": "fridge-tidy-up",
+      "title": "Refrigerator Tidy Up",
+      "category": "project",
+      "period": "2026.03.25",
       "tags": [
-        "아이디어톤",
-        "발표",
-        "팀 프로젝트"
+        "앱",
+        "기획",
+        "MVP"
       ],
       "featured": false,
-      "file": "content/experiences/adsa-ideathon-2026/index.md"
+      "file": "content/experiences/fridge-tidy-up/index.md"
     },
     {
       "id": "fukuoka-2025",
@@ -289,6 +373,34 @@
       ],
       "featured": true,
       "file": "content/experiences/fukuoka-2025/index.md"
+    },
+    {
+      "id": "c-hanoi",
+      "title": "C언어 — 하노이의 탑",
+      "category": "study",
+      "period": "2025.11",
+      "tags": [
+        "C",
+        "재귀",
+        "알고리즘",
+        "수업"
+      ],
+      "featured": false,
+      "file": "content/experiences/c-hanoi/index.md"
+    },
+    {
+      "id": "highschool-smartfarm",
+      "title": "고2 스마트팜",
+      "category": "project",
+      "period": "",
+      "tags": [
+        "고교",
+        "아두이노",
+        "IoT",
+        "하드웨어"
+      ],
+      "featured": false,
+      "file": "content/experiences/highschool-smartfarm/index.md"
     },
     {
       "id": "developer-club",

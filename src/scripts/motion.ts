@@ -21,13 +21,26 @@ gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MotionPathPlugin);
 
 let mm: gsap.MatchMedia | null = null;
 
+// 배치 기준 위치 (등장 애니메이션의 transform 영향 없음)
+function offsetIn(el: HTMLElement, scope: HTMLElement) {
+  let x = 0;
+  let y = 0;
+  let n: HTMLElement | null = el;
+  while (n && n !== scope) {
+    x += n.offsetLeft;
+    y += n.offsetTop;
+    n = n.offsetParent as HTMLElement | null;
+  }
+  return { x, y };
+}
+
 function layoutPath(scope: HTMLElement, path: SVGPathElement) {
   const svg = path.ownerSVGElement!;
-  const box = scope.getBoundingClientRect();
-  svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  if (getComputedStyle(scope).position === 'static') scope.style.position = 'relative';
+  svg.setAttribute('viewBox', `0 0 ${scope.offsetWidth} ${scope.offsetHeight}`);
   const pts = [...scope.querySelectorAll<HTMLElement>('[data-anchor]')].map((a) => {
-    const r = a.getBoundingClientRect();
-    return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 };
+    const o = offsetIn(a, scope);
+    return { x: o.x + a.offsetWidth / 2, y: o.y + a.offsetHeight / 2 };
   });
   if (pts.length < 2) return;
   let d = `M${pts[0].x},${pts[0].y}`;

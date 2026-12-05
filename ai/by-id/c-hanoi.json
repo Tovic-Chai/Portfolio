@@ -1,0 +1,38 @@
+{
+  "id": "c-hanoi",
+  "title": "C언어 — 하노이의 탑",
+  "category": "study",
+  "tags": [
+    "C",
+    "재귀",
+    "알고리즘",
+    "수업"
+  ],
+  "period": {
+    "start": "2025-11",
+    "end": "",
+    "dateSource": "notion"
+  },
+  "status": "done",
+  "featured": false,
+  "skills": [],
+  "record": {
+    "what": "하노이의 탑 코드 작성, 재귀 호출 순서를 직접 비유로 정리"
+  },
+  "links": [],
+  "media": [],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-05",
+    "basedOn": [
+      "record",
+      "result"
+    ],
+    "inferredSkills": [
+      "알고리즘 이해"
+    ]
+  },
+  "file": "content/experiences/c-hanoi/index.md",
+  "updated": "2026-12-05"
+}
