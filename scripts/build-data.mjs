@@ -100,7 +100,7 @@ for (const c of categories) {
 }
 const years = {};
 for (const r of records) {
-  const y = (r.period.end || r.period.start || 'unknown').slice(0, 4);
+  const y = (r.period.end || r.period.start).slice(0, 4) || 'unknown';
   (years[y] ??= []).push(r);
 }
 for (const [y, list] of Object.entries(years)) write(`by-year/${y}.json`, { year: y, experiences: list });
