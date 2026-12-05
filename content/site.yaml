@@ -1,0 +1,12 @@
+# 사이트 설정 (디자인과 무관한 값)
+title: 채정호 아카이브
+description: 경험 기록과 포트폴리오
+lang: ko
+url: https://tovic-chai.github.io/Portfolio/
+repository: https://github.com/Tovic-Chai/Portfolio
+# 타임라인 표시 범위
+timeline:
+  start: "2025-03"
+  end: "2027-02"
+# 비어 있는 기록 양식 칸을 "미작성"으로 표시 (false = 숨김)
+showEmptySlots: true

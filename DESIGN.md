@@ -1,0 +1,142 @@
+---
+name: 채정호 아카이브 — 레트로 에디토리얼 + 블루 모노톤 모션
+colors:
+  paper: "#F3ECDD"
+  paper-2: "#E9DFCA"
+  forest: "#2D4A37"
+  forest-deep: "#1F3528"
+  mustard: "#F4B323"
+  flame: "#E8572A"
+  ink: "#1A1A17"
+  signal: "#2E6FC0"
+  mist: "#D7E5F5"
+  navy: "#16336E"
+  dark-bg: "#121A15"
+  dark-surface: "#1A251E"
+  dark-fg: "#EFE7D6"
+typography:
+  display-ko: { fontFamily: "Gowun Batang", fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.02em" }
+  display-en: { fontFamily: "Fraunces Variable", fontWeight: 800, fontVariation: "opsz 144", lineHeight: 0.85 }
+  outline: { fontFamily: "Fraunces Variable", fontWeight: 300, stroke: "1.5px {colors.mustard}" }
+  body: { fontFamily: "Pretendard Variable", fontSize: 17px, lineHeight: 1.7, wordBreak: keep-all }
+  number: { fontFamily: "Fraunces Variable", fontWeight: 700, fontFeature: "lnum tnum" }
+  data-label: { fontFamily: "Space Grotesk Variable", fontSize: 12px }
+rounded:
+  card: 16px
+  media: 12px
+  pill: 999px
+spacing:
+  section-y: "80px (mobile) / 112px (desktop)"
+  gutter: "16px (mobile) / 32px (desktop)"
+  max-width: 1216px
+motion:
+  reveal: { duration: 0.7s, timingFunction: "power3.out", stagger: 0.07s }
+  split-lines: { duration: 1s, timingFunction: "expo.out", stagger: 0.08s }
+  draw-line: { duration: 1.4s, timingFunction: "power2.inOut" }
+  scene: { clipPath: "inset(6% 5% 0 5% round 28px) → inset(0)", scrub: 1 }
+  page-wipe: { duration: 0.45s/0.55s, timingFunction: "cubic-bezier(0.16,1,0.3,1)" }
+---
+
+# DESIGN.md — 디자인 규칙
+
+## Overview
+
+결정: **시안 A + B 혼합** (2026-12-05 사용자 선택). 시안 비교 페이지: `docs/design-proposals.html`.
+
+- B (레트로 에디토리얼)의 **레이아웃·타이포**: 잡지 지면 같은 이력서, 큰 세리프 제목, 외곽선 반복 글자, 스티커형 배지, 색 블록 섹션, 별 불릿 목록
+- A (블루 모노톤 모션그래픽)의 **모션**: 장면 단위 전환, SVG 선 그리기, 노란 점이 경험 사이를 이동, 아이소메트릭 카드 쌓기
+- 레퍼런스: 사용자 첨부 이미지 1 (MetaBrite 설명 애니메이션 스토리보드), 이미지 2 (Han Nguyen 포트폴리오), itsnicethat.com, apple.com/kr (스크롤 장면)
+
+콘텐츠 종류마다 표현을 다르게: 대회 = 순위 그래프와 큰 숫자, 연구 = 논문 목록과 일정 트랙, 프로젝트 = 사례 연구형 큰 블록, 여행 = 지도, 독서 = 서재, 학습 = 성적 선 그래프.
+
+## Colors
+
+- **Paper (#F3ECDD)** 기본 배경. 종이 질감의 따뜻한 바탕
+- **Forest (#2D4A37)** 색 블록 섹션 (첫 화면, 페이지 머리, 대표 경험)
+- **Mustard (#F4B323)** 강조 1순위: 외곽선 글자, 스티커, 주요 버튼, 이동하는 점
+- **Flame (#E8572A)** 별 아이콘, 오늘 표시선, 대회 강조색, 링크 hover
+- **Ink (#1A1A17)** 본문 글자, 검정 띠, 바닥글
+- **Signal (#2E6FC0) · Mist (#D7E5F5) · Navy (#16336E)** 시안 A 에서 온 파랑. 연구·데이터 장면, 아이소메트릭 카드, 여행
+
+카테고리 강조색 (`[data-cat]` → `--cat`): 대회 Flame, 연구 Signal, 프로젝트 Mustard, 학습·과제·독서 Forest, 여행 Navy, 특별한 경험 Flame, 활동 Ink.
+
+다크 모드: 배경 #121A15 (짙은 초록 검정), 글자 #EFE7D6, 색 블록 #1F3528. Mustard·Flame 유지, 파랑·초록은 밝은 톤으로 대체.
+
+## Typography
+
+- 한글 제목: **고운바탕** 700 — 세리프 잡지 느낌
+- 영문 큰 글자·숫자: **Fraunces** (opsz 144) — 첫 화면 ARCHIVE, 순위 숫자, 연도
+- 외곽선: Fraunces 300 + Mustard 1.5px 테두리, 2줄 반복, 스크롤에 따라 좌우 이동
+- 본문: **Pretendard** 17px / 1.7, `word-break: keep-all`
+- 그래프 축·라벨: Space Grotesk 12px
+- 한 줄 길이 38rem 이하. 모든 대문자 라벨, 고정폭 글꼴 라벨 사용 안 함
+
+## Layout
+
+- 최대 폭 1216px, 좌우 여백 16px(모바일) / 32px(데스크톱)
+- 섹션 = 색 블록 단위 (Forest → Paper → Mustard → Ink). 한 화면에 블록 색 하나
+- 비대칭 2단: 사진·숫자 블록과 글이 좌우 교차
+- 상세 페이지: 왼쪽 고정 요약(sticky) + 오른쪽 본문
+- 모바일: 1단, 타임라인 그래프는 가로 스크롤
+
+```
+[ 머리: Forest 블록  |  큰 제목            외곽선 반복 →  (스티커) ]
+[ Paper: 소개 / 숫자 4칸 ]
+[ Forest: 대표 경험  ●── 곡선 ──● 좌우 교차 카드 ]
+[ Paper: 타임라인 그래프 (카테고리 줄 × 월) ]
+[ Mustard: 대회 순위 막대 + 아이소메트릭 카드 ]
+[ Paper: 성적 선 그래프 ]
+[ Ink: 분류별 기록 ]
+```
+
+## Elevation & Depth
+
+그림자 거의 없음. 깊이는 색 블록 대비와 아이소메트릭 카드(오프셋 단색 그림자 `-16px 16px 0 Signal`)로만.
+
+## Shapes
+
+카드 16px, 사진 12px, 버튼·태그 999px(알약형), 스티커 원형. 별(✦ 네 갈래) = 불릿·로고·포인트.
+
+## Motion & Micro-interaction
+
+원칙: 한 페이지에 주된 모션 하나. 나머지는 절제. `prefers-reduced-motion` 시 모두 최종 상태.
+
+| 속성 | 동작 | 사용 위치 |
+| --- | --- | --- |
+| `data-split` | 제목 줄 단위로 아래에서 올라옴 | 섹션 제목 |
+| `data-drift` | 외곽선 글자가 스크롤에 따라 좌우 이동 | 페이지 머리 |
+| `data-dot-path` | 노란 점이 대표 경험 사이 곡선을 따라 이동, 선이 그려짐 | 메인 대표 경험 |
+| `data-draw` | SVG 선 그리기 | 타임라인 일정 범위, 성적 그래프, 일정 트랙 |
+| `data-grow` | 막대가 0에서 늘어남 | 타임라인 기간, 순위 막대, 학점 막대 |
+| `data-scene` | 둥근 창 → 전체 화면으로 펼쳐지는 장면 전환 | 색 블록 섹션 |
+| `data-stack` | 카드가 위에서 떨어져 쌓임 | 순위 아이소메트릭 카드 |
+| `data-sticker` | 스티커 회전하며 등장 | 개수 배지, 수상 배지 |
+| `data-count` | 숫자 세기 | 순위, 통계 |
+| 페이지 전환 | 장면이 위로 걷히는 와이프 (View Transitions) | 모든 페이지 |
+
+GSAP 3.15 (ScrollTrigger, SplitText, DrawSVG, MotionPath). transform·opacity·clip-path 만 애니메이션.
+
+## Voice & Content Strategy
+
+- 명사형 끝맺음 선호: "~여행", "~개발", "1차 통과", "미작성"
+- 일반적인 단어 사용 (예: "한눈에" 대신 "요약"). 새 용어 만들지 않음
+- 사실만. 꾸밈말·과장 금지. 비어 있으면 "미작성", "사진 자리"로 표시
+
+## Components
+
+- `PageHero` 페이지 머리 (Forest 블록 + 외곽선 반복 + 개수 스티커)
+- `ExpCard` 경험 카드: `row`(별 불릿 목록) · `tile`(사진·색 블록) · `rank`(큰 순위 숫자)
+- `TimelineGraph` 카테고리별 줄 × 월 축, 기간 막대 + 단계 점 + 학기 구간 + 오늘 선, 필터·정보 패널
+- `RankChart` 상위 % 막대 + 아이소메트릭 카드
+- `GpaChart` 학기별 평점 선 + 학점 막대
+- `StageTrack` 접수 → 1차 → 2차 → 시상 트랙 (지난 일정 = 채운 원)
+- `RecordFields` 경험 기록 양식 9칸 (빈 칸 = 점선 "미작성")
+- `TravelMap` Leaflet + OpenStreetMap, 세피아 필터, 노란 핀 + 점선 경로
+
+## Do's and Don'ts
+
+- Do: 카테고리마다 다른 표현. 색 블록 섹션 교차. 실제 데이터로만 그래프
+- Do: 키보드 초점 표시, 대비 4.5:1 이상, 동작 줄이기 설정 존중
+- Don't: 모든 섹션에 같은 등장 효과. 모든 카드에 hover 효과
+- Don't: 보라색 그라디언트, 동일한 카드 3개 나열, 모두 대문자 라벨, 고정폭 글꼴 데이터 라벨
+- Don't: 기록에 없는 숫자·문구를 장식으로 사용

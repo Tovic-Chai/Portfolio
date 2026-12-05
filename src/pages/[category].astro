@@ -1,0 +1,202 @@
+---
+// 카테고리 페이지. content/categories.yaml 의 layout 값에 따라 표현 방식이 다름
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ExpCard from '../components/ExpCard.astro';
+import RankChart from '../components/RankChart.astro';
+import GpaChart from '../components/GpaChart.astro';
+import StageTrack from '../components/StageTrack.astro';
+import TravelMap from '../components/TravelMap.astro';
+import Star from '../components/Star.astro';
+import { categories, byCategory, expUrl, formatPeriod, cover, catUrl, STATUS_LABEL, type Category } from '../lib/data';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: c.path }, props: { c } }));
+}
+const { c } = Astro.props as { c: Category };
+const list = byCategory(c.id);
+const EN: Record<string, string> = {
+  competition: 'AWARDS',
+  research: 'RESEARCH',
+  project: 'PROJECTS',
+  study: 'STUDY',
+  assignment: 'REPORTS',
+  travel: 'JOURNEY',
+  reading: 'BOOKS',
+  special: 'MOMENTS',
+  activity: 'CLUBS',
+};
+const others = categories.filter((x) => x.id !== c.id);
+---
+
+<Base title={c.label} description={c.description} cat={c.id}>
+  <PageHero title={c.label} en={EN[c.id] ?? c.path.toUpperCase()} description={c.description} count={list.length}>
+    <Fragment slot="kicker">분류별 기록</Fragment>
+  </PageHero>
+
+  <div class="wrap py-16 md:py-24">
+    {
+      list.length === 0 && (
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map(() => (
+            <div class="empty-slot aspect-[4/3] justify-center text-center">기록 자리 — 기록 관리 프로그램에서 추가</div>
+          ))}
+        </div>
+      )
+    }
+
+    <!-- 대회·수상: 순위 그래프 + 큰 순위 목록 -->
+    {
+      c.layout === 'ranking' && list.length > 0 && (
+        <>
+          <RankChart />
+          <h2 class="display mt-24 mb-6 text-4xl" data-split>전체 기록</h2>
+          <div class="border-t border-line">
+            {list.map((e) => (
+              <ExpCard e={e} variant="rank" />
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    <!-- 연구·논문: 논문 목록 + 일정 트랙 -->
+    {
+      c.layout === 'paper' &&
+        list.map((e) => (
+          <article class="grid gap-6 border-t border-line py-12 md:grid-cols-[12rem_1fr]" data-cat={e.category}>
+            <div>
+              <p class="num text-2xl">{formatPeriod(e.period) || '날짜 미기재'}</p>
+              {e.status !== 'done' && <span class="chip chip-outline mt-3 text-[var(--cat)]">{STATUS_LABEL[e.status]}</span>}
+            </div>
+            <div>
+              <p class="text-sm text-muted">{[e.organization, e.team].filter(Boolean).join(' · ')}</p>
+              <h2 class="mt-1 font-[family-name:var(--font-ko-serif)] text-[clamp(1.5rem,3vw,2.2rem)] leading-snug font-bold">
+                <a href={expUrl(e)} class="hover:text-[var(--cat)]">
+                  {e.title.split(' — ')[1] ?? e.title}
+                </a>
+              </h2>
+              {e.title.includes(' — ') && <p class="mt-1 text-muted">{e.title.split(' — ')[0]}</p>}
+              {e.record.what && <p class="prose-ko mt-4">{e.record.what}</p>}
+              {e.result.summary && <p class="mt-4 inline-block bg-[var(--cat)] px-3 py-1 text-sm font-semibold text-paper">{e.result.summary}</p>}
+              {e.stages.length > 0 && (
+                <div class="mt-8">
+                  <StageTrack stages={e.stages} />
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+    }
+
+    <!-- 프로젝트: 사례 연구형 큰 블록 -->
+    {
+      c.layout === 'case' &&
+        list.map((e, i) => {
+          const cv = cover(e);
+          return (
+            <article data-cat={e.category} class:list={['grid items-center gap-8 border-t border-line py-14 md:grid-cols-2 md:gap-14', i % 2 && 'md:[&>*:first-child]:order-2']} data-scene>
+              <a href={expUrl(e)} class="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-[var(--cat)]">
+                {cv?.image ? (
+                  <Image src={cv.image} alt={cv.media.alt} widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                ) : (
+                  <div class="flex size-full flex-col justify-between p-7 text-ink">
+                    <Star class="size-8" />
+                    <span class="display-en text-[clamp(3rem,8vw,6.5rem)] break-all">{e.title.split(' ')[0]}</span>
+                    <span class="text-xs opacity-60">대표 이미지 자리</span>
+                  </div>
+                )}
+              </a>
+              <div>
+                <p class="text-sm text-muted">{[formatPeriod(e.period) || '기간 미기재', STATUS_LABEL[e.status]].join(' · ')}</p>
+                <h2 class="display mt-2 text-[clamp(2rem,4vw,3rem)]">
+                  <a href={expUrl(e)} class="hover:text-flame">{e.title}</a>
+                </h2>
+                {e.subtitle && <p class="mt-1 text-lg text-muted">{e.subtitle}</p>}
+                {e.record.what && <p class="prose-ko mt-5 whitespace-pre-line">{e.record.what.split('\n')[0]}</p>}
+                <div class="mt-6 flex flex-wrap gap-2">
+                  {e.tags.map((t) => (
+                    <span class="chip chip-outline">#{t}</span>
+                  ))}
+                </div>
+                <a href={expUrl(e)} class="chip mt-6 bg-flame! text-paper!">사례 보기</a>
+              </div>
+            </article>
+          );
+        })
+    }
+
+    <!-- 대학 생활·학습: 성적 그래프 + 목록 -->
+    {
+      c.id === 'study' && (
+        <div class="mb-16">
+          <GpaChart />
+        </div>
+      )
+    }
+    {
+      c.layout === 'list' && list.length > 0 && (
+        <div class="border-t border-line">
+          {list.map((e) => (
+            <ExpCard e={e} variant="row" />
+          ))}
+        </div>
+      )
+    }
+
+    <!-- 여행: 지도 + 카드 -->
+    {
+      c.layout === 'map' && list.length > 0 && (
+        <>
+          <TravelMap items={list} />
+          <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+            {list.map((e) => (
+              <ExpCard e={e} variant="tile" />
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    <!-- 독서: 서재 -->
+    {
+      c.layout === 'shelf' && (
+        <div class="rounded-2xl bg-surface p-6 ring-1 ring-line md:p-10">
+          <div class="flex min-h-56 items-end gap-2 border-b-8 border-forest pb-0">
+            {list.map((e, i) => (
+              <a
+                href={expUrl(e)}
+                class="flex w-14 shrink-0 items-start justify-center rounded-t-sm bg-[var(--cat)] px-1 pt-3 text-sm text-paper [writing-mode:vertical-rl] hover:-translate-y-2 transition-transform"
+                style={`height:${180 + (i % 3) * 22}px`}
+              >
+                {e.title}
+              </a>
+            ))}
+            {Array.from({ length: Math.max(8 - list.length, 3) }).map((_, i) => (
+              <span class="w-14 shrink-0 rounded-t-sm border-2 border-dashed border-line" style={`height:${160 + (i % 4) * 18}px`} aria-hidden="true" />
+            ))}
+          </div>
+          <p class="mt-4 text-sm text-muted">{list.length ? `${list.length}권` : '책 기록 자리 — 기록 관리 프로그램에서 "독서" 카테고리로 추가'}</p>
+        </div>
+      )
+    }
+
+    <!-- 카드 그리드 -->
+    {
+      c.layout === 'grid' && list.length > 0 && (
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+          {list.map((e) => (
+            <ExpCard e={e} variant="tile" />
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <nav class="wrap" aria-label="다른 분류">
+    <div class="flex flex-wrap gap-2 border-t border-line pt-8">
+      {others.map((o) => <a href={catUrl(o)} class="chip chip-outline">{o.label}</a>)}
+    </div>
+  </nav>
+</Base>

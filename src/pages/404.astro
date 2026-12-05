@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data';
+---
+
+<Base title="페이지 없음">
+  <section class="wrap grid min-h-[60vh] place-items-center py-20 text-center">
+    <div>
+      <p class="display-en text-[clamp(6rem,20vw,14rem)] text-flame">404</p>
+      <p class="display mt-4 text-3xl">페이지 없음</p>
+      <a href={url('/')} class="chip mt-8">처음으로</a>
+    </div>
+  </section>
+</Base>

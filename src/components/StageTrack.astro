@@ -1,0 +1,33 @@
+---
+// 상세 페이지 일정 트랙: 접수 → 1차 → 2차 → 시상 순서로 선이 그려짐
+import { type Stage, formatPeriod, dateValue } from '../lib/data';
+interface Props {
+  stages: Stage[];
+}
+const { stages } = Astro.props;
+const today = Date.now();
+const list = stages.map((s) => {
+  const end = dateValue(s.end || s.start, true) ?? 0;
+  return { ...s, past: end && end < today };
+});
+---
+
+{
+  list.length > 0 && (
+    <ol class="relative grid gap-0 sm:grid-flow-col sm:auto-cols-fr" aria-label="일정">
+      <svg class="pointer-events-none absolute top-[11px] left-0 hidden h-1 w-full sm:block" preserveAspectRatio="none" viewBox="0 0 100 2" aria-hidden="true">
+        <line x1="2" x2="98" y1="1" y2="1" stroke="var(--cat)" stroke-width="2" vector-effect="non-scaling-stroke" data-draw />
+      </svg>
+      {list.map((s) => (
+        <li class="relative grid grid-cols-[1.5rem_1fr] gap-3 pb-5 sm:block sm:pr-4 sm:pb-0">
+          <span class:list={['relative z-10 mt-0.5 block size-6 rounded-full border-[3px] border-[var(--cat)]', s.past ? 'bg-[var(--cat)]' : 'bg-bg']} />
+          <span class="sm:mt-3 sm:block">
+            <span class="block font-semibold">{s.name}</span>
+            <span class="num block text-sm text-muted">{formatPeriod(s) || '날짜 미기재'}</span>
+            {s.note && <span class="block text-xs text-muted">{s.note}</span>}
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
+}

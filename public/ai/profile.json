@@ -1,0 +1,73 @@
+{
+  "generated": "2026-12-05",
+  "name": "채정호",
+  "nameEn": "Chai Jeongho",
+  "headline": "",
+  "bio": "",
+  "university": "동국대학교 WISE캠퍼스",
+  "major": "컴퓨터공학과",
+  "grade": 2,
+  "enrolled": "2025-03",
+  "location": "경주",
+  "photo": "",
+  "interests": [],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Tovic-Chai"
+    }
+  ],
+  "contact": {
+    "email": ""
+  },
+  "academics": {
+    "visibility": "public",
+    "scale": 4.5,
+    "terms": [
+      {
+        "term": "1-1",
+        "label": "1학년 1학기",
+        "start": "2025-03",
+        "end": "2025-06",
+        "credits": 17,
+        "gpa": 4.36
+      },
+      {
+        "term": "1-2",
+        "label": "1학년 2학기",
+        "start": "2025-09",
+        "end": "2025-12",
+        "credits": 18,
+        "gpa": 4.43
+      },
+      {
+        "term": "1-W",
+        "label": "1학년 겨울 계절학기",
+        "start": "2025-12",
+        "end": "2026-01",
+        "credits": 2,
+        "gpa": 4.5
+      },
+      {
+        "term": "2-1",
+        "label": "2학년 1학기",
+        "start": "2026-03",
+        "end": "2026-06",
+        "credits": 18,
+        "gpa": 4.5
+      },
+      {
+        "term": "2-2",
+        "label": "2학년 2학기",
+        "start": "2026-09",
+        "end": "2026-12",
+        "credits": null,
+        "gpa": null
+      }
+    ],
+    "totalCredits": 55,
+    "cumulativeGpa": 4.43,
+    "note": "totalCredits, cumulativeGpa 는 terms 로부터 계산한 값"
+  },
+  "languages": []
+}

@@ -1,0 +1,243 @@
+---
+// 전체 활동 타임라인 그래프 (SVG). 카테고리별 줄, 기간 막대, 1차·2차 등 일정 점, 학기 구간
+import { type Experience, categories, site, academics, dateValue, formatPeriod, formatDate, expUrl, startOf } from '../lib/data';
+
+interface Props {
+  items: Experience[];
+  compact?: boolean; // 메인 페이지용 (필터·정보 패널 없음)
+}
+const { items, compact = false } = Astro.props;
+
+const W = 1200;
+const PADL = compact ? 96 : 120;
+const PADR = 24;
+const TOP = 46;
+const ROWH = 34;
+const LANE_PAD = 14;
+const rangeStart = site.timeline?.start ?? '2025-03';
+const rangeEnd = site.timeline?.end ?? '2027-02';
+const t0 = dateValue(rangeStart) as number;
+const t1 = dateValue(rangeEnd, true) as number;
+const X = (d: string, end = false) => {
+  const v = dateValue(d, end) as number;
+  return PADL + ((Math.min(Math.max(v, t0), t1) - t0) / (t1 - t0)) * (W - PADL - PADR);
+};
+
+type Item = { e: Experience; x0: number; x1: number; sx0: number; sx1: number; label: string; row: number; nodes: { x: number; name: string; date: string }[] };
+const shortTitle = (e: Experience) => e.title.split(' — ')[0].replace(/^2026\s|^제1회\s/, '');
+
+// 월 단위 이상으로 날짜가 있는 기록만 그래프에 (연도만 있으면 '날짜 미기재' 목록)
+const hasMonth = (e: Experience) => (startOf(e) || e.period.end).length >= 7;
+const dated = items.filter(hasMonth);
+const undated = items.filter((e) => !hasMonth(e));
+
+const lanes = categories
+  .map((c) => {
+    const list: Item[] = dated
+      .filter((e) => e.category === c.id)
+      .map((e) => {
+        const s = startOf(e) || e.period.end;
+        // 진행 중이고 종료일이 없으면 오늘까지
+        const en = e.period.end || (e.status === 'ongoing' ? new Date().toISOString().slice(0, 10) : s);
+        const stageDates = e.stages.flatMap((st) => [st.start, st.end]).filter(Boolean);
+        const all = [s, en, ...stageDates];
+        const sx0 = Math.min(...all.map((d) => X(d)));
+        const sx1 = Math.max(...all.map((d) => X(d, true)));
+        return {
+          e,
+          x0: X(s),
+          x1: Math.max(X(en, true), X(s) + 6),
+          sx0,
+          sx1,
+          label: shortTitle(e),
+          row: 0,
+          nodes: e.stages.filter((st) => st.start || st.end).map((st) => ({ x: X(st.start || st.end), name: st.name, date: formatPeriod(st) })),
+        };
+      })
+      .sort((a, b) => a.sx0 - b.sx0);
+    // 줄 배치: 이름표가 겹치지 않도록
+    const rowEnds: number[] = [];
+    for (const it of list) {
+      const labelEnd = it.sx0 + it.label.length * 11.5 + 12;
+      const end = Math.max(it.sx1, labelEnd);
+      let r = rowEnds.findIndex((x) => x < it.sx0);
+      if (r === -1) r = rowEnds.length;
+      rowEnds[r] = end;
+      it.row = r;
+    }
+    return { c, list, rows: Math.max(rowEnds.length, 1) };
+  })
+  .filter((l) => l.list.length);
+
+let y = TOP;
+const laid = lanes.map((l) => {
+  const top = y;
+  const h = l.rows * ROWH + LANE_PAD * 2;
+  y += h;
+  return { ...l, top, h };
+});
+const H = y + 8;
+
+// 축: 매월 눈금, 1·3·7·9월 이름
+const months: { x: number; label: string; major: boolean }[] = [];
+{
+  let [yy, mm] = rangeStart.split('-').map(Number);
+  const [ey, em] = rangeEnd.split('-').map(Number);
+  while (yy < ey || (yy === ey && mm <= em)) {
+    const d = `${yy}-${String(mm).padStart(2, '0')}`;
+    months.push({ x: X(d), label: mm === 1 ? `${yy}` : `${mm}월`, major: mm === 1 });
+    mm++;
+    if (mm > 12) {
+      mm = 1;
+      yy++;
+    }
+  }
+}
+const terms = (academics?.terms ?? []).filter((t: any) => t.start && t.end);
+const now = new Date().toISOString().slice(0, 10);
+const nowX = X(now);
+---
+
+<div class="tl-graph" data-tl>
+  {
+    !compact && (
+      <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="카테고리 표시">
+        {laid.map((l) => (
+          <button type="button" class="chip chip-outline tl-filter" data-lane={l.c.id} data-cat={l.c.id} aria-pressed="true">
+            <span class="size-2.5 rounded-full bg-[var(--cat)]" />
+            {l.c.label} <span class="opacity-60">{l.list.length}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="-mx-4 overflow-x-auto px-4 pb-2 [scrollbar-width:thin]">
+    <svg viewBox={`0 0 ${W} ${H}`} class="min-w-[880px] w-full" role="img" aria-label="연도별 활동 타임라인" data-grow-group data-draw-scope>
+      <g class="font-[family-name:var(--font-data)]" font-size="12">
+        {terms.map((t: any) => (
+          <g>
+            <rect x={X(t.start)} y={TOP - 14} width={X(t.end, true) - X(t.start)} height={H - TOP + 6} fill="currentColor" opacity="0.045" />
+            <text x={X(t.start) + 4} y={TOP - 4} fill="currentColor" opacity="0.5" font-size="11">{t.term}</text>
+          </g>
+        ))}
+        {months.map((m) => (
+          <g>
+            <line x1={m.x} x2={m.x} y1={TOP - 14} y2={H} stroke="currentColor" opacity={m.major ? 0.35 : 0.08} stroke-dasharray={m.major ? '' : '2 5'} />
+            <text x={m.x + 3} y={16} fill="currentColor" opacity={m.major ? 0.9 : 0.45} font-weight={m.major ? 700 : 400}>{m.label}</text>
+          </g>
+        ))}
+      </g>
+
+      {laid.map((l) => (
+        <g data-lane-group={l.c.id} data-cat={l.c.id} class="tl-lane">
+          <line x1="0" x2={W} y1={l.top} y2={l.top} stroke="currentColor" opacity="0.12" />
+          <text x="0" y={l.top + LANE_PAD + 16} font-size="14" font-weight="700" fill="var(--cat)">{l.c.label}</text>
+          {l.list.map((it) => {
+            const yy = l.top + LANE_PAD + it.row * ROWH + 20;
+            return (
+              <a
+                href={expUrl(it.e)}
+                class="tl-item"
+                data-title={it.e.title}
+                data-period={formatPeriod(it.e.period)}
+                data-result={it.e.result.summary}
+                data-stages={it.e.stages.map((s) => `${s.name} ${formatPeriod(s)}`).join('\n')}
+              >
+                <title>{`${it.e.title}\n${formatPeriod(it.e.period)}${it.e.result.summary ? `\n${it.e.result.summary}` : ''}`}</title>
+                {it.sx1 - it.sx0 > it.x1 - it.x0 + 2 && (
+                  <line x1={it.sx0} x2={it.sx1} y1={yy} y2={yy} stroke="var(--cat)" stroke-width="1.5" opacity="0.55" data-draw />
+                )}
+                <rect x={it.x0} y={yy - 5} width={it.x1 - it.x0} height="10" rx="5" fill="var(--cat)" data-grow />
+                {it.nodes.map((n) => (
+                  <circle cx={n.x} cy={yy} r="3.6" fill="var(--bg)" stroke="var(--cat)" stroke-width="2">
+                    <title>{`${n.name} ${n.date}`}</title>
+                  </circle>
+                ))}
+                <text x={it.sx0} y={yy - 10} font-size="12.5" fill="currentColor" class="tl-label">{it.label}</text>
+              </a>
+            );
+          })}
+        </g>
+      ))}
+
+      <g aria-hidden="true">
+        <line x1={nowX} x2={nowX} y1={TOP - 20} y2={H} stroke="var(--color-flame)" stroke-width="2" data-draw />
+        <rect x={nowX - 22} y={TOP - 34} width="44" height="18" rx="9" fill="var(--color-flame)" />
+        <text x={nowX} y={TOP - 21} text-anchor="middle" font-size="11" font-weight="700" fill="#fff">오늘</text>
+      </g>
+    </svg>
+  </div>
+
+  {
+    !compact && (
+      <div class="tl-info mt-6 grid min-h-[6.5rem] gap-1 rounded-2xl bg-surface p-5 ring-1 ring-line" aria-live="polite">
+        <p class="text-sm text-muted">막대를 가리키거나 선택하면 상세 일정 표시 · 원 = 1차·2차 등 일정, 가는 선 = 전체 일정 범위</p>
+      </div>
+    )
+  }
+  {
+    undated.length > 0 && !compact && (
+      <p class="mt-4 text-sm text-muted">
+        날짜 미기재 {undated.length}건: {undated.map((e, i) => (
+          <>
+            {i > 0 && ', '}
+            <a class="underline" href={expUrl(e)}>{e.title}</a>
+          </>
+        ))}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .tl-item { cursor: pointer; }
+  .tl-item rect, .tl-item circle { transition: filter 0.2s; }
+  .tl-item:hover rect, .tl-item:focus rect { filter: brightness(1.15) drop-shadow(0 0 6px var(--cat)); }
+  .tl-item:hover .tl-label, .tl-item:focus .tl-label { font-weight: 700; }
+  .tl-lane { transition: opacity 0.3s; }
+  .tl-lane[data-off] { opacity: 0.08; }
+  .tl-filter[aria-pressed='false'] { opacity: 0.45; }
+</style>
+
+<script>
+  function setupTimeline() {
+    document.querySelectorAll<HTMLElement>('[data-tl]').forEach((root) => {
+      const info = root.querySelector<HTMLElement>('.tl-info');
+      root.querySelectorAll<HTMLButtonElement>('.tl-filter').forEach((b) =>
+        b.addEventListener('click', () => {
+          const on = b.getAttribute('aria-pressed') !== 'true';
+          b.setAttribute('aria-pressed', String(on));
+          root.querySelector(`[data-lane-group="${b.dataset.lane}"]`)?.toggleAttribute('data-off', !on);
+        }),
+      );
+      if (!info) return;
+      const show = (a: SVGAElement) => {
+        const d = a.dataset;
+        const stages = (d.stages ?? '').split('\n').filter(Boolean);
+        info.replaceChildren();
+        const t = document.createElement('p');
+        t.className = 'text-lg font-semibold';
+        t.textContent = d.title ?? '';
+        const m = document.createElement('p');
+        m.className = 'text-sm text-muted';
+        m.textContent = [d.period, d.result].filter(Boolean).join(' · ');
+        info.append(t, m);
+        if (stages.length) {
+          const ul = document.createElement('ul');
+          ul.className = 'mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm';
+          stages.forEach((s) => {
+            const li = document.createElement('li');
+            li.textContent = `· ${s}`;
+            ul.append(li);
+          });
+          info.append(ul);
+        }
+      };
+      root.querySelectorAll<SVGAElement>('.tl-item').forEach((a) => {
+        a.addEventListener('mouseenter', () => show(a));
+        a.addEventListener('focus', () => show(a));
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', setupTimeline);
+</script>

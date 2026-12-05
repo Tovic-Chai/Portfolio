@@ -1,0 +1,68 @@
+{
+  "id": "fukuoka-2025",
+  "title": "후쿠오카 해외탐방",
+  "subtitle": "글로컬인재학부 일본 탐방 프로그램",
+  "category": "travel",
+  "tags": [
+    "해외",
+    "일본",
+    "대학 교류",
+    "기업 탐방"
+  ],
+  "period": {
+    "start": "2025-12-21",
+    "end": "2025-12-23",
+    "dateSource": "user"
+  },
+  "organization": "동국대 WISE 글로컬인재학부(자유전공)",
+  "status": "done",
+  "featured": true,
+  "skills": [],
+  "record": {
+    "what": "학교 지원 일본 탐방 프로그램 참여\n큰 호수와 성, 신사 구경, 후쿠오카공업대학 탐방, 요구르트 공장 탐방, 후쿠오카 타워와 모모치 해변",
+    "outcome": "후쿠오카공업대학에서 안내해 준 일본인 학생과 친해짐"
+  },
+  "links": [],
+  "places": [
+    {
+      "name": "후쿠오카공업대학",
+      "lat": 33.6935,
+      "lng": 130.4398,
+      "note": ""
+    },
+    {
+      "name": "후쿠오카 타워",
+      "lat": 33.5933,
+      "lng": 130.3515,
+      "note": ""
+    },
+    {
+      "name": "모모치 해변",
+      "lat": 33.5958,
+      "lng": 130.3536,
+      "note": ""
+    }
+  ],
+  "media": [],
+  "sources": [
+    {
+      "label": "동국대 WISE 뉴스 (탐방 성과 사진전)",
+      "url": "https://web.dongguk.ac.kr/article/wisenews/detail/519517",
+      "note": "프로그램 확인"
+    }
+  ],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-05",
+    "basedOn": [
+      "record",
+      "result"
+    ],
+    "inferredSkills": [
+      "국제 교류"
+    ]
+  },
+  "file": "content/experiences/fukuoka-2025/index.md",
+  "updated": "2026-12-05"
+}

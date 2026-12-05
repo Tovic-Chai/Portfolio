@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ExpCard from '../components/ExpCard.astro';
+import { experiences, categories, byCategory, yearOf } from '../lib/data';
+
+const years = [...new Set(experiences.map((e) => yearOf(e) || '미기재'))];
+const groups = years.map((y) => ({ y, list: experiences.filter((e) => (yearOf(e) || '미기재') === y) }));
+---
+
+<Base title="전체 경험 아카이브" description="모든 공개 기록을 연도·분류별로">
+  <PageHero title="전체 경험 아카이브" en="ARCHIVE" description="연도별 모든 공개 기록. 분류 버튼으로 걸러보기" count={experiences.length}>
+    <Fragment slot="kicker">아카이브</Fragment>
+  </PageHero>
+
+  <div class="sticky top-16 z-30 border-b border-line bg-bg/90 backdrop-blur-md">
+    <div class="wrap flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]" role="group" aria-label="분류 필터">
+      <button type="button" class="arc-f chip" data-f="" aria-pressed="true">전체 {experiences.length}</button>
+      {
+        categories.map((c) => (
+          <button type="button" class="arc-f chip chip-outline" data-f={c.id} aria-pressed="false" data-cat={c.id}>
+            {c.label} {byCategory(c.id).length}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="wrap py-12">
+    {
+      groups.map((g) => (
+        <section class="arc-year grid gap-4 py-8 md:grid-cols-[10rem_1fr] md:gap-10">
+          <h2 class="num text-6xl md:sticky md:top-36 md:self-start md:text-7xl">{g.y}</h2>
+          <div class="border-t border-line">
+            {g.list.map((e) => (
+              <div class="arc-item" data-c={e.category}>
+                <ExpCard e={e} variant="row" showCategory />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+    <p id="arc-empty" hidden class="empty-slot justify-center">이 분류의 기록 없음</p>
+  </div>
+</Base>
+
+<script>
+  function setupArchive() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.arc-f');
+    if (!buttons.length) return;
+    const apply = (f: string) => {
+      buttons.forEach((b) => {
+        const on = b.dataset.f === f;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('chip-outline', !on);
+      });
+      document.querySelectorAll<HTMLElement>('.arc-item').forEach((el) => (el.hidden = !!f && el.dataset.c !== f));
+      let any = false;
+      document.querySelectorAll<HTMLElement>('.arc-year').forEach((sec) => {
+        const vis = [...sec.querySelectorAll<HTMLElement>('.arc-item')].some((el) => !el.hidden);
+        sec.hidden = !vis;
+        any ||= vis;
+      });
+      document.getElementById('arc-empty')!.hidden = any;
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f ?? '')));
+  }
+  document.addEventListener('astro:page-load', setupArchive);
+</script>

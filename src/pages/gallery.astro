@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { allPhotos, experiences, expUrl, catById } from '../lib/data';
+
+// 사진이 없는 대표·여행 기록은 "사진 자리"로 표시
+const waiting = experiences.filter((e) => !e.media.length && (e.featured || e.category === 'travel'));
+---
+
+<Base title="사진 갤러리" description="기록에 연결된 공개 사진">
+  <PageHero title="사진 갤러리" en="GALLERY" description="공개로 선택한 사진만 표시. 원본은 개인 컴퓨터에 보관" count={allPhotos.length} countLabel="장">
+    <Fragment slot="kicker">갤러리</Fragment>
+  </PageHero>
+
+  <section class="wrap py-14 md:py-20">
+    {
+      allPhotos.length > 0 && (
+        <div class="columns-1 gap-5 sm:columns-2 lg:columns-3" data-reveal-group>
+          {allPhotos.map(({ e, m, image }) => (
+            <a href={expUrl(e)} class="group relative mb-5 block break-inside-avoid overflow-hidden rounded-xl" data-cat={e.category}>
+              <Image src={image!} alt={m.alt} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+              <span class="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-ink/85 to-transparent p-4 pt-10 text-sm text-paper transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                <span class="block font-semibold">{e.title.split(' — ')[0]}</span>
+                {m.caption && <span class="opacity-80">{m.caption}</span>}
+              </span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      waiting.length > 0 && (
+        <>
+          <h2 class="display mt-16 mb-6 text-3xl">사진 자리</h2>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {waiting.map((e) => (
+              <a href={expUrl(e)} class="empty-slot aspect-[4/3] flex-col items-start justify-end gap-1 hover:border-flame" data-cat={e.category}>
+                <span class="text-xs">{catById[e.category]?.label}</span>
+                <span class="font-semibold text-fg">{e.title.split(' — ')[0]}</span>
+              </a>
+            ))}
+          </div>
+        </>
+      )
+    }
+  </section>
+</Base>

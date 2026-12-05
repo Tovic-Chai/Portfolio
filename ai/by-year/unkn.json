@@ -1,0 +1,190 @@
+{
+  "year": "unkn",
+  "experiences": [
+    {
+      "id": "developer-club",
+      "title": "디벨로퍼",
+      "category": "activity",
+      "tags": [
+        "동아리"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "status": "done",
+      "featured": false,
+      "skills": [],
+      "record": {},
+      "links": [],
+      "media": [],
+      "file": "content/experiences/developer-club/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "jangwang-game",
+      "title": "잔광",
+      "subtitle": "2.5D 픽셀 오픈월드 게임",
+      "category": "project",
+      "tags": [
+        "게임",
+        "Unity",
+        "오픈월드",
+        "픽셀 아트"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "status": "ongoing",
+      "featured": true,
+      "skills": [],
+      "record": {
+        "what": "Unity 6 기반 2.5D 픽셀 오픈월드 게임 개발. 판타지 세계에서 한 사람으로 사는 게임, 첫 역할은 국경 요새 케셀의 영주\n정해진 끝 없이 계절이 이어지고 습격 달력에 따라 적이 옴. 이름 있는 사람과 대화, 소문 전파, 직업 바꾸기, 공성 방어",
+        "outcome": "세계 2,880×2,160칸, 영지 7곳, 게임 속 하루 24분\n자동 시험 7,630개, 화면 자동 점검 545가지",
+        "extra": "목표: 2027년 6월 전 유료 출시"
+      },
+      "links": [],
+      "media": [
+        {
+          "file": "content/experiences/jangwang-game/media/01_title.webp",
+          "alt": "잔광 제목 화면. 밤하늘 아래 주인공 픽셀 캐릭터와 메뉴",
+          "caption": "제목 화면",
+          "cover": true
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/03_game_screen.webp",
+          "alt": "게임 화면. 왼쪽 위 주인공 정보와 도구 칸, 가운데 요새 안뜰",
+          "caption": "게임 화면 — 주인공 칸, 도구 1~5, 날짜·시각",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/08_battle.webp",
+          "alt": "공성 전투 화면",
+          "caption": "공성 중 — 성문·성벽 상태와 병력 수, 부대 지휘",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/09_keep.webp",
+          "alt": "성주관 방어 화면",
+          "caption": "외성 → 아랫마을 → 성주관 순으로 물러나며 방어",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/11_world_map.webp",
+          "alt": "변경 계곡 전체 지도",
+          "caption": "전체 지도 — 마을과 세력별 영토 경계",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/16_torches.webp",
+          "alt": "밤에 횃불을 든 순찰병이 성벽을 도는 장면",
+          "caption": "밤 순찰 — 등불 곁만 밝음",
+          "cover": false
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "게임 개발",
+          "테스트 자동화"
+        ]
+      },
+      "file": "content/experiences/jangwang-game/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "dakku",
+      "title": "DAKKU (다꾸)",
+      "subtitle": "디지털 다이어리 앱",
+      "category": "project",
+      "tags": [
+        "앱",
+        "Flutter",
+        "손글씨 폰트",
+        "배포"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "status": "done",
+      "featured": true,
+      "skills": [],
+      "record": {
+        "what": "Flutter 기반 디지털 다이어리 앱 개발 및 배포\n기능: 다이어리·달력, 그리기 도구와 레이어, 디데이·일정, 빠른 기록, 손글씨 폰트 제작, 백업과 PC↔폰 동기화",
+        "solution": "캐시로 렌더링 속도 개선, 손글씨 입력 중 스크롤 충돌 수정, 불필요한 저장·동기화 충돌 제거, Flutter 자동 테스트",
+        "outcome": "체험판 배포, 개발 화면 37장 정리",
+        "extra": "기술: Flutter, Dart, Drift(SQLite), Supabase, Android/Windows, Handfont Studio(Python)"
+      },
+      "links": [
+        {
+          "label": "DAKKU GitHub",
+          "url": "https://github.com/Tovic-Chai/DAKKU"
+        },
+        {
+          "label": "complex-font GitHub",
+          "url": "https://github.com/Tovic-Chai/complex-font"
+        }
+      ],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "앱 개발",
+          "성능 개선",
+          "동기화 설계"
+        ]
+      },
+      "file": "content/experiences/dakku/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "lg-discovery-tour",
+      "title": "LG사이언스파크 디스커버리 투어",
+      "category": "special",
+      "tags": [
+        "선발",
+        "기업 탐방",
+        "LG"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "organization": "LG사이언스파크",
+      "status": "done",
+      "featured": false,
+      "result": {
+        "summary": "선발",
+        "rank": null,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "outcome": "선발"
+      },
+      "links": [],
+      "media": [],
+      "file": "content/experiences/lg-discovery-tour/index.md",
+      "updated": "2026-12-05"
+    }
+  ]
+}

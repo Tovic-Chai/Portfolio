@@ -1,0 +1,10 @@
+# 비공개 기록·원본·백업 (GitHub에 올라가지 않음)
+private/
+
+node_modules/
+dist/
+.astro/
+.DS_Store
+Thumbs.db
+*.log
+.env*

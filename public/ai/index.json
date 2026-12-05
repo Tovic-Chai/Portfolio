@@ -1,0 +1,346 @@
+{
+  "generated": "2026-12-05",
+  "scope": "public",
+  "count": 20,
+  "categories": [
+    {
+      "id": "competition",
+      "label": "대회·수상",
+      "description": "경진대회, 해커톤, 공모전 기록"
+    },
+    {
+      "id": "research",
+      "label": "연구·논문",
+      "description": "학술대회 논문, 학부연구생 연구"
+    },
+    {
+      "id": "project",
+      "label": "프로젝트",
+      "description": "직접 만든 앱, 게임, 서비스"
+    },
+    {
+      "id": "study",
+      "label": "대학 생활·학습",
+      "description": "수업, 학습, 어학, 학업 기록"
+    },
+    {
+      "id": "assignment",
+      "label": "과제·보고서",
+      "description": "학교에 제출한 과제와 보고서"
+    },
+    {
+      "id": "travel",
+      "label": "여행",
+      "description": "국내외 여행과 탐방"
+    },
+    {
+      "id": "reading",
+      "label": "독서",
+      "description": "읽은 책 정리와 소감"
+    },
+    {
+      "id": "special",
+      "label": "특별한 경험",
+      "description": "선발 프로그램, 특별한 기회"
+    },
+    {
+      "id": "activity",
+      "label": "동아리·기타 활동",
+      "description": "동아리, 대외 활동, 기타 활동"
+    }
+  ],
+  "rules": [
+    "사용자가 작성한 사실은 record, result, period, stages, skills 필드",
+    "ai 필드는 AI가 생성·추론한 내용으로 사실 근거로 사용 금지",
+    "기록에 없는 성과·수치·역할을 만들어내지 않음",
+    "답변에는 근거 기록의 id 와 file 경로를 함께 표기"
+  ],
+  "files": {
+    "profile": "profile.json",
+    "all": "experiences.json",
+    "markdown": "archive.md",
+    "byId": "by-id/{id}.json",
+    "byCategory": "by-category/{category}.json",
+    "byYear": "by-year/{yyyy}.json",
+    "tags": "tags.json"
+  },
+  "experiences": [
+    {
+      "id": "ksc-2026-mind-not-node",
+      "title": "KSC2026 학부생 논문 — 감정은 노드로 이루어져있는가?",
+      "category": "research",
+      "period": "2026.10.26 – 2026.12.23",
+      "tags": [
+        "AI",
+        "그래프",
+        "감정 모델링",
+        "논문",
+        "학술대회"
+      ],
+      "featured": true,
+      "file": "content/experiences/ksc-2026-mind-not-node/index.md"
+    },
+    {
+      "id": "ai-on-creator-2026",
+      "title": "제1회 WISIAN AI ON! 공모전 — AI 크리에이터 부문 최우수상",
+      "category": "competition",
+      "period": "2026.11.30 – 2026.12.03",
+      "tags": [
+        "AI",
+        "공공데이터",
+        "생성형 AI",
+        "관광",
+        "웹"
+      ],
+      "featured": true,
+      "file": "content/experiences/ai-on-creator-2026/index.md"
+    },
+    {
+      "id": "ucwit-2026",
+      "title": "UCWIT2026 논문 발표",
+      "category": "research",
+      "period": "2026.11.19 – 2026.11.27",
+      "tags": [
+        "논문",
+        "학술대회",
+        "학부연구생"
+      ],
+      "featured": false,
+      "file": "content/experiences/ucwit-2026/index.md"
+    },
+    {
+      "id": "kisti-koaltq-2026",
+      "title": "2026 DATA·AI 분석 경진대회 — 한국어 웹 대체텍스트 품질 판정",
+      "category": "competition",
+      "period": "2026.09.15 – 2026.11.13",
+      "tags": [
+        "AI",
+        "VLM",
+        "멀티모달",
+        "웹 접근성",
+        "팀 프로젝트"
+      ],
+      "featured": true,
+      "file": "content/experiences/kisti-koaltq-2026/index.md"
+    },
+    {
+      "id": "oibc-2026",
+      "title": "2026 POSTECH OIBC 빅데이터 경진대회",
+      "category": "competition",
+      "period": "2026.11.02 – 2026.11.13",
+      "tags": [
+        "AI",
+        "시계열 예측",
+        "에너지"
+      ],
+      "featured": false,
+      "file": "content/experiences/oibc-2026/index.md"
+    },
+    {
+      "id": "laocoon-club",
+      "title": "라오콘",
+      "category": "activity",
+      "period": "2026.09 – 2026.10",
+      "tags": [
+        "동아리",
+        "발표",
+        "복소수 신경망",
+        "양자컴퓨팅"
+      ],
+      "featured": false,
+      "file": "content/experiences/laocoon-club/index.md"
+    },
+    {
+      "id": "undergrad-researcher",
+      "title": "학부연구생",
+      "category": "research",
+      "period": "2026.10",
+      "tags": [
+        "연구",
+        "학부연구생",
+        "멀티모달"
+      ],
+      "featured": false,
+      "file": "content/experiences/undergrad-researcher/index.md"
+    },
+    {
+      "id": "ceo-club",
+      "title": "CEO 동아리",
+      "category": "activity",
+      "period": "2026.10",
+      "tags": [
+        "동아리",
+        "팀장",
+        "AI"
+      ],
+      "featured": false,
+      "file": "content/experiences/ceo-club/index.md"
+    },
+    {
+      "id": "pianohand",
+      "title": "pianohand",
+      "category": "project",
+      "period": "2026.10",
+      "tags": [
+        "연구",
+        "멀티모달",
+        "모션캡처",
+        "음악",
+        "LLM"
+      ],
+      "featured": false,
+      "file": "content/experiences/pianohand/index.md"
+    },
+    {
+      "id": "scpc-2026-ai-harness",
+      "title": "2026 SCPC AI 챌린지 — AI 하네스 제작",
+      "category": "competition",
+      "period": "2026.07.06 – 2026.07.12",
+      "tags": [
+        "AI",
+        "LLM",
+        "AI 에이전트",
+        "하네스",
+        "삼성"
+      ],
+      "featured": true,
+      "file": "content/experiences/scpc-2026-ai-harness/index.md"
+    },
+    {
+      "id": "nypc-2026",
+      "title": "NYPC 2026 — AI 미니게임 대전",
+      "category": "competition",
+      "period": "2026.06.29 – 2026.07.08",
+      "tags": [
+        "AI",
+        "게임 AI",
+        "Python",
+        "넥슨"
+      ],
+      "featured": false,
+      "file": "content/experiences/nypc-2026/index.md"
+    },
+    {
+      "id": "kcc-2026-cign",
+      "title": "KCC2026 학부생 논문 — 간섭 게이팅을 통한 복소수 동적 신경망 우위 현상 해석",
+      "category": "research",
+      "period": "2026.04.30 – 2026.06.26",
+      "tags": [
+        "AI",
+        "복소수 신경망",
+        "논문",
+        "학술대회"
+      ],
+      "featured": true,
+      "file": "content/experiences/kcc-2026-cign/index.md"
+    },
+    {
+      "id": "dacon-web-minigame",
+      "title": "월간 해커톤: 10분 안에 중독시켜라 — 웹 미니게임 챌린지",
+      "category": "competition",
+      "period": "2026.05.04 – 2026.06.08",
+      "tags": [
+        "게임",
+        "웹",
+        "Phaser",
+        "해커톤",
+        "데이콘"
+      ],
+      "featured": false,
+      "file": "content/experiences/dacon-web-minigame/index.md"
+    },
+    {
+      "id": "dacon-structure-stability",
+      "title": "구조물 안정성 물리 추론 AI 경진대회",
+      "category": "competition",
+      "period": "2026.03.03 – 2026.03.30",
+      "tags": [
+        "AI",
+        "컴퓨터 비전",
+        "물리 추론",
+        "데이콘"
+      ],
+      "featured": true,
+      "file": "content/experiences/dacon-structure-stability/index.md"
+    },
+    {
+      "id": "adsa-ideathon-2026",
+      "title": "ADSA+ 2026 동국대 WISE 아이디어톤",
+      "category": "competition",
+      "period": "2026",
+      "tags": [
+        "아이디어톤",
+        "발표",
+        "팀 프로젝트"
+      ],
+      "featured": false,
+      "file": "content/experiences/adsa-ideathon-2026/index.md"
+    },
+    {
+      "id": "fukuoka-2025",
+      "title": "후쿠오카 해외탐방",
+      "category": "travel",
+      "period": "2025.12.21 – 2025.12.23",
+      "tags": [
+        "해외",
+        "일본",
+        "대학 교류",
+        "기업 탐방"
+      ],
+      "featured": true,
+      "file": "content/experiences/fukuoka-2025/index.md"
+    },
+    {
+      "id": "developer-club",
+      "title": "디벨로퍼",
+      "category": "activity",
+      "period": "",
+      "tags": [
+        "동아리"
+      ],
+      "featured": false,
+      "file": "content/experiences/developer-club/index.md"
+    },
+    {
+      "id": "jangwang-game",
+      "title": "잔광",
+      "category": "project",
+      "period": "",
+      "tags": [
+        "게임",
+        "Unity",
+        "오픈월드",
+        "픽셀 아트"
+      ],
+      "featured": true,
+      "file": "content/experiences/jangwang-game/index.md"
+    },
+    {
+      "id": "dakku",
+      "title": "DAKKU (다꾸)",
+      "category": "project",
+      "period": "",
+      "tags": [
+        "앱",
+        "Flutter",
+        "손글씨 폰트",
+        "배포"
+      ],
+      "featured": true,
+      "file": "content/experiences/dakku/index.md"
+    },
+    {
+      "id": "lg-discovery-tour",
+      "title": "LG사이언스파크 디스커버리 투어",
+      "category": "special",
+      "period": "",
+      "tags": [
+        "선발",
+        "기업 탐방",
+        "LG"
+      ],
+      "featured": false,
+      "file": "content/experiences/lg-discovery-tour/index.md"
+    }
+  ]
+}

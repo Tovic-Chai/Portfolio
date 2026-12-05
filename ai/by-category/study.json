@@ -1,0 +1,11 @@
+{
+  "category": {
+    "id": "study",
+    "label": "대학 생활·학습",
+    "path": "study",
+    "layout": "list",
+    "description": "수업, 학습, 어학, 학업 기록",
+    "order": 4
+  },
+  "experiences": []
+}

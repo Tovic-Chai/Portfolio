@@ -1,0 +1,67 @@
+---
+// 여행 지도 (Leaflet + OpenStreetMap). 기록의 places 좌표를 점과 점선으로 표시
+import 'leaflet/dist/leaflet.css';
+import { type Experience, expUrl } from '../lib/data';
+interface Props {
+  items: Experience[];
+}
+const { items } = Astro.props;
+const places = items.flatMap((e) =>
+  e.places.filter((p) => p.lat != null && p.lng != null).map((p) => ({ ...p, title: e.title, href: expUrl(e), id: e.id })),
+);
+---
+
+{
+  places.length > 0 ? (
+    <div class="overflow-hidden rounded-2xl ring-1 ring-line">
+      <div class="travel-map h-[clamp(320px,55vh,560px)] w-full bg-paper-2" data-places={JSON.stringify(places)} role="region" aria-label="여행 지도" />
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 bg-surface px-5 py-3 text-sm">
+        {places.map((p) => (
+          <li>
+            <a href={p.href} class="hover:text-flame">· {p.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : (
+    <div class="empty-slot h-64 justify-center">지도 자리 — 여행 기록에 장소(places) 좌표 추가 시 표시</div>
+  )
+}
+
+<style is:global>
+  .travel-map .leaflet-tile-pane { filter: sepia(0.35) saturate(0.7) hue-rotate(40deg) contrast(0.95); }
+  [data-theme='dark'] .travel-map .leaflet-tile-pane { filter: invert(0.92) hue-rotate(180deg) saturate(0.4) brightness(0.9); }
+  .travel-pin { width: 18px; height: 18px; border-radius: 50%; background: var(--color-mustard); box-shadow: 0 0 0 6px rgb(244 179 35 / 0.3), 0 0 0 1.5px var(--color-ink); }
+  .travel-map .leaflet-popup-content { font-family: var(--font-sans); }
+</style>
+
+<script>
+  async function setupMaps() {
+    const els = document.querySelectorAll<HTMLElement>('.travel-map');
+    if (!els.length) return;
+    const L = (await import('leaflet')).default;
+    els.forEach((el) => {
+      if ((el as any)._map) return;
+      const places = JSON.parse(el.dataset.places ?? '[]') as { name: string; lat: number; lng: number; title: string; href: string }[];
+      const map = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+      (el as any)._map = map;
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap',
+      }).addTo(map);
+      const icon = L.divIcon({ className: '', html: '<span class="travel-pin"></span>', iconSize: [18, 18] });
+      const latlngs = places.map((p) => [p.lat, p.lng] as [number, number]);
+      places.forEach((p) => {
+        const a = document.createElement('a');
+        a.href = p.href;
+        a.textContent = p.name;
+        const box = document.createElement('div');
+        box.append(a, document.createElement('br'), Object.assign(document.createElement('small'), { textContent: p.title }));
+        L.marker([p.lat, p.lng], { icon }).addTo(map).bindPopup(box);
+      });
+      if (latlngs.length > 1) L.polyline(latlngs, { color: '#e8572a', weight: 2, dashArray: '6 8' }).addTo(map);
+      map.fitBounds(L.latLngBounds(latlngs).pad(0.4), { maxZoom: 12 });
+    });
+  }
+  document.addEventListener('astro:page-load', setupMaps);
+</script>

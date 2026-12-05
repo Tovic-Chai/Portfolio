@@ -1,0 +1,185 @@
+/* 디자인 토큰과 기본 스타일. 규칙 설명: DESIGN.md
+   디자인 전체 변경 = 이 파일의 토큰 + src/components 수정. content/ 데이터는 그대로 */
+
+@import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@fontsource/gowun-batang/korean-400.css';
+@import '@fontsource/gowun-batang/korean-700.css';
+@import '@fontsource/gowun-batang/400.css';
+@import '@fontsource/gowun-batang/700.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/space-grotesk/index.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif;
+  --font-serif: 'Fraunces Variable', 'Gowun Batang', serif;
+  --font-ko-serif: 'Gowun Batang', 'Fraunces Variable', serif;
+  --font-data: 'Space Grotesk Variable', 'Pretendard Variable', sans-serif;
+
+  /* 팔레트 (고정 값) */
+  --color-paper: #f3ecdd;
+  --color-paper-2: #e9dfca;
+  --color-forest: #2d4a37;
+  --color-forest-deep: #1f3528;
+  --color-mustard: #f4b323;
+  --color-flame: #e8572a;
+  --color-ink: #1a1a17;
+  --color-signal: #2e6fc0;
+  --color-mist: #d7e5f5;
+  --color-navy: #16336e;
+
+  /* 의미 색 (테마에 따라 변경) */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-cat: var(--cat);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-pill: 999px;
+}
+
+:root {
+  --bg: #f3ecdd;
+  --fg: #1a1a17;
+  --muted: #5e5a4e;
+  --line: rgb(26 26 23 / 0.16);
+  --surface: #faf6ec;
+  --block: #2d4a37; /* 색 블록 섹션 배경 */
+  --block-fg: #f3ecdd;
+  --cat: #e8572a;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121a15;
+  --fg: #efe7d6;
+  --muted: #a9a491;
+  --line: rgb(239 231 214 / 0.16);
+  --surface: #1a251e;
+  --block: #1f3528;
+  --block-fg: #efe7d6;
+  color-scheme: dark;
+}
+
+/* 카테고리별 강조색 */
+[data-cat='competition'] { --cat: #e8572a; }
+[data-cat='research'] { --cat: #2e6fc0; }
+[data-cat='project'] { --cat: #f4b323; }
+[data-cat='study'], [data-cat='assignment'], [data-cat='reading'] { --cat: #2d4a37; }
+[data-cat='travel'] { --cat: #16336e; }
+[data-cat='special'] { --cat: #e8572a; }
+[data-cat='activity'] { --cat: #1a1a17; }
+:root[data-theme='dark'] [data-cat='research'] { --cat: #6fa4ea; }
+:root[data-theme='dark'] [data-cat='travel'] { --cat: #8fb4ec; }
+:root[data-theme='dark'] :is([data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat: #8fbf9d; }
+:root[data-theme='dark'] [data-cat='activity'] { --cat: #efe7d6; }
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    transition: background-color 0.5s ease;
+  }
+  ::selection { background: var(--color-mustard); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-flame); outline-offset: 3px; border-radius: 4px; }
+  a { text-underline-offset: 0.2em; }
+  img { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  /* 큰 세리프 제목 */
+  .display {
+    font-family: var(--font-ko-serif);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .display-en {
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 144;
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+  }
+  /* 외곽선 글자 */
+  .outline-text {
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 144;
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-mustard);
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+  .num {
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 144;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    border-radius: var(--radius-pill);
+    padding: 0.35em 0.95em;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    background: var(--fg);
+    color: var(--bg);
+    white-space: nowrap;
+  }
+  .chip-outline {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+  }
+  .wrap { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+  @media (min-width: 768px) { .wrap { width: min(100% - 4rem, 76rem); } }
+  .prose-ko { max-width: 38rem; }
+  .prose-ko p + p { margin-top: 0.9em; }
+  .prose-ko h2 { font-family: var(--font-ko-serif); font-size: 1.5rem; margin: 1.6em 0 0.5em; }
+  .prose-ko ul { list-style: disc; padding-left: 1.2em; }
+  .prose-ko a { color: var(--color-flame); text-decoration: underline; }
+  .empty-slot {
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* 모션 준비 상태: JS 실행 전에는 보이게, 실행 후 GSAP가 처리 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* 페이지 전환: 장면이 위로 걷히는 와이프 */
+@keyframes wipe-out { to { clip-path: inset(0 0 100% 0); } }
+@keyframes wipe-in { from { clip-path: inset(100% 0 0 0); } }
+::view-transition-old(root) { animation: 0.45s var(--ease-out-expo) both wipe-out; }
+::view-transition-new(root) { animation: 0.55s var(--ease-out-expo) both wipe-in; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

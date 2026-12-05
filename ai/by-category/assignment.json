@@ -1,0 +1,11 @@
+{
+  "category": {
+    "id": "assignment",
+    "label": "과제·보고서",
+    "path": "assignments",
+    "layout": "list",
+    "description": "학교에 제출한 과제와 보고서",
+    "order": 5
+  },
+  "experiences": []
+}

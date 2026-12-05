@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TimelineGraph from '../components/TimelineGraph.astro';
+import Star from '../components/Star.astro';
+import { experiences, catById, expUrl, formatDate, dateValue } from '../lib/data';
+
+// 세로 연표: 기록의 시작·종료와 1차·2차 등 모든 일정을 날짜순으로
+type Ev = { date: string; e: (typeof experiences)[number]; label: string; main: boolean };
+const events: Ev[] = [];
+for (const e of experiences) {
+  if (e.stages.length) {
+    for (const s of e.stages) {
+      const d = s.start || s.end;
+      if (d) events.push({ date: d, e, label: s.name, main: false });
+    }
+  } else if (e.period.start || e.period.end) {
+    events.push({ date: e.period.start || e.period.end, e, label: e.period.end && e.period.end !== e.period.start ? '시작' : '', main: true });
+    if (e.period.end && e.period.end !== e.period.start) events.push({ date: e.period.end, e, label: '종료', main: true });
+  }
+}
+events.sort((a, b) => (dateValue(b.date) ?? 0) - (dateValue(a.date) ?? 0));
+const months = [...new Set(events.map((v) => v.date.slice(0, 7)))];
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<Base title="타임라인" description="모든 활동의 기간과 1차·2차 일정">
+  <PageHero title="전체 활동 타임라인" en="TIMELINE" description="기간 막대와 단계별 일정(접수 · 1차 · 2차 · 시상)을 한 화면에" count={events.length} countLabel="개 일정">
+    <Fragment slot="kicker">타임라인</Fragment>
+  </PageHero>
+
+  <section class="wrap py-14 md:py-20">
+    <TimelineGraph items={experiences} />
+  </section>
+
+  <section class="bg-[var(--block)] py-16 text-[var(--block-fg)] md:py-24" data-scene>
+    <div class="wrap">
+      <h2 class="display mb-12 text-[clamp(2.2rem,5vw,3.6rem)]" data-split>날짜순 일정</h2>
+      <div class="relative" data-draw-scope>
+        <svg class="pointer-events-none absolute top-0 left-[7.25rem] hidden h-full w-1 md:block" preserveAspectRatio="none" viewBox="0 0 2 100" aria-hidden="true">
+          <line x1="1" x2="1" y1="0" y2="100" stroke="var(--color-mustard)" stroke-width="2" vector-effect="non-scaling-stroke" data-draw="scrub" />
+        </svg>
+        {
+          months.map((m) => (
+            <div class="grid gap-3 py-5 md:grid-cols-[6.5rem_1fr] md:gap-12">
+              <p class="num text-2xl text-mustard md:text-right">{formatDate(m)}</p>
+              <ul class="grid gap-3">
+                {events
+                  .filter((v) => v.date.startsWith(m))
+                  .map((v) => (
+                    <li data-cat={v.e.category} class:list={['grid grid-cols-[1.25rem_1fr] gap-3', v.date > today && 'opacity-60']}>
+                      <Star class="mt-1.5 size-4 text-[var(--cat)] brightness-150" />
+                      <a href={expUrl(v.e)} class="group">
+                        <span class="text-sm opacity-70">
+                          {formatDate(v.date)} · {catById[v.e.category]?.label}
+                          {v.date > today && ' · 예정'}
+                        </span>
+                        <span class="block font-semibold group-hover:text-mustard">
+                          {v.e.title.split(' — ')[0]}
+                          {v.label && <span class="ml-2 inline-block rounded-full border border-current px-2 text-xs font-normal opacity-80">{v.label}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

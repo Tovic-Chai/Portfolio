@@ -1,0 +1,1283 @@
+{
+  "generated": "2026-12-05",
+  "scope": "public",
+  "count": 20,
+  "categories": [
+    {
+      "id": "competition",
+      "label": "대회·수상",
+      "description": "경진대회, 해커톤, 공모전 기록"
+    },
+    {
+      "id": "research",
+      "label": "연구·논문",
+      "description": "학술대회 논문, 학부연구생 연구"
+    },
+    {
+      "id": "project",
+      "label": "프로젝트",
+      "description": "직접 만든 앱, 게임, 서비스"
+    },
+    {
+      "id": "study",
+      "label": "대학 생활·학습",
+      "description": "수업, 학습, 어학, 학업 기록"
+    },
+    {
+      "id": "assignment",
+      "label": "과제·보고서",
+      "description": "학교에 제출한 과제와 보고서"
+    },
+    {
+      "id": "travel",
+      "label": "여행",
+      "description": "국내외 여행과 탐방"
+    },
+    {
+      "id": "reading",
+      "label": "독서",
+      "description": "읽은 책 정리와 소감"
+    },
+    {
+      "id": "special",
+      "label": "특별한 경험",
+      "description": "선발 프로그램, 특별한 기회"
+    },
+    {
+      "id": "activity",
+      "label": "동아리·기타 활동",
+      "description": "동아리, 대외 활동, 기타 활동"
+    }
+  ],
+  "rules": [
+    "사용자가 작성한 사실은 record, result, period, stages, skills 필드",
+    "ai 필드는 AI가 생성·추론한 내용으로 사실 근거로 사용 금지",
+    "기록에 없는 성과·수치·역할을 만들어내지 않음",
+    "답변에는 근거 기록의 id 와 file 경로를 함께 표기"
+  ],
+  "experiences": [
+    {
+      "id": "ksc-2026-mind-not-node",
+      "title": "KSC2026 학부생 논문 — 감정은 노드로 이루어져있는가?",
+      "category": "research",
+      "tags": [
+        "AI",
+        "그래프",
+        "감정 모델링",
+        "논문",
+        "학술대회"
+      ],
+      "period": {
+        "start": "2026-10-26",
+        "end": "2026-12-23",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "논문 접수",
+          "start": "",
+          "end": "2026-10-26",
+          "note": ""
+        },
+        {
+          "name": "심사 결과",
+          "start": "2026-11-16",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "최종본 제출",
+          "start": "2026-11-25",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "학술대회 (경주 HICO)",
+          "start": "2026-12-21",
+          "end": "2026-12-23",
+          "note": ""
+        }
+      ],
+      "organization": "한국정보과학회",
+      "team": "개인 (연구실 없이 단독)",
+      "status": "ongoing",
+      "featured": true,
+      "result": {
+        "summary": "1차 통과",
+        "rank": null,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "what": "인공지능 이론 분야 학부생 논문. 감정은 노드가 아니라 결핍 그래프들이 시간에 따라 상호작용하며 생기는 국소 창발 패턴이라는 가설 검증",
+        "myRole": "연구실 소속 없이 단독 연구·논문 작성",
+        "outcome": "1차 통과",
+        "extra": "정확도: 노드 1개 약 60%, 노드 2개 81.6%, 그래프 전체 85.0%, 그래프+시간 97.8%"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "KSC2026",
+          "url": "https://www.kiise.or.kr/conference/main/index.do?CC=ksc&CS=2026",
+          "note": "일정 출처"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "독립 연구",
+          "가설 설정",
+          "그래프 모델링"
+        ]
+      },
+      "file": "content/experiences/ksc-2026-mind-not-node/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "ai-on-creator-2026",
+      "title": "제1회 WISIAN AI ON! 공모전 — AI 크리에이터 부문 최우수상",
+      "subtitle": "경주 붐빔 예보",
+      "category": "competition",
+      "tags": [
+        "AI",
+        "공공데이터",
+        "생성형 AI",
+        "관광",
+        "웹"
+      ],
+      "period": {
+        "start": "2026-11-30",
+        "end": "2026-12-03",
+        "dateSource": "user"
+      },
+      "stages": [
+        {
+          "name": "수상 발표",
+          "start": "2026-11-30",
+          "end": "",
+          "note": "사용자 기록"
+        },
+        {
+          "name": "시상식·성과공유회",
+          "start": "2026-12-03",
+          "end": "",
+          "note": "백주년기념관"
+        }
+      ],
+      "organization": "동국대 WISE 교양융합교육원",
+      "status": "done",
+      "featured": true,
+      "result": {
+        "summary": "최우수상 (276건 중 48건 수상)",
+        "rank": null,
+        "total": null,
+        "award": "최우수상"
+      },
+      "skills": [],
+      "record": {
+        "what": "공공데이터와 생성형 AI로 경주 관광 혼잡도를 예측하는 서비스 \"경주 붐빔 예보\" 제작",
+        "outcome": "AI 크리에이터 부문 최우수상",
+        "extra": "경주 전체·장소별 다음 한 달 혼잡도 예측 (오늘, 지도, 달력, 장소 화면)\n한국관광공사 모바일 데이터 기반 일별 방문자 수(2019~) 학습, 5단계 (여유 ~ 매우 붐빔)\n비 예보와 HICO 행사를 혼잡 이유로 표시, 단순 기준 모델 대비 백테스트 오차 공개"
+      },
+      "links": [
+        {
+          "label": "경주 붐빔 예보",
+          "url": "https://tovic-chai.github.io/gyeongju-crowd/"
+        },
+        {
+          "label": "동국대 WISE 뉴스",
+          "url": "https://web.dongguk.ac.kr/article/wisenews/detail/521465"
+        }
+      ],
+      "media": [],
+      "sources": [
+        {
+          "label": "동국대 WISE 뉴스",
+          "url": "https://web.dongguk.ac.kr/article/wisenews/detail/521465",
+          "note": "시상식 날짜·수상 규모"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "시계열 예측",
+          "공공데이터 활용",
+          "서비스 기획"
+        ]
+      },
+      "file": "content/experiences/ai-on-creator-2026/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "ucwit-2026",
+      "title": "UCWIT2026 논문 발표",
+      "subtitle": "제19회 유비쿼터스 및 웹정보기술 학술심포지움",
+      "category": "research",
+      "tags": [
+        "논문",
+        "학술대회",
+        "학부연구생"
+      ],
+      "period": {
+        "start": "2026-11-19",
+        "end": "2026-11-27",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "논문 제출",
+          "start": "",
+          "end": "2026-11-19",
+          "note": ""
+        },
+        {
+          "name": "사전등록",
+          "start": "2026-11-25",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "학술대회 (경북대)",
+          "start": "2026-11-27",
+          "end": "2026-11-28",
+          "note": ""
+        }
+      ],
+      "organization": "한국정보과학회 영남지부 · 경북대",
+      "status": "done",
+      "featured": false,
+      "result": {
+        "summary": "1차 통과, 2026-11-27 발표",
+        "rank": null,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "what": "학부연구생으로 논문 투고",
+        "outcome": "1차 통과, 11월 27일 발표"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "UCWIT2026",
+          "url": "https://ucwit2026.knu.ac.kr",
+          "note": "일정 출처"
+        }
+      ],
+      "file": "content/experiences/ucwit-2026/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "kisti-koaltq-2026",
+      "title": "2026 DATA·AI 분석 경진대회 — 한국어 웹 대체텍스트 품질 판정",
+      "subtitle": "이미지·문맥 정보를 활용한 한국어 웹 대체텍스트 품질 판정 AI 모델 개발",
+      "category": "competition",
+      "tags": [
+        "AI",
+        "VLM",
+        "멀티모달",
+        "웹 접근성",
+        "팀 프로젝트"
+      ],
+      "period": {
+        "start": "2026-09-15",
+        "end": "2026-11-13",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "문제 해결 (리더보드)",
+          "start": "2026-09-15",
+          "end": "2026-11-06",
+          "note": ""
+        },
+        {
+          "name": "후보 선정 (서류평가)",
+          "start": "2026-11-09",
+          "end": "2026-11-13",
+          "note": ""
+        },
+        {
+          "name": "최종 발표평가·시상",
+          "start": "2026-11-25",
+          "end": "",
+          "note": ""
+        }
+      ],
+      "organization": "KISTI (DataON)",
+      "team": "팀 D-LAB (팀장)",
+      "status": "done",
+      "featured": true,
+      "result": {
+        "summary": "예선 1위, 본선 진출 실패",
+        "rank": null,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "what": "웹 이미지 대체텍스트를 7개 범주로 판정하는 AI 모델 개발 (평가: 0.5×이진 F1 + 0.5×macro-F1)",
+        "myRole": "팀장. 공용 코드 구축 (EDA, 검증 분할, 규칙 기준선, 제로샷 VLM 추론), 발표",
+        "outcome": "리더보드 10/30 1위 → 11/2 2위 → 11/4 4위\n예선 1위, 본선 진출 실패",
+        "extra": "배경: 대체텍스트 제공률 32%, 무의미한 대체텍스트 8.5%\nVLM 라벨과 전문가 라벨 불일치 300건 중 78건 (26%)"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "KISTI AIDA 대회 안내",
+          "url": "https://aida.kisti.re.kr/competition/main/competition/COMP_000000000000050/detail.do",
+          "note": "일정 출처"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "팀 리딩",
+          "멀티모달 모델링",
+          "데이터 분석",
+          "실험 설계"
+        ]
+      },
+      "file": "content/experiences/kisti-koaltq-2026/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "oibc-2026",
+      "title": "2026 POSTECH OIBC 빅데이터 경진대회",
+      "category": "competition",
+      "tags": [
+        "AI",
+        "시계열 예측",
+        "에너지"
+      ],
+      "period": {
+        "start": "2026-11-02",
+        "end": "2026-11-13",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "접수",
+          "start": "2026-10-01",
+          "end": "2026-10-30",
+          "note": ""
+        },
+        {
+          "name": "경진 (예측 제출)",
+          "start": "2026-11-02",
+          "end": "2026-11-13",
+          "note": ""
+        },
+        {
+          "name": "본선 (상위 7팀)",
+          "start": "2026-11-23",
+          "end": "2026-11-27",
+          "note": ""
+        },
+        {
+          "name": "시상",
+          "start": "2026-12-04",
+          "end": "",
+          "note": ""
+        }
+      ],
+      "organization": "POSTECH OIBC",
+      "status": "done",
+      "featured": false,
+      "result": {
+        "summary": "36위",
+        "rank": 36,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "what": "대회 과제: 태양광 발전량 하루 전 예측, 발전소 묶음(가상발전소) 구성",
+        "outcome": "36위"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "대회 안내",
+          "url": "https://www.thinkyou.co.kr/extAct/67054",
+          "note": "일정·과제 출처"
+        }
+      ],
+      "file": "content/experiences/oibc-2026/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "laocoon-club",
+      "title": "라오콘",
+      "category": "activity",
+      "tags": [
+        "동아리",
+        "발표",
+        "복소수 신경망",
+        "양자컴퓨팅"
+      ],
+      "period": {
+        "start": "2026-09",
+        "end": "2026-10",
+        "dateSource": "notion"
+      },
+      "status": "done",
+      "featured": false,
+      "skills": [],
+      "record": {
+        "what": "발표 3회\n· 양자컴퓨터에 복소수는 왜 사용되는 걸까? — Qiskit으로 H-H, H-Z-H 데모 (위상 하나로 결과가 0에서 1로 반전)\n· 위상은 뼈대다. — \"Phase Matters More\" 현상을 도로망에 비유 (위상=도로, 간섭=신호등, 진폭=차선)\n· MIND is not NODE — 감정 모델링 실험 결과 발표",
+        "outcome": "CIGN-mini 실험: 원본 100%, 진폭 파괴 100%, 위상 파괴 50.8%",
+        "extra": "발표 후 정정 메모: OpenAI 복소수 신경망 연구 언급은 오류, RoPE·PoPE 존재"
+      },
+      "links": [],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "발표",
+          "개념 설명"
+        ]
+      },
+      "file": "content/experiences/laocoon-club/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "undergrad-researcher",
+      "title": "학부연구생",
+      "subtitle": "피아노 연주 평가 연구",
+      "category": "research",
+      "tags": [
+        "연구",
+        "학부연구생",
+        "멀티모달"
+      ],
+      "period": {
+        "start": "2026-10",
+        "end": "",
+        "dateSource": "user"
+      },
+      "status": "ongoing",
+      "featured": false,
+      "skills": [],
+      "record": {
+        "when": "2학년 2학기 10월부터",
+        "what": "오디오와 3D 손 자세로 피아노 연주를 평가하고 LLM으로 자연어 피드백을 생성하는 연구",
+        "extra": "장비: OptiTrack PrimeX 13W, Yamaha MODX8+\nMultimedia Tools and Applications 저널 준비"
+      },
+      "links": [],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "연구 수행",
+          "멀티모달 데이터 처리"
+        ]
+      },
+      "file": "content/experiences/undergrad-researcher/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "ceo-club",
+      "title": "CEO 동아리",
+      "category": "activity",
+      "tags": [
+        "동아리",
+        "팀장",
+        "AI"
+      ],
+      "period": {
+        "start": "2026-10",
+        "end": "",
+        "dateSource": "notion"
+      },
+      "team": "팀장 (팀원 2명)",
+      "status": "ongoing",
+      "featured": false,
+      "skills": [],
+      "record": {
+        "what": "주제: 한국어 웹 대체텍스트 품질 판정 (2026 DATA·AI 분석 경진대회 과제)",
+        "myRole": "팀장. 팀원 대상 EDA, VLM 모델 종류, pandas 사용법 학습 진행, VLM 질문 모음 정리",
+        "extra": "활동: 10월 16일, 10월 18일 (인공지능 실험실)"
+      },
+      "links": [],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "팀 리딩",
+          "멘토링"
+        ]
+      },
+      "file": "content/experiences/ceo-club/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "pianohand",
+      "title": "pianohand",
+      "subtitle": "피아노 연주 평가 (학부연구생 프로젝트)",
+      "category": "project",
+      "tags": [
+        "연구",
+        "멀티모달",
+        "모션캡처",
+        "음악",
+        "LLM"
+      ],
+      "period": {
+        "start": "2026-10",
+        "end": "",
+        "dateSource": "user"
+      },
+      "status": "ongoing",
+      "featured": false,
+      "skills": [],
+      "record": {
+        "what": "오디오와 3D 손 자세 기반 피아노 연주 평가 + LLM 자연어 피드백\n가설 H1~H7: 음정·박자·운지 분해, 멀티뷰, 시간 정렬, 이벤트 단위 평가",
+        "extra": "확장 계획: 손 모션 우선 생성 방식과 운지법 우선 추정 방식 비교, FürElise 데이터에 SKY-Piano 통합\n2026-11-30 데이터셋 신청"
+      },
+      "links": [],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "연구 설계",
+          "가설 설정"
+        ]
+      },
+      "file": "content/experiences/pianohand/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "scpc-2026-ai-harness",
+      "title": "2026 SCPC AI 챌린지 — AI 하네스 제작",
+      "subtitle": "Trellis, 외부 LLM API 없는 결정론적 하네스",
+      "category": "competition",
+      "tags": [
+        "AI",
+        "LLM",
+        "AI 에이전트",
+        "하네스",
+        "삼성"
+      ],
+      "period": {
+        "start": "2026-07-06",
+        "end": "2026-07-12",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "접수",
+          "start": "2026-06-11",
+          "end": "2026-07-05",
+          "note": ""
+        },
+        {
+          "name": "1차 예선",
+          "start": "2026-07-06",
+          "end": "2026-07-12",
+          "note": ""
+        },
+        {
+          "name": "2차 진출자 발표",
+          "start": "2026-07-27",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "2차 예선",
+          "start": "2026-07-29",
+          "end": "2026-08-05",
+          "note": ""
+        },
+        {
+          "name": "본선 진출자 발표",
+          "start": "2026-08-14",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "본선",
+          "start": "2026-08-21",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "시상식",
+          "start": "2026-08-28",
+          "end": "",
+          "note": ""
+        }
+      ],
+      "organization": "삼성전자 · 삼성리서치",
+      "status": "done",
+      "featured": true,
+      "result": {
+        "summary": "히든 테스트 47위 / 1,845명 (퍼블릭 140위)",
+        "rank": 47,
+        "total": 1845,
+        "award": "",
+        "topPercent": 2.5
+      },
+      "skills": [],
+      "record": {
+        "what": "AI 에이전트 하네스 제작 챌린지 참가. 외부 LLM API를 쓰지 않는 결정론적 하네스 Trellis 개발",
+        "difficulty": "0.9 돌파 실패",
+        "solution": "오류 18건 일괄 수정으로 점수 +0.0123",
+        "outcome": "히든 기준 47위 / 1,845명 (상위 150명 대상 범용성 테스트 기준), 퍼블릭 140위\n최고 실측 점수 0.8767 (1위 0.9079)",
+        "learned": "0.9를 넘지 못한 1순위 원인 추정: 응답 대상과 확정 경로의 상태 분리 부족"
+      },
+      "links": [
+        {
+          "label": "Trellis GitHub",
+          "url": "https://github.com/Tovic-Chai/trellis"
+        }
+      ],
+      "media": [],
+      "sources": [
+        {
+          "label": "SCPC 공식",
+          "url": "https://research.samsung.com/scpc",
+          "note": "일정 출처"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "에이전트 설계",
+          "문제 분석",
+          "오류 분석"
+        ]
+      },
+      "file": "content/experiences/scpc-2026-ai-harness/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "nypc-2026",
+      "title": "NYPC 2026 — AI 미니게임 대전",
+      "subtitle": "넥슨 청소년 프로그래밍 챌린지",
+      "category": "competition",
+      "tags": [
+        "AI",
+        "게임 AI",
+        "Python",
+        "넥슨"
+      ],
+      "period": {
+        "start": "2026-06-29",
+        "end": "2026-07-08",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "예선",
+          "start": "2026-06-29",
+          "end": "2026-07-08",
+          "note": ""
+        },
+        {
+          "name": "본선 진출자 확정",
+          "start": "2026-07-24",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "파이널·시상",
+          "start": "2026-08-29",
+          "end": "",
+          "note": ""
+        }
+      ],
+      "organization": "넥슨",
+      "status": "done",
+      "featured": false,
+      "result": {
+        "summary": "370위 / 약 900명 (상대평가)",
+        "rank": 370,
+        "total": 900,
+        "award": "",
+        "topPercent": 41.1
+      },
+      "skills": [],
+      "record": {
+        "what": "Python으로 AI 대전 봇 개발. 머신러닝 인공지능 미니게임 상대평가",
+        "outcome": "370위 / 약 900명",
+        "extra": "공식 CLI 7회 매치: 예외·오답·시간초과 0건, 턴당 0~16ms\n마지막 제출 버전 2026-07-03"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "대회 일정 기사",
+          "url": "https://www.dailian.co.kr/news/view/1684209",
+          "note": "연도는 노션 제출 기록(2026-07-03) 기준"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "게임 AI",
+          "알고리즘 구현"
+        ]
+      },
+      "file": "content/experiences/nypc-2026/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "kcc-2026-cign",
+      "title": "KCC2026 학부생 논문 — 간섭 게이팅을 통한 복소수 동적 신경망 우위 현상 해석",
+      "category": "research",
+      "tags": [
+        "AI",
+        "복소수 신경망",
+        "논문",
+        "학술대회"
+      ],
+      "period": {
+        "start": "2026-04-30",
+        "end": "2026-06-26",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "논문 접수",
+          "start": "",
+          "end": "2026-04-30",
+          "note": ""
+        },
+        {
+          "name": "심사 결과",
+          "start": "2026-05-22",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "최종본 제출",
+          "start": "2026-06-01",
+          "end": "",
+          "note": ""
+        },
+        {
+          "name": "학술대회 (제주 ICC)",
+          "start": "2026-06-24",
+          "end": "2026-06-26",
+          "note": ""
+        }
+      ],
+      "organization": "한국정보과학회",
+      "team": "개인 (연구실 없이 단독)",
+      "status": "done",
+      "featured": true,
+      "result": {
+        "summary": "1차 통과, 포스터 발표",
+        "rank": null,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "what": "인공지능 이론 분야 학부생 논문. 간섭 게이팅 기반 복소수 신경망(CIGN)의 위상 우위 현상 해석",
+        "myRole": "연구실 소속 없이 단독 연구·논문 작성·포스터 발표",
+        "outcome": "1차 통과, 포스터 발표 (3시간 포스터 세션)",
+        "extra": "위상 무작위화 시 43.8%, 진폭 제거 시 97.7% (차이 54%p)\n방향 신호가 뚜렷한 데이터에서 기존 최고 모델보다 높은 성능"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "KCC2026",
+          "url": "https://www.kiise.or.kr/conference/main/index.do?CC=kcc&CS=2026",
+          "note": "일정 출처"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "독립 연구",
+          "실험 설계",
+          "이론 분석"
+        ]
+      },
+      "file": "content/experiences/kcc-2026-cign/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "dacon-web-minigame",
+      "title": "월간 해커톤: 10분 안에 중독시켜라 — 웹 미니게임 챌린지",
+      "category": "competition",
+      "tags": [
+        "게임",
+        "웹",
+        "Phaser",
+        "해커톤",
+        "데이콘"
+      ],
+      "period": {
+        "start": "2026-05-04",
+        "end": "2026-06-08",
+        "dateSource": "web"
+      },
+      "stages": [
+        {
+          "name": "접수·기획서 제출",
+          "start": "2026-05-04",
+          "end": "2026-05-26",
+          "note": ""
+        },
+        {
+          "name": "최종 제출",
+          "start": "",
+          "end": "2026-06-08",
+          "note": "노션 기록"
+        }
+      ],
+      "organization": "DACON",
+      "status": "done",
+      "featured": false,
+      "result": {
+        "summary": "15위 / 280",
+        "rank": 15,
+        "total": 280,
+        "award": "",
+        "topPercent": 5.4
+      },
+      "skills": [],
+      "record": {
+        "what": "Phaser 3 기반 웹 미니게임 기획·개발. 핵심 아이디어: 미니보스 능력 흡수 시스템",
+        "outcome": "15위 / 280",
+        "extra": "기능명세서 v0.1 (2026-05-13), Vite · Vercel 배포"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "대회 안내",
+          "url": "https://daker.ai/public/hackathons/monthly-hackathon-web-minigame-challenge",
+          "note": "일정 출처"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "게임 기획",
+          "프론트엔드 개발"
+        ]
+      },
+      "file": "content/experiences/dacon-web-minigame/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "dacon-structure-stability",
+      "title": "구조물 안정성 물리 추론 AI 경진대회",
+      "category": "competition",
+      "tags": [
+        "AI",
+        "컴퓨터 비전",
+        "물리 추론",
+        "데이콘"
+      ],
+      "period": {
+        "start": "2026-03-03",
+        "end": "2026-03-30",
+        "dateSource": "web"
+      },
+      "organization": "DACON",
+      "status": "done",
+      "featured": true,
+      "result": {
+        "summary": "프라이빗 17위 / 907명 (퍼블릭 28위)",
+        "rank": 17,
+        "total": 907,
+        "award": "",
+        "topPercent": 1.9
+      },
+      "skills": [],
+      "record": {
+        "what": "10초 안에 구조물이 불안정해질 확률 예측. 시각 기반 구조물 안정성 예측 + 도메인 일반화",
+        "solution": "물리 특징(feature) 활용",
+        "outcome": "프라이빗 17위 / 907명, 퍼블릭 28위"
+      },
+      "links": [],
+      "media": [],
+      "sources": [
+        {
+          "label": "DACON 대회 페이지",
+          "url": "https://dacon.io/competitions/official/236686",
+          "note": "일정 출처"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "컴퓨터 비전",
+          "특징 설계",
+          "일반화"
+        ]
+      },
+      "file": "content/experiences/dacon-structure-stability/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "adsa-ideathon-2026",
+      "title": "ADSA+ 2026 동국대 WISE 아이디어톤",
+      "category": "competition",
+      "tags": [
+        "아이디어톤",
+        "발표",
+        "팀 프로젝트"
+      ],
+      "period": {
+        "start": "2026",
+        "end": "",
+        "dateSource": "user"
+      },
+      "status": "done",
+      "featured": false,
+      "result": {
+        "summary": "발표",
+        "rank": null,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "myRole": "포스터 제작",
+        "outcome": "아이디어톤 발표"
+      },
+      "links": [],
+      "media": [],
+      "file": "content/experiences/adsa-ideathon-2026/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "fukuoka-2025",
+      "title": "후쿠오카 해외탐방",
+      "subtitle": "글로컬인재학부 일본 탐방 프로그램",
+      "category": "travel",
+      "tags": [
+        "해외",
+        "일본",
+        "대학 교류",
+        "기업 탐방"
+      ],
+      "period": {
+        "start": "2025-12-21",
+        "end": "2025-12-23",
+        "dateSource": "user"
+      },
+      "organization": "동국대 WISE 글로컬인재학부(자유전공)",
+      "status": "done",
+      "featured": true,
+      "skills": [],
+      "record": {
+        "what": "학교 지원 일본 탐방 프로그램 참여\n큰 호수와 성, 신사 구경, 후쿠오카공업대학 탐방, 요구르트 공장 탐방, 후쿠오카 타워와 모모치 해변",
+        "outcome": "후쿠오카공업대학에서 안내해 준 일본인 학생과 친해짐"
+      },
+      "links": [],
+      "places": [
+        {
+          "name": "후쿠오카공업대학",
+          "lat": 33.6935,
+          "lng": 130.4398,
+          "note": ""
+        },
+        {
+          "name": "후쿠오카 타워",
+          "lat": 33.5933,
+          "lng": 130.3515,
+          "note": ""
+        },
+        {
+          "name": "모모치 해변",
+          "lat": 33.5958,
+          "lng": 130.3536,
+          "note": ""
+        }
+      ],
+      "media": [],
+      "sources": [
+        {
+          "label": "동국대 WISE 뉴스 (탐방 성과 사진전)",
+          "url": "https://web.dongguk.ac.kr/article/wisenews/detail/519517",
+          "note": "프로그램 확인"
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "국제 교류"
+        ]
+      },
+      "file": "content/experiences/fukuoka-2025/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "developer-club",
+      "title": "디벨로퍼",
+      "category": "activity",
+      "tags": [
+        "동아리"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "status": "done",
+      "featured": false,
+      "skills": [],
+      "record": {},
+      "links": [],
+      "media": [],
+      "file": "content/experiences/developer-club/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "jangwang-game",
+      "title": "잔광",
+      "subtitle": "2.5D 픽셀 오픈월드 게임",
+      "category": "project",
+      "tags": [
+        "게임",
+        "Unity",
+        "오픈월드",
+        "픽셀 아트"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "status": "ongoing",
+      "featured": true,
+      "skills": [],
+      "record": {
+        "what": "Unity 6 기반 2.5D 픽셀 오픈월드 게임 개발. 판타지 세계에서 한 사람으로 사는 게임, 첫 역할은 국경 요새 케셀의 영주\n정해진 끝 없이 계절이 이어지고 습격 달력에 따라 적이 옴. 이름 있는 사람과 대화, 소문 전파, 직업 바꾸기, 공성 방어",
+        "outcome": "세계 2,880×2,160칸, 영지 7곳, 게임 속 하루 24분\n자동 시험 7,630개, 화면 자동 점검 545가지",
+        "extra": "목표: 2027년 6월 전 유료 출시"
+      },
+      "links": [],
+      "media": [
+        {
+          "file": "content/experiences/jangwang-game/media/01_title.webp",
+          "alt": "잔광 제목 화면. 밤하늘 아래 주인공 픽셀 캐릭터와 메뉴",
+          "caption": "제목 화면",
+          "cover": true
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/03_game_screen.webp",
+          "alt": "게임 화면. 왼쪽 위 주인공 정보와 도구 칸, 가운데 요새 안뜰",
+          "caption": "게임 화면 — 주인공 칸, 도구 1~5, 날짜·시각",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/08_battle.webp",
+          "alt": "공성 전투 화면",
+          "caption": "공성 중 — 성문·성벽 상태와 병력 수, 부대 지휘",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/09_keep.webp",
+          "alt": "성주관 방어 화면",
+          "caption": "외성 → 아랫마을 → 성주관 순으로 물러나며 방어",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/11_world_map.webp",
+          "alt": "변경 계곡 전체 지도",
+          "caption": "전체 지도 — 마을과 세력별 영토 경계",
+          "cover": false
+        },
+        {
+          "file": "content/experiences/jangwang-game/media/16_torches.webp",
+          "alt": "밤에 횃불을 든 순찰병이 성벽을 도는 장면",
+          "caption": "밤 순찰 — 등불 곁만 밝음",
+          "cover": false
+        }
+      ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "게임 개발",
+          "테스트 자동화"
+        ]
+      },
+      "file": "content/experiences/jangwang-game/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "dakku",
+      "title": "DAKKU (다꾸)",
+      "subtitle": "디지털 다이어리 앱",
+      "category": "project",
+      "tags": [
+        "앱",
+        "Flutter",
+        "손글씨 폰트",
+        "배포"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "status": "done",
+      "featured": true,
+      "skills": [],
+      "record": {
+        "what": "Flutter 기반 디지털 다이어리 앱 개발 및 배포\n기능: 다이어리·달력, 그리기 도구와 레이어, 디데이·일정, 빠른 기록, 손글씨 폰트 제작, 백업과 PC↔폰 동기화",
+        "solution": "캐시로 렌더링 속도 개선, 손글씨 입력 중 스크롤 충돌 수정, 불필요한 저장·동기화 충돌 제거, Flutter 자동 테스트",
+        "outcome": "체험판 배포, 개발 화면 37장 정리",
+        "extra": "기술: Flutter, Dart, Drift(SQLite), Supabase, Android/Windows, Handfont Studio(Python)"
+      },
+      "links": [
+        {
+          "label": "DAKKU GitHub",
+          "url": "https://github.com/Tovic-Chai/DAKKU"
+        },
+        {
+          "label": "complex-font GitHub",
+          "url": "https://github.com/Tovic-Chai/complex-font"
+        }
+      ],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-05",
+        "basedOn": [
+          "record",
+          "result"
+        ],
+        "inferredSkills": [
+          "앱 개발",
+          "성능 개선",
+          "동기화 설계"
+        ]
+      },
+      "file": "content/experiences/dakku/index.md",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "lg-discovery-tour",
+      "title": "LG사이언스파크 디스커버리 투어",
+      "category": "special",
+      "tags": [
+        "선발",
+        "기업 탐방",
+        "LG"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "organization": "LG사이언스파크",
+      "status": "done",
+      "featured": false,
+      "result": {
+        "summary": "선발",
+        "rank": null,
+        "total": null,
+        "award": ""
+      },
+      "skills": [],
+      "record": {
+        "outcome": "선발"
+      },
+      "links": [],
+      "media": [],
+      "file": "content/experiences/lg-discovery-tour/index.md",
+      "updated": "2026-12-05"
+    }
+  ]
+}

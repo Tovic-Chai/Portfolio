@@ -1,0 +1,28 @@
+# 프로필. 비워둔 값("")은 사이트에 표시되지 않음
+name: 채정호
+nameEn: Chai Jeongho
+headline: ""        # 한 줄 소개
+bio: ""             # 자기소개
+university: 동국대학교 WISE캠퍼스
+major: 컴퓨터공학과     # 출처: 동국대 WISE 뉴스 2026-12 (AI ON 공모전 기사)
+grade: 2            # 학년
+enrolled: "2025-03" # 입학
+location: 경주
+photo: ""           # content/media/profile.jpg 처럼 지정
+interests: []       # 관심 분야
+links:
+  - label: GitHub
+    url: https://github.com/Tovic-Chai
+contact:
+  email: ""
+# 학업 성적 (4.5 만점)
+academics:
+  visibility: public
+  scale: 4.5
+  terms:
+    - { term: "1-1", label: 1학년 1학기, start: "2025-03", end: "2025-06", credits: 17, gpa: 4.36 }
+    - { term: "1-2", label: 1학년 2학기, start: "2025-09", end: "2025-12", credits: 18, gpa: 4.43 }
+    - { term: "1-W", label: 1학년 겨울 계절학기, start: "2025-12", end: "2026-01", credits: 2, gpa: 4.5 }
+    - { term: "2-1", label: 2학년 1학기, start: "2026-03", end: "2026-06", credits: 18, gpa: 4.5 }
+    - { term: "2-2", label: 2학년 2학기, start: "2026-09", end: "2026-12", credits: null, gpa: null }
+languages: []       # 예: { name: 영어, level: "" }

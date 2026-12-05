@@ -1,0 +1,21 @@
+{
+  "id": "developer-club",
+  "title": "디벨로퍼",
+  "category": "activity",
+  "tags": [
+    "동아리"
+  ],
+  "period": {
+    "start": "",
+    "end": "",
+    "dateSource": "unknown"
+  },
+  "status": "done",
+  "featured": false,
+  "skills": [],
+  "record": {},
+  "links": [],
+  "media": [],
+  "file": "content/experiences/developer-club/index.md",
+  "updated": "2026-12-05"
+}

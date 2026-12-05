@@ -1,0 +1,181 @@
+{
+  "AI": [
+    "ksc-2026-mind-not-node",
+    "ai-on-creator-2026",
+    "kisti-koaltq-2026",
+    "oibc-2026",
+    "ceo-club",
+    "scpc-2026-ai-harness",
+    "nypc-2026",
+    "kcc-2026-cign",
+    "dacon-structure-stability"
+  ],
+  "그래프": [
+    "ksc-2026-mind-not-node"
+  ],
+  "감정 모델링": [
+    "ksc-2026-mind-not-node"
+  ],
+  "논문": [
+    "ksc-2026-mind-not-node",
+    "ucwit-2026",
+    "kcc-2026-cign"
+  ],
+  "학술대회": [
+    "ksc-2026-mind-not-node",
+    "ucwit-2026",
+    "kcc-2026-cign"
+  ],
+  "공공데이터": [
+    "ai-on-creator-2026"
+  ],
+  "생성형 AI": [
+    "ai-on-creator-2026"
+  ],
+  "관광": [
+    "ai-on-creator-2026"
+  ],
+  "웹": [
+    "ai-on-creator-2026",
+    "dacon-web-minigame"
+  ],
+  "학부연구생": [
+    "ucwit-2026",
+    "undergrad-researcher"
+  ],
+  "VLM": [
+    "kisti-koaltq-2026"
+  ],
+  "멀티모달": [
+    "kisti-koaltq-2026",
+    "undergrad-researcher",
+    "pianohand"
+  ],
+  "웹 접근성": [
+    "kisti-koaltq-2026"
+  ],
+  "팀 프로젝트": [
+    "kisti-koaltq-2026",
+    "adsa-ideathon-2026"
+  ],
+  "시계열 예측": [
+    "oibc-2026"
+  ],
+  "에너지": [
+    "oibc-2026"
+  ],
+  "동아리": [
+    "laocoon-club",
+    "ceo-club",
+    "developer-club"
+  ],
+  "발표": [
+    "laocoon-club",
+    "adsa-ideathon-2026"
+  ],
+  "복소수 신경망": [
+    "laocoon-club",
+    "kcc-2026-cign"
+  ],
+  "양자컴퓨팅": [
+    "laocoon-club"
+  ],
+  "연구": [
+    "undergrad-researcher",
+    "pianohand"
+  ],
+  "팀장": [
+    "ceo-club"
+  ],
+  "모션캡처": [
+    "pianohand"
+  ],
+  "음악": [
+    "pianohand"
+  ],
+  "LLM": [
+    "pianohand",
+    "scpc-2026-ai-harness"
+  ],
+  "AI 에이전트": [
+    "scpc-2026-ai-harness"
+  ],
+  "하네스": [
+    "scpc-2026-ai-harness"
+  ],
+  "삼성": [
+    "scpc-2026-ai-harness"
+  ],
+  "게임 AI": [
+    "nypc-2026"
+  ],
+  "Python": [
+    "nypc-2026"
+  ],
+  "넥슨": [
+    "nypc-2026"
+  ],
+  "게임": [
+    "dacon-web-minigame",
+    "jangwang-game"
+  ],
+  "Phaser": [
+    "dacon-web-minigame"
+  ],
+  "해커톤": [
+    "dacon-web-minigame"
+  ],
+  "데이콘": [
+    "dacon-web-minigame",
+    "dacon-structure-stability"
+  ],
+  "컴퓨터 비전": [
+    "dacon-structure-stability"
+  ],
+  "물리 추론": [
+    "dacon-structure-stability"
+  ],
+  "아이디어톤": [
+    "adsa-ideathon-2026"
+  ],
+  "해외": [
+    "fukuoka-2025"
+  ],
+  "일본": [
+    "fukuoka-2025"
+  ],
+  "대학 교류": [
+    "fukuoka-2025"
+  ],
+  "기업 탐방": [
+    "fukuoka-2025",
+    "lg-discovery-tour"
+  ],
+  "Unity": [
+    "jangwang-game"
+  ],
+  "오픈월드": [
+    "jangwang-game"
+  ],
+  "픽셀 아트": [
+    "jangwang-game"
+  ],
+  "앱": [
+    "dakku"
+  ],
+  "Flutter": [
+    "dakku"
+  ],
+  "손글씨 폰트": [
+    "dakku"
+  ],
+  "배포": [
+    "dakku"
+  ],
+  "선발": [
+    "lg-discovery-tour"
+  ],
+  "LG": [
+    "lg-discovery-tour"
+  ]
+}

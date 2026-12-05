@@ -1,0 +1,59 @@
+---
+// 학기별 성적 선 그래프 (선 그리기 + 학점 막대)
+import { academics, cumulativeGpa } from '../lib/data';
+const terms = (academics?.terms ?? []) as { term: string; label: string; credits: number | null; gpa: number | null }[];
+const W = 640;
+const H = 260;
+const PAD = { l: 44, r: 20, t: 30, b: 46 };
+const min = 4.0;
+const max = academics?.scale ?? 4.5;
+const step = (W - PAD.l - PAD.r) / Math.max(terms.length - 1, 1);
+const px = (i: number) => PAD.l + i * step;
+const py = (g: number) => PAD.t + (1 - (g - min) / (max - min)) * (H - PAD.t - PAD.b);
+const pts = terms.map((t, i) => ({ ...t, x: px(i), y: t.gpa != null ? py(t.gpa) : null }));
+const line = pts.filter((p) => p.y != null).map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ');
+const maxCredits = Math.max(...terms.map((t) => t.credits ?? 0), 1);
+---
+
+{
+  academics && (
+    <figure class="grid gap-8 md:grid-cols-[auto_1fr] md:items-end">
+      <div>
+        <p class="text-sm text-muted">누적 평점</p>
+        <p class="num text-7xl leading-none">
+          <span data-count={cumulativeGpa?.gpa.toFixed(2)}>{cumulativeGpa?.gpa.toFixed(2)}</span>
+          <span class="text-2xl text-muted"> / {max}</span>
+        </p>
+        <p class="mt-2 text-sm text-muted">{cumulativeGpa?.credits}학점 · 학기별 학점 가중 평균</p>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} class="w-full" role="img" aria-label="학기별 평점 그래프" data-grow-group>
+        {[4.0, 4.25, 4.5].map((g) => (
+          <g>
+            <line x1={PAD.l} x2={W - PAD.r} y1={py(g)} y2={py(g)} stroke="currentColor" opacity="0.12" />
+            <text x={PAD.l - 8} y={py(g) + 4} text-anchor="end" font-size="11" fill="currentColor" opacity="0.55" class="font-[family-name:var(--font-data)]">{g.toFixed(2)}</text>
+          </g>
+        ))}
+        {pts.map((p) =>
+          p.credits ? (
+            <rect x={p.x - 14} y={H - PAD.b - (p.credits / maxCredits) * 40} width="28" height={(p.credits / maxCredits) * 40} rx="3" fill="var(--color-mustard)" opacity="0.55" data-grow="y" />
+          ) : null,
+        )}
+        <path d={line} fill="none" stroke="var(--color-flame)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-draw />
+        {pts.map((p) => (
+          <g>
+            {p.y != null ? (
+              <>
+                <circle cx={p.x} cy={p.y} r="6" fill="var(--bg)" stroke="var(--color-flame)" stroke-width="3" />
+                <text x={p.x} y={p.y - 14} text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" class="font-[family-name:var(--font-data)]">{p.gpa}</text>
+              </>
+            ) : (
+              <circle cx={p.x} cy={py(4.25)} r="5" fill="none" stroke="currentColor" stroke-dasharray="2 3" opacity="0.4" />
+            )}
+            <text x={p.x} y={H - 24} text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">{p.term}</text>
+            <text x={p.x} y={H - 8} text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.5">{p.credits ? `${p.credits}학점` : '진행 중'}</text>
+          </g>
+        ))}
+      </svg>
+    </figure>
+  )
+}

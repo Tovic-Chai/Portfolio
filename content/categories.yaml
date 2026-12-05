@@ -1,0 +1,56 @@
+# 카테고리 정의. 새 카테고리 = 항목 추가 (페이지 자동 생성)
+# layout: ranking(순위 그래프) | paper(논문 목록) | case(사례 연구) | grid(카드) | map(지도·여행) | shelf(서재) | list(목록)
+- id: competition
+  label: 대회·수상
+  path: competitions
+  layout: ranking
+  description: 경진대회, 해커톤, 공모전 기록
+  order: 1
+- id: research
+  label: 연구·논문
+  path: research
+  layout: paper
+  description: 학술대회 논문, 학부연구생 연구
+  order: 2
+- id: project
+  label: 프로젝트
+  path: projects
+  layout: case
+  description: 직접 만든 앱, 게임, 서비스
+  order: 3
+- id: study
+  label: 대학 생활·학습
+  path: study
+  layout: list
+  description: 수업, 학습, 어학, 학업 기록
+  order: 4
+- id: assignment
+  label: 과제·보고서
+  path: assignments
+  layout: list
+  description: 학교에 제출한 과제와 보고서
+  order: 5
+- id: travel
+  label: 여행
+  path: travel
+  layout: map
+  description: 국내외 여행과 탐방
+  order: 6
+- id: reading
+  label: 독서
+  path: reading
+  layout: shelf
+  description: 읽은 책 정리와 소감
+  order: 7
+- id: special
+  label: 특별한 경험
+  path: special
+  layout: grid
+  description: 선발 프로그램, 특별한 기회
+  order: 8
+- id: activity
+  label: 동아리·기타 활동
+  path: activities
+  layout: grid
+  description: 동아리, 대외 활동, 기타 활동
+  order: 9

@@ -1,0 +1,80 @@
+---
+// 경험 카드. variant: row(별 불릿 목록) | tile(사진·색 블록) | rank(큰 순위 숫자)
+import { Image } from 'astro:assets';
+import Star from './Star.astro';
+import { type Experience, expUrl, formatPeriod, catById, cover, percentile, STATUS_LABEL } from '../lib/data';
+
+interface Props {
+  e: Experience;
+  variant?: 'row' | 'tile' | 'rank';
+  showCategory?: boolean;
+}
+const { e, variant = 'row', showCategory = false } = Astro.props;
+const c = cover(e);
+const top = percentile(e.result);
+const period = formatPeriod(e.period);
+const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
+---
+
+{
+  variant === 'row' && (
+    <a href={expUrl(e)} data-cat={e.category} class="group grid grid-cols-[1.25rem_5.5rem_1fr] items-baseline gap-x-3 gap-y-1 border-b border-line py-5 sm:grid-cols-[1.25rem_7rem_1fr_auto]">
+      <Star class="size-4 translate-y-0.5 text-[var(--cat)] transition-transform duration-500 group-hover:rotate-90" />
+      <span class="num text-lg sm:text-xl">{year || '—'}</span>
+      <span>
+        <span class="font-semibold group-hover:text-flame">{e.title}</span>
+        {e.subtitle && <span class="mt-0.5 block text-sm text-muted">{e.subtitle}</span>}
+      </span>
+      <span class="col-start-3 text-sm text-muted sm:col-start-4 sm:text-right">
+        {e.result.summary || (e.status !== 'done' ? STATUS_LABEL[e.status] : '')}
+        {showCategory && <span class="block text-xs">{catById[e.category]?.label}</span>}
+      </span>
+    </a>
+  )
+}
+
+{
+  variant === 'tile' && (
+    <a href={expUrl(e)} data-cat={e.category} class="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-line transition-shadow hover:ring-[var(--cat)]">
+      <div class="relative aspect-[16/10] overflow-hidden bg-[var(--cat)]">
+        {c?.image ? (
+          <Image src={c.image} alt={c.media.alt} widths={[480, 800]} sizes="(min-width: 768px) 33vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        ) : (
+          <div class="flex size-full items-end p-5 text-paper/90">
+            <span class="display-en text-5xl opacity-30">{e.title.slice(0, 1)}</span>
+          </div>
+        )}
+        {e.result.award && <span class="chip absolute top-3 right-3 bg-mustard! text-ink! font-semibold">{e.result.award}</span>}
+      </div>
+      <div class="flex flex-1 flex-col gap-1.5 p-5">
+        <span class="text-xs text-muted">
+          {showCategory && `${catById[e.category]?.label} · `}
+          {period || '날짜 미기재'}
+        </span>
+        <span class="text-lg leading-snug font-semibold group-hover:text-flame">{e.title}</span>
+        {e.subtitle && <span class="text-sm text-muted">{e.subtitle}</span>}
+        {e.result.summary && <span class="mt-auto pt-3 text-sm font-medium">{e.result.summary}</span>}
+      </div>
+    </a>
+  )
+}
+
+{
+  variant === 'rank' && (
+    <a href={expUrl(e)} data-cat={e.category} class="group grid grid-cols-[auto_1fr] items-center gap-5 border-b border-line py-6">
+      <span class="num w-28 text-right text-6xl leading-none text-[var(--cat)] sm:w-36 sm:text-7xl">
+        {e.result.rank ? (
+          <span data-count={e.result.rank}>{e.result.rank}</span>
+        ) : (
+          <span class="display block text-3xl leading-tight sm:text-4xl">{e.result.award || e.result.summary.split(/[,(]/)[0].trim() || '—'}</span>
+        )}
+      </span>
+      <span>
+        <span class="block text-lg font-semibold group-hover:text-flame">{e.title}</span>
+        <span class="mt-1 block text-sm text-muted">
+          {[formatPeriod(e.period), e.result.summary, top ? `상위 ${top}%` : ''].filter(Boolean).join(' · ')}
+        </span>
+      </span>
+    </a>
+  )
+}

@@ -1,0 +1,86 @@
+---
+// 대회 순위 그래프: 상위 % 막대 + 상위 3건 아이소메트릭 카드 쌓기
+import { ranked, expUrl } from '../lib/data';
+interface Props {
+  stack?: boolean;
+}
+const { stack = true } = Astro.props;
+const short = (t: string) => t.split(' — ')[0];
+const top3 = ranked.slice(0, 3);
+---
+
+<div class="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+  <div data-grow-group>
+    <p class="mb-5 text-sm text-muted">상위 % = 순위 ÷ 참가 인원 · 막대가 길수록 높은 순위</p>
+    <ul class="grid gap-4">
+      {
+        ranked.map(({ e, top }) => (
+          <li data-cat={e.category}>
+            <a href={expUrl(e)} class="group block">
+              <div class="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
+                <span class="font-semibold group-hover:text-flame">{short(e.title)}</span>
+                <span class="num shrink-0 text-base">
+                  {e.result.rank} / {e.result.total?.toLocaleString('ko-KR')}
+                </span>
+              </div>
+              <div class="relative h-7 overflow-hidden rounded-full bg-[var(--line)]">
+                <div class="flex h-full items-center justify-end rounded-full bg-[var(--cat)] pr-3 text-xs font-bold text-paper" style={`width:${Math.max(100 - top, 14)}%`} data-grow>
+                  상위 {top}%
+                </div>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  {
+    stack && top3.length > 0 && (
+      <div class="iso relative mx-auto hidden h-[360px] w-[360px] sm:block" data-stack aria-hidden="true">
+        {top3.map(({ e, top }, i) => (
+          <a href={expUrl(e)} tabindex="-1" class="iso-card" data-stack-card style={`--i:${i}`}>
+            <span class="num text-5xl leading-none text-navy">{e.result.rank}</span>
+            <span class="text-[0.8rem] font-semibold text-ink">{short(e.title)}</span>
+            <span class="text-xs text-signal">상위 {top}%</span>
+          </a>
+        ))}
+        <span class="iso-dot" />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .iso-card {
+    position: absolute;
+    left: 50%;
+    top: calc(210px - var(--i) * 78px);
+    width: 250px;
+    height: 150px;
+    margin-left: -125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: -16px 16px 0 var(--color-signal);
+    transform: rotateX(56deg) rotateZ(-38deg);
+    transform-origin: center;
+  }
+  .iso-card:nth-child(2) { background: #eef4fb; }
+  .iso-card:nth-child(3) { background: var(--color-mist); }
+  .iso-dot {
+    position: absolute;
+    left: 40px;
+    top: 30px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-mustard);
+    box-shadow: 0 0 0 9px rgb(244 179 35 / 0.25);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform: translate(24px, 18px); } }
+</style>
