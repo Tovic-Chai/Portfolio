@@ -10,8 +10,7 @@ const alone = everything.filter((i) => !linked.has(i.id));
 ---
 
 <Base title="관계도" description="기록 사이의 연결">
-  <PageHero title="관계도" en="NETWORK" description="기록에 적힌 직접 연결과 같은 태그로 이어진 기록" count={everything.length} countLabel="개 기록">
-    <Fragment slot="kicker">기록 연결</Fragment>
+  <PageHero title="관계도" en="NETWORK">
   </PageHero>
 
   <div class="wrap grid gap-12 py-10 md:py-14">
@@ -20,8 +19,7 @@ const alone = everything.filter((i) => !linked.has(i.id));
     {
       alone.length > 0 && (
         <section aria-labelledby="alone">
-          <h2 id="alone" class="mb-2 text-sm font-semibold text-muted">직접 연결 없는 기록 {alone.length}</h2>
-          <p class="mb-3 text-xs text-muted">기록의 "관련 기록 id"를 채우면 실선으로 연결</p>
+          <h2 id="alone" class="mb-2 text-sm font-semibold text-muted">직접 연결 없는 기록 {alone.length}건</h2>
           <ul class="flex flex-wrap gap-1.5">
             {alone.map((i) => (
               <li data-cat={i.kind}>

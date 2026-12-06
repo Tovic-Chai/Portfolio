@@ -13,13 +13,12 @@ const firstLine = (s: string) => s.split(/\r?\n/).find((l) => l.trim()) ?? '';
 
 <Base title="글" description="직접 쓴 글 모음" cat="writings">
   <section class="wrap max-w-[46rem] py-14 md:py-20">
-    <p class="mb-4 text-sm text-muted">글</p>
-    <h1 class="font-[family-name:var(--font-ko-serif)] text-[clamp(2.4rem,6vw,3.8rem)] leading-tight font-bold" data-split="now">차례</h1>
-    <p class="mt-4 text-muted">원문 그대로 · {writings.length}편</p>
+    <h1 class="font-[family-name:var(--font-ko-serif)] text-[clamp(2.4rem,6vw,3.8rem)] leading-tight font-bold" data-split="now">글</h1>
+    <p class="mt-4 text-muted">{writings.length}편</p>
 
     {
       writings.length === 0 ? (
-        <p class="empty-slot is-line mt-10">공개한 글 없음 · 기록 관리 프로그램 → 글에서 추가 (원문 그대로 저장)</p>
+        <p class="empty-slot is-line mt-10">기록 없음</p>
       ) : (
         <div class="mt-12 grid gap-12">
           {[...byYear].map(([y, list]) => (

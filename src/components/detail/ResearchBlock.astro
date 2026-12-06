@@ -28,8 +28,8 @@ const hasPapers = r.papers?.length > 0;
 const hasMat = r.materials?.length > 0 || r.code?.length > 0;
 const emptyLabels = [
   ...SECTIONS.filter(([k]) => !text(r[k])).map(([, l]) => l),
-  ...(hasPapers ? [] : ['관련 논문·발표']),
-  ...(hasMat ? [] : ['포스터·발표 자료·코드']),
+  ...(hasPapers ? [] : ['관련 논문과 발표']),
+  ...(hasMat ? [] : ['발표 자료, 포스터, 코드']),
   ...(text(r.next) ? [] : ['이후 탐색 방향']),
 ];
 const pdfs = (r.materials ?? []).filter((m: any) => /\.pdf($|\?)/i.test(m.url ?? m.file ?? ''));
@@ -45,7 +45,7 @@ const pdfs = (r.materials ?? []).filter((m: any) => /\.pdf($|\?)/i.test(m.url ??
   {
     r.claims?.length > 0 && (
       <div class="mb-10">
-        <h3 class="mb-3 text-sm font-semibold text-muted">주장 구분 — 아이디어 · 가설 · 실험 결과 · 확인된 사실 · 한계</h3>
+        <h3 class="mb-3 text-sm font-semibold text-muted">주장 구분</h3>
         <ClaimList claims={r.claims} />
       </div>
     )
@@ -78,7 +78,7 @@ const pdfs = (r.materials ?? []).filter((m: any) => /\.pdf($|\?)/i.test(m.url ??
       <div class="mt-10 grid gap-8 md:grid-cols-2">
         {hasPapers && (
           <div>
-            <h3 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">관련 논문·발표</h3>
+            <h3 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">관련 논문과 발표</h3>
             <ul class="grid gap-3">
               {r.papers.map((p: any) => (
                 <li class="rounded-xl bg-surface p-4 ring-1 ring-line">
@@ -91,7 +91,7 @@ const pdfs = (r.materials ?? []).filter((m: any) => /\.pdf($|\?)/i.test(m.url ??
         )}
         {hasMat && (
           <div>
-            <h3 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">발표 자료·포스터·코드</h3>
+            <h3 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">발표 자료, 포스터, 코드</h3>
             <ul class="grid gap-2 text-sm">
               {[...(r.materials ?? []), ...(r.code ?? [])].map((m: any) => (
                 <li>· <a href={m.url ?? m.file} class="text-flame underline underline-offset-4" rel="noopener">{m.label}</a></li>

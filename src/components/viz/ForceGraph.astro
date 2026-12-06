@@ -116,10 +116,10 @@ const r = (id: string) => 6 + Math.min(degree[id] ?? 0, 6) * 1.6;
           ))}
         </g>
       </svg>
-      {!compact && <p class="mt-2 text-xs text-muted">실선 = 기록에 적힌 직접 연결 · 점선 = 같은 태그 2개 이상 · 원 크기 = 연결 수 · 점을 끌어서 옮기기</p>}
+      {!compact && <p class="mt-2 text-xs text-muted">실선: 직접 연결, 점선: 같은 태그 2개 이상, 원 크기: 연결 수</p>}
     </div>
   ) : (
-    <div class="empty-slot h-40 justify-center">연결된 기록 없음 — 기록의 "관련 기록 id"를 채우면 관계도에 표시</div>
+    <div class="empty-slot is-line">연결된 기록 없음</div>
   )
 }
 

@@ -11,7 +11,7 @@ const top3 = ranked.slice(0, 3);
 
 <div class:list={['grid items-center gap-12', stack && 'lg:grid-cols-[1.3fr_1fr]']}>
   <div data-grow-group>
-    <p class="mb-5 text-sm text-muted">상위 % = 순위 ÷ 참가 인원 · 막대가 길수록 높은 순위</p>
+    <p class="mb-5 text-sm text-muted">상위 %: 순위 ÷ 참가 인원</p>
     <ul class="grid gap-4">
       {
         ranked.map(({ e, top }) => (
@@ -40,7 +40,7 @@ const top3 = ranked.slice(0, 3);
       <div class="iso relative mx-auto hidden h-[360px] w-[360px] sm:block" data-stack aria-hidden="true">
         {top3.map(({ e, top }, i) => (
           <a href={expUrl(e)} tabindex="-1" class="iso-card" data-stack-card style={`--i:${i}`}>
-            <span class="num text-5xl leading-none text-forest">{e.result.rank}</span>
+            <span class="text-base font-semibold text-forest">{e.result.total?.toLocaleString('ko-KR')}명 중 {e.result.rank}위</span>
             <span class="text-[0.8rem] font-semibold text-ink">{short(e.title)}</span>
             <span class="text-xs font-semibold text-flame">상위 {top}%</span>
           </a>

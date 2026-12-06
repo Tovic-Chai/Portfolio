@@ -21,6 +21,7 @@
 8. 글(`content/writings/`) 본문은 원문 그대로. 문장·띄어쓰기·기호 수정이나 해석 추가 금지.
 9. 노션 등에서 가져온 원문과 AI 분석은 섞지 않음. AI 분석은 `ai.yaml` (`summary`, `questions`).
 10. 연구 노트의 `claims` 는 확인 정도를 정확히: 확인되지 않은 것을 `fact`·`experiment` 로 올리지 않음.
+11. 화면 문구(제목, 라벨, 설명 줄)는 DESIGN.md 의 "Voice & Content Strategy" 규칙 (번역 사전 W-050~W-054 기준).
 
 ## 구조
 

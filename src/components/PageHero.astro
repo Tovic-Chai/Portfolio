@@ -1,15 +1,13 @@
 ---
 // 페이지 머리: 큰 한글 세리프 제목 + 반복되는 영문 외곽선 글자
-import Star from './Star.astro';
+// 제목 위 작은 라벨, 개수 스티커는 두지 않음 (번역 사전 W-053, W-054: 제목 되풀이 라벨, 큰 숫자 강조 금지)
 interface Props {
   title: string;
   en: string; // 외곽선으로 반복할 영문 단어
-  description?: string;
-  count?: number | string;
-  countLabel?: string;
+  description?: string; // 제목이 말하지 않는 사실만 (구성 나열, 사용법 금지)
   tone?: 'block' | 'paper';
 }
-const { title, en, description, count, countLabel = '건', tone = 'block' } = Astro.props;
+const { title, en, description, tone = 'block' } = Astro.props;
 ---
 
 <section class:list={['relative overflow-hidden', tone === 'block' ? 'bg-[var(--block)] text-[var(--block-fg)]' : 'bg-bg']}>
@@ -18,17 +16,8 @@ const { title, en, description, count, countLabel = '건', tone = 'block' } = As
     <span class="outline-text pl-[12vw] text-[clamp(4rem,11vw,9rem)]" data-drift="8">{en}</span>
   </div>
   <div class="wrap relative py-12 md:py-16">
-    <p class="mb-5 flex items-center gap-2 text-sm opacity-80"><Star class="size-4 text-flame" /><slot name="kicker" /></p>
     <h1 class="display max-w-[12em] text-[clamp(2.4rem,6vw,4.5rem)]" data-split="now">{title}</h1>
     {description && <p class="mt-6 max-w-[34rem] text-lg opacity-85">{description}</p>}
     <slot />
   </div>
-  {
-    count !== undefined && (
-      <div data-sticker class="absolute right-[6%] bottom-8 hidden size-24 flex-col items-center justify-center rounded-full bg-mustard text-center text-ink md:flex">
-        <span class="num text-3xl leading-none">{count}</span>
-        <span class="text-xs">{countLabel}</span>
-      </div>
-    )
-  }
 </section>

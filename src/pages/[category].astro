@@ -33,8 +33,7 @@ const others = categories.filter((x) => x.id !== c.id);
 ---
 
 <Base title={c.label} description={c.description} cat={c.id}>
-  <PageHero title={c.label} en={EN[c.id] ?? c.path.toUpperCase()} description={c.description} count={list.length}>
-    <Fragment slot="kicker">분류별 기록</Fragment>
+  <PageHero title={c.label} en={EN[c.id] ?? c.path.toUpperCase()} description={c.description}>
   </PageHero>
 
   <div class="wrap py-10 md:py-14">
@@ -42,7 +41,7 @@ const others = categories.filter((x) => x.id !== c.id);
       list.length === 0 && (
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map(() => (
-            <div class="empty-slot aspect-[4/3] justify-center text-center">기록 자리 — 기록 관리 프로그램에서 추가</div>
+            <div class="empty-slot aspect-[4/3] justify-center text-center">기록 자리</div>
           ))}
         </div>
       )
@@ -103,9 +102,7 @@ const others = categories.filter((x) => x.id !== c.id);
                 {cv?.image ? (
                   <Image src={cv.image} alt={cv.media.alt} widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 ) : (
-                  <div class="flex size-full flex-col justify-between border-t-4 border-[var(--cat)] p-6 text-[var(--cat)]">
-                    <Star class="size-8" />
-                    <span class="display-en text-[clamp(2.4rem,6vw,4.5rem)] break-all">{e.title.split(' ')[0]}</span>
+                  <div class="flex size-full items-end border-t-4 border-[var(--cat)] p-6">
                     <span class="text-xs text-muted">대표 이미지 자리</span>
                   </div>
                 )}
@@ -182,7 +179,7 @@ const others = categories.filter((x) => x.id !== c.id);
               <span class="w-14 shrink-0 rounded-t-sm border-2 border-dashed border-line" style={`height:${160 + (i % 4) * 18}px`} aria-hidden="true" />
             ))}
           </div>
-          <p class="mt-4 text-sm text-muted">{list.length ? `${list.length}권` : '책 기록 자리 — 기록 관리 프로그램에서 "독서" 카테고리로 추가'}</p>
+          <p class="mt-4 text-sm text-muted">{list.length ? `${list.length}권` : '책 기록 자리'}</p>
         </div>
       )
     }

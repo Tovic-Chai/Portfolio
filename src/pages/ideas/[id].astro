@@ -44,7 +44,7 @@ const short = (t: string) => t.split(' — ')[0];
         {
           ai && (ai.summary || ai.questions?.length) && (
             <aside class="mt-12 rounded-xl border border-dashed border-line p-5 text-sm">
-              <p class="mb-2 font-semibold text-muted">AI 분석 · 원문 아님</p>
+              <p class="mb-2 font-semibold text-muted">AI 분석 (원문 아님)</p>
               {ai.summary && <p class="leading-relaxed">{ai.summary}</p>}
               {ai.questions?.length > 0 && (
                 <ul class="mt-3 grid gap-1 text-muted">

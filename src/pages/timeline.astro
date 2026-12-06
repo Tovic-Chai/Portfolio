@@ -54,14 +54,13 @@ const yearList = [...years].reverse();
 ---
 
 <Base title="타임라인" description="모든 활동의 기간과 1차·2차 일정">
-  <PageHero title="전체 활동 타임라인" en="TIMELINE" description="활동 잔디, 기간 막대, 단계별 일정(접수 · 1차 · 2차 · 시상)" count={events.length} countLabel="개 일정">
-    <Fragment slot="kicker">타임라인</Fragment>
+  <PageHero title="전체 활동 타임라인" en="TIMELINE">
   </PageHero>
 
   <!-- 활동 잔디 -->
   <section class="wrap pt-10 md:pt-14" data-hm-root>
     <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-      <h2 class="display text-3xl" data-split>활동 잔디</h2>
+      <h2 class="display text-3xl" data-split>활동 히트맵</h2>
       <div class="flex flex-wrap gap-1.5" role="group" aria-label="기간">
         <button type="button" class="chip chip-outline hm-tab text-xs" data-hm="recent" aria-pressed="true">최근 1년</button>
         {yearList.map((y) => <button type="button" class="chip chip-outline hm-tab num text-xs" data-hm={y} aria-pressed="false">{y}</button>)}

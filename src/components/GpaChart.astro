@@ -20,11 +20,8 @@ const maxCredits = Math.max(...terms.map((t) => t.credits ?? 0), 1);
     <figure class="grid gap-8 md:grid-cols-[auto_1fr] md:items-end">
       <div>
         <p class="text-sm text-muted">누적 평점</p>
-        <p class="num text-7xl leading-none">
-          <span data-count={cumulativeGpa?.gpa.toFixed(2)}>{cumulativeGpa?.gpa.toFixed(2)}</span>
-          <span class="text-2xl text-muted"> / {max}</span>
-        </p>
-        <p class="mt-2 text-sm text-muted">{cumulativeGpa?.credits}학점 · 학기별 학점 가중 평균</p>
+        <p class="num text-3xl">{cumulativeGpa?.gpa.toFixed(2)} / {max}</p>
+        <p class="mt-2 text-sm text-muted">{cumulativeGpa?.credits}학점 기준, 학기별 학점 가중 평균</p>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} class="w-full" role="img" aria-label="학기별 평점 그래프" data-grow-group>
         {[4.0, 4.25, 4.5].map((g) => (

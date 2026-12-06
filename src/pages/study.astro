@@ -16,8 +16,7 @@ const coursesOf = (t: any) => courses.filter((x) => x.term === t.term);
 ---
 
 <Base title={c.label} description={c.description} cat="study">
-  <PageHero title={c.label} en="STUDY" description="학기별 성적, 수강 과목, 그 학기에 한 일" count={terms.length} countLabel="학기">
-    <Fragment slot="kicker">학업 기록</Fragment>
+  <PageHero title={c.label} en="STUDY">
   </PageHero>
 
   <div class="wrap grid gap-16 py-10 md:py-14">
@@ -34,7 +33,7 @@ const coursesOf = (t: any) => courses.filter((x) => x.term === t.term);
               <li class="grid gap-x-10 gap-y-3 border-b border-line py-7 md:grid-cols-[12rem_1fr]">
                 <div>
                   <p class="font-[family-name:var(--font-ko-serif)] text-xl font-bold">{t.label}</p>
-                  <p class="num mt-1 text-sm text-muted">{[t.gpa != null && `평점 ${t.gpa.toFixed(2)}`, t.credits && `${t.credits}학점`].filter(Boolean).join(' · ') || '진행 중'}</p>
+                  <p class="num mt-1 text-sm text-muted">{[t.gpa != null && `평점 ${t.gpa.toFixed(2)}`, t.credits && `${t.credits}학점`].filter(Boolean).join(', ') || '진행 중'}</p>
                 </div>
                 <div class="grid gap-4">
                   {cs.length > 0 ? (
@@ -72,13 +71,13 @@ const coursesOf = (t: any) => courses.filter((x) => x.term === t.term);
           })
         }
       </ol>
-      {courses.length === 0 && <p class="empty-slot is-line mt-4">수강 과목 없음 · 기록 관리 프로그램 → 수강 과목에서 학기별 추가 (공개 여부 과목마다 선택)</p>}
+      {courses.length === 0 && <p class="empty-slot is-line mt-4">수강 과목 없음</p>}
     </section>
 
     {
       studyList.length > 0 && (
         <section aria-labelledby="study-recs">
-          <h2 id="study-recs" class="display mb-4 text-3xl" data-split>학습·과제 기록</h2>
+          <h2 id="study-recs" class="display mb-4 text-3xl" data-split>학습과 과제 기록</h2>
           <div class="border-t border-line">
             {studyList.map((e) => (
               <ExpCard e={e} variant="row" showCategory />

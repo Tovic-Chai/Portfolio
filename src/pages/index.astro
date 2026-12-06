@@ -32,11 +32,16 @@ import {
 } from '../lib/data';
 
 const info = [profile.university, profile.major, profile.grade ? `${profile.grade}학년` : ''].filter(Boolean);
+// 숫자는 범위와 함께 한 줄로 (번역 사전 W-024, W-053)
+const comps = byCategory('competition');
+const awards = comps.filter((e) => e.result.award).length;
+const papers = experiences.filter((e) => e.tags.includes('학술대회'));
+const papersPlanned = papers.filter((e) => e.status !== 'done').length;
 const facts = [
-  { label: '기록', value: experiences.length, unit: '건' },
-  { label: '대회·수상', value: byCategory('competition').length, unit: '건' },
-  { label: '학술대회 논문', value: experiences.filter((e) => e.tags.includes('학술대회')).length, unit: '편' },
-  ...(cumulativeGpa ? [{ label: '누적 평점', value: cumulativeGpa.gpa.toFixed(2), unit: `/ ${academics.scale}` }] : []),
+  { label: '공개 기록', value: `${experiences.length}건` },
+  { label: '대회 참가', value: `${comps.length}건${awards ? ` (수상 ${awards}건)` : ''}` },
+  { label: '학술대회 논문', value: `${papers.length}편${papersPlanned ? ` (발표 예정 ${papersPlanned}편 포함)` : ''}` },
+  ...(cumulativeGpa ? [{ label: '누적 평점', value: `${cumulativeGpa.gpa.toFixed(2)} / ${academics.scale} (${cumulativeGpa.credits}학점)` }] : []),
 ];
 
 // 대표 경험: 최신 성과(프로젝트·여행 제외) + 사진 있는 대표 프로젝트 1건. 개수 = content/site.yaml home.highlights
@@ -57,8 +62,6 @@ const tiles = [
   { key: 'books', label: '서재', href: url('/library/'), list: [...books.map((b) => b.title), ...byCategory('reading').map((e) => e.title)] },
 ];
 const latestYear = years[years.length - 1];
-const badge = (e: (typeof experiences)[number]) =>
-  e.result.rank ? `${e.result.rank}위` : e.result.award || e.result.summary.split(/[,(]/)[0].trim() || catById[e.category]?.label;
 ---
 
 <Base>
@@ -93,16 +96,12 @@ const badge = (e: (typeof experiences)[number]) =>
       </div>
     </div>
   </section>
-  <div class="relative h-10 bg-ink">
-    <a href="#intro" data-sticker class="absolute top-0 left-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-mustard text-center text-xs leading-tight font-semibold text-ink">
-      아래로<br />스크롤
-    </a>
-  </div>
+  <div class="h-3 bg-ink" aria-hidden="true"></div>
 
   <!-- 2. 소개 -->
   <section id="intro" class="wrap grid gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-16">
     <div>
-      <h2 class="display text-[clamp(2.2rem,5vw,3.6rem)]" data-split>안녕하세요,<br />{profile.name}입니다</h2>
+      <h2 class="display text-[clamp(2.2rem,5vw,3.6rem)]" data-split>소개</h2>
       <div class="mt-6 max-w-[34rem]">
         {profile.bio ? <p class="text-lg">{profile.bio}</p> : <p class="empty-slot is-line">자기소개 자리</p>}
       </div>
@@ -122,15 +121,12 @@ const badge = (e: (typeof experiences)[number]) =>
         </div>
       </dl>
     </div>
-    <dl class="grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl bg-line ring-1 ring-line" data-reveal-group>
+    <dl class="self-start border-t border-line">
       {
         facts.map((f) => (
-          <div class="bg-bg p-5">
-            <dt class="text-sm text-muted">{f.label}</dt>
-            <dd class="mt-1 whitespace-nowrap">
-              <span class="num text-4xl" data-count={f.value}>{f.value}</span>
-              <span class="ml-1 text-sm text-muted">{f.unit}</span>
-            </dd>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line py-3">
+            <dt class="text-muted">{f.label}</dt>
+            <dd>{f.value}</dd>
           </div>
         ))
       }
@@ -141,8 +137,8 @@ const badge = (e: (typeof experiences)[number]) =>
   <section class="wrap grid gap-10 pb-12 md:pb-16 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
     <div>
       <div class="mb-4 flex items-baseline justify-between gap-3">
-        <h2 class="font-[family-name:var(--font-ko-serif)] text-2xl font-bold">지금 진행 중</h2>
-        <a href={url('/research/')} class="text-sm text-muted hover:text-flame">연구 노트 →</a>
+        <h2 class="font-[family-name:var(--font-ko-serif)] text-2xl font-bold">진행 중</h2>
+        <a href={url('/research/')} class="text-sm text-muted hover:text-flame">연구 노트</a>
       </div>
       <ul class="border-t border-line">
         {
@@ -163,7 +159,7 @@ const badge = (e: (typeof experiences)[number]) =>
     </div>
     <div class="min-w-0">
       <div class="mb-4 flex items-baseline justify-between gap-3">
-        <h2 class="font-[family-name:var(--font-ko-serif)] text-2xl font-bold">활동 잔디</h2>
+        <h2 class="font-[family-name:var(--font-ko-serif)] text-2xl font-bold">활동 히트맵</h2>
         <span class="flex gap-3 text-sm text-muted">
           <a href={url('/timeline/')} class="hover:text-flame">타임라인</a>
           {latestYear && <a href={url(`/year/${latestYear}/`)} class="hover:text-flame">{latestYear} 회고</a>}
@@ -196,7 +192,7 @@ const badge = (e: (typeof experiences)[number]) =>
                       {c?.image ? (
                         <Image src={c.image} alt={c.media.alt} widths={[200]} sizes="96px" class="size-full object-cover" />
                       ) : (
-                        <span class="px-1.5 text-center font-[family-name:var(--font-ko-serif)] text-lg leading-tight font-bold text-mustard md:text-xl">{badge(e)}</span>
+                        <span class="size-2.5 rounded-full bg-[var(--cat)]" />
                       )}
                     </span>
                     <span class="min-w-0">
@@ -243,7 +239,7 @@ const badge = (e: (typeof experiences)[number]) =>
                     <span class="size-2 shrink-0 rounded-full bg-[var(--cat)]" />
                     <span class="truncate font-[family-name:var(--font-ko-serif)] text-lg font-bold group-hover:text-mustard">{t.label}</span>
                   </span>
-                  <span class="num text-2xl text-paper/85">{t.list.length}</span>
+                  <span class="num text-lg text-paper/85">{t.list.length}</span>
                 </span>
                 {t.list.length ? <span class="truncate text-xs text-paper/60">{t.list.slice(0, 2).join(' · ')}</span> : <span class="text-xs text-paper/45">기록 자리</span>}
               </a>

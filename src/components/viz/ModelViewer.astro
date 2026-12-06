@@ -10,7 +10,6 @@ const { src, alt, poster } = Astro.props;
 
 <div class="model-box relative aspect-square overflow-hidden rounded-xl bg-surface ring-1 ring-line" data-model={src} data-alt={alt} data-poster={poster}>
   {poster && <img src={poster} alt={alt} class="size-full object-contain" />}
-  <span class="absolute bottom-3 left-3 text-xs text-muted">끌어서 돌리기 · 휠로 확대</span>
 </div>
 
 <script>

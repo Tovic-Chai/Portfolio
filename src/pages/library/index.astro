@@ -28,8 +28,7 @@ const blanks = Math.max(6 - rows.length, 2);
 ---
 
 <Base title="서재" description="읽은 책, 읽는 중인 책, 읽고 싶은 책" cat="books">
-  <PageHero title="서재" en="LIBRARY" description="읽은 책 · 읽는 중 · 읽고 싶은 책" count={rows.length} countLabel="권">
-    <Fragment slot="kicker">책 기록</Fragment>
+  <PageHero title="서재" en="LIBRARY">
   </PageHero>
 
   <div class="wrap py-10 md:py-14" data-lib>
@@ -55,7 +54,7 @@ const blanks = Math.max(6 - rows.length, 2);
         }
         {Array.from({ length: blanks }).map((_, i) => <span class="w-12 shrink-0 rounded-t-[3px] border-2 border-dashed border-line" style={`height:${130 + (i % 3) * 16}px`} aria-hidden="true" />)}
       </div>
-      {rows.length === 0 && <p class="empty-slot is-line mt-4">책 기록 없음 · 기록 관리 프로그램 → 서재에서 추가 (표지·인상 깊은 문장·생각)</p>}
+      {rows.length === 0 && <p class="empty-slot is-line mt-4">기록 없음</p>}
     </div>
 
     <!-- 목록 -->
@@ -84,7 +83,7 @@ const blanks = Math.max(6 - rows.length, 2);
             ))}
           </ul>
         ) : (
-          <p class="empty-slot is-line">책 기록 없음</p>
+          <p class="empty-slot is-line">기록 없음</p>
         )
       }
     </div>

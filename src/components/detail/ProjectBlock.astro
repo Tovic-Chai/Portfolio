@@ -38,11 +38,11 @@ const emptyLabels = [...(p.features?.length ? [] : ['구현한 기능']), ...(p.
       <>
         {p.world && <p class="mb-8 max-w-[42rem] font-[family-name:var(--font-ko-serif)] text-xl leading-relaxed">{p.world}</p>}
         {p.numbers?.length > 0 && (
-          <dl class="mb-10 flex flex-wrap gap-x-10 gap-y-4 border-y border-line py-5" data-reveal-group>
+          <dl class="mb-10 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
             {p.numbers.map((n: any) => (
-              <div>
-                <dt class="text-xs text-muted">{n.label}</dt>
-                <dd class="num mt-1 text-xl">{n.value}</dd>
+              <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+                <dt class="text-muted">{n.label}</dt>
+                <dd>{n.value}</dd>
               </div>
             ))}
           </dl>
@@ -127,7 +127,7 @@ const emptyLabels = [...(p.features?.length ? [] : ['구현한 기능']), ...(p.
   {
     p.decisions?.length > 0 && (
       <div class="mt-10">
-        <h3 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">기술적인 결정·개선</h3>
+        <h3 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">기술적인 결정과 개선</h3>
         <ul class="grid gap-3 sm:grid-cols-2">
           {p.decisions.map((d: any) => (
             <li class="rounded-xl bg-surface p-4 ring-1 ring-line">

@@ -628,7 +628,7 @@
         {
           "file": "content/experiences/ai-on-innovator-2026/media/suneung-guard.webp",
           "alt": "수능 AI 커닝 차단 시스템 결과 페이지 첫 화면. 4중 검문과 핵심 수치",
-          "caption": "결과 페이지 — 수능 AI 커닝 차단 시스템",
+          "caption": "수능 AI 커닝 차단 시스템 결과 페이지",
           "cover": true,
           "type": "image"
         }
@@ -1722,7 +1722,7 @@
         {
           "file": "content/experiences/dacon-web-minigame/media/space-guarder.webp",
           "alt": "SPACE GUARDER 시작 화면. 조작 방법과 게임 설명",
-          "caption": "시작 화면 — SPACE GUARDER, 우주 탄막 서바이벌",
+          "caption": "SPACE GUARDER 시작 화면 (우주 탄막 서바이벌)",
           "cover": true,
           "type": "image"
         }

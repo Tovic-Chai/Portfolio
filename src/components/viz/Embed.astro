@@ -19,7 +19,7 @@ const label = { app: '여기서 바로 써 보기', pdf: 'PDF 열기', video: '�
     {poster && <img src={poster} alt="" class="absolute inset-0 size-full object-cover opacity-80" />}
     <button type="button" class="embed-play absolute inset-0 grid place-items-center gap-2 text-center">
       <span class="chip bg-ink! px-5! py-2.5! text-paper!">{label}</span>
-      <span class="text-xs text-muted">{kind === 'pdf' ? '휴대폰에서는 첫 페이지만 보일 수 있음 · 아래 링크로 열기' : '누르면 불러옴'}</span>
+      {kind === 'pdf' && <span class="text-xs text-muted">휴대폰에서는 첫 페이지만 보일 수 있음</span>}
     </button>
   </div>
   <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-sm">

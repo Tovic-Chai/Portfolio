@@ -23,7 +23,7 @@ const mixed = new Set(places.map((p) => p.kind)).size > 1;
       {mixed && (
         <p class="flex gap-4 border-t border-line bg-surface px-5 pt-3 text-xs text-muted">
           <span class="flex items-center gap-1.5"><span class="travel-pin is-trip scale-75" />여행</span>
-          <span class="flex items-center gap-1.5"><span class="travel-pin scale-75" />행사·활동 장소</span>
+          <span class="flex items-center gap-1.5"><span class="travel-pin scale-75" />행사, 활동 장소</span>
         </p>
       )}
       {list && (
@@ -37,7 +37,7 @@ const mixed = new Set(places.map((p) => p.kind)).size > 1;
       )}
     </div>
   ) : (
-    <div class="empty-slot h-24 justify-center">지도 자리 — 기록에 장소(places) 좌표 추가 시 표시</div>
+    <div class="empty-slot h-24 justify-center">지도 자리</div>
   )
 }
 

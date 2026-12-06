@@ -19,9 +19,7 @@ const mediums = (Object.entries(CREATIVE_MEDIUMS) as [string, string][]).filter(
 <Base title="창작" description="그림, 3D, 게임, 영상 등 직접 만든 것" cat="creative" dark>
   <div class="creative-dark">
     <section class="wrap py-14 md:py-20">
-      <p class="mb-4 text-sm text-paper/60">창작</p>
-      <h1 class="display text-[clamp(2.6rem,7vw,5rem)]" data-split="now">만든 것들</h1>
-      <p class="mt-4 max-w-[34rem] text-paper/70">그림 · 3D · 캐릭터 · 게임 · 영상 · 음악 — 완성작과 제작 과정</p>
+      <h1 class="display text-[clamp(2.6rem,7vw,5rem)]" data-split="now">창작</h1>
       {
         mediums.length > 0 && (
           <div class="mt-8 flex flex-wrap gap-1.5" role="group" aria-label="분야">
@@ -54,7 +52,7 @@ const mediums = (Object.entries(CREATIVE_MEDIUMS) as [string, string][]).filter(
             ))}
           </div>
         ) : (
-          <p class="rounded-lg border border-dashed border-paper/20 px-4 py-2.5 text-xs text-paper/55">창작 기록 없음 · 기록 관리 프로그램 → 창작에서 추가 (사진·3D 모델·영상, 제작 과정·버전)</p>
+          <p class="rounded-lg border border-dashed border-paper/20 px-4 py-2.5 text-xs text-paper/55">기록 없음</p>
         )
       }
     </section>

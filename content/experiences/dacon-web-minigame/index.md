@@ -57,7 +57,7 @@ record:
 media:
   - file: media/space-guarder.webp
     alt: SPACE GUARDER 시작 화면. 조작 방법과 게임 설명
-    caption: 시작 화면 — SPACE GUARDER, 우주 탄막 서바이벌
+    caption: SPACE GUARDER 시작 화면 (우주 탄막 서바이벌)
     cover: true
 links:
   - label: 게임 플레이

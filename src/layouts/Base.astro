@@ -134,15 +134,14 @@ const active = (href: string) => path.startsWith(href);
     <footer class:list={['border-t border-paper/10 bg-ink text-paper', !dark && 'mt-16']}>
       <div class="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_2fr]">
         <div>
-          <p class="display text-3xl">{profile.name}</p>
-          <p class="mt-2 text-sm text-paper/70">{[profile.university, profile.major].filter(Boolean).join(' · ')}</p>
+          <p class="text-sm text-paper/70">{[profile.university, profile.major].filter(Boolean).join(', ')}</p>
           <div class="mt-5 flex flex-wrap gap-2">
             {(profile.links ?? []).filter((l: any) => l.url).map((l: any) => <a href={l.url} class="chip bg-paper! text-ink!" rel="me noopener">{l.label}</a>)}
           </div>
         </div>
         <nav aria-label="바닥 메뉴" class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
           <div>
-            <p class="mb-2 text-xs text-paper/50">내용</p>
+            <p class="mb-2 text-xs text-paper/50">주요 페이지</p>
             <ul class="grid gap-1.5">{nav.map((n) => <li><a href={url(n.href)} class="hover:text-mustard">{n.label}</a></li>)}</ul>
           </div>
           <div>
@@ -165,7 +164,7 @@ const active = (href: string) => path.startsWith(href);
         </nav>
       </div>
       <div class="wrap border-t border-paper/15 py-5 text-xs text-paper/60">
-        모든 내용은 직접 작성한 기록 기반 · <a href={site.repository} class="underline">GitHub 저장소</a>
+        <a href={site.repository} class="underline">GitHub 저장소</a>
       </div>
     </footer>
 

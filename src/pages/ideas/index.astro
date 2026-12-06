@@ -14,9 +14,8 @@ const STAGE_MARK: Record<string, string> = { note: '○', developing: '◐', org
 const graphIds = ideas.flatMap((i) => [i.id, ...connections(i.id).map((x) => x.id)]);
 ---
 
-<Base title="아이디어" description="생각과 아이디어를 분야·단계별로 모은 노트" cat="ideas">
-  <PageHero title="아이디어" en="IDEAS" description="떠오른 생각을 메모 → 발전 중 → 정리됨 순으로 키우는 노트" count={ideas.length} countLabel="개">
-    <Fragment slot="kicker">생각 노트</Fragment>
+<Base title="아이디어" description="분야와 단계별 아이디어 기록" cat="ideas">
+  <PageHero title="아이디어" en="IDEAS">
   </PageHero>
 
   <div class="wrap py-10 md:py-14" data-idea-root>
@@ -39,7 +38,7 @@ const graphIds = ideas.flatMap((i) => [i.id, ...connections(i.id).map((x) => x.i
 
     {
       ideas.length === 0 ? (
-        <p class="empty-slot is-line mt-6">공개한 아이디어 없음 · 기록 관리 프로그램 → 아이디어에서 추가 (노션 페이지 가져오기 가능)</p>
+        <p class="empty-slot is-line mt-6">기록 없음</p>
       ) : (
         <ul class="mt-2 grid gap-x-10 md:grid-cols-2">
           {ideas.map((i) => {
@@ -70,8 +69,8 @@ const graphIds = ideas.flatMap((i) => [i.id, ...connections(i.id).map((x) => x.i
     {
       ideas.length > 0 && (
         <section class="mt-16" aria-labelledby="idea-graph">
-          <h2 id="idea-graph" class="display mb-2 text-3xl" data-split>생각 관계도</h2>
-          <p class="mb-6 text-sm text-muted">아이디어끼리, 그리고 연구·프로젝트와의 연결</p>
+          <h2 id="idea-graph" class="display mb-2 text-3xl" data-split>관계도</h2>
+          <p class="mb-6 text-sm text-muted">아이디어와 연구, 프로젝트의 연결</p>
           <ForceGraph ids={[...new Set(graphIds)]} height={420} />
         </section>
       )

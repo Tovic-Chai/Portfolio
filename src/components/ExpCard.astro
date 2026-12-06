@@ -40,9 +40,7 @@ const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
         {c?.image ? (
           <Image src={c.image} alt={c.media.alt} widths={[480, 800]} sizes="(min-width: 768px) 33vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
-          <div class="flex size-full items-end justify-between border-t-4 border-[var(--cat)] p-5 text-[var(--cat)]">
-            <span class="display-en text-5xl opacity-30">{e.title.slice(0, 1)}</span>
-          </div>
+          <div class="size-full border-t-4 border-[var(--cat)]" />
         )}
         {e.result.award && <span class="chip absolute top-3 right-3 bg-mustard! text-ink! font-semibold">{e.result.award}</span>}
       </div>
@@ -61,19 +59,12 @@ const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
 
 {
   variant === 'rank' && (
-    <a href={expUrl(e)} data-cat={e.category} class="group grid grid-cols-[auto_1fr] items-center gap-5 border-b border-line py-6">
-      <span class="num w-28 text-right text-6xl leading-none text-[var(--cat)] sm:w-36 sm:text-7xl">
-        {e.result.rank ? (
-          <span data-count={e.result.rank}>{e.result.rank}</span>
-        ) : (
-          <span class="display block text-3xl leading-tight sm:text-4xl">{e.result.award || e.result.summary.split(/[,(]/)[0].trim() || '—'}</span>
-        )}
-      </span>
+    <a href={expUrl(e)} data-cat={e.category} class="group grid grid-cols-[1.25rem_1fr] items-baseline gap-x-3 border-b border-line py-5">
+      <span class="size-2.5 translate-y-[-1px] rounded-full bg-[var(--cat)]" />
       <span>
         <span class="block text-lg font-semibold group-hover:text-flame">{e.title}</span>
-        <span class="mt-1 block text-sm text-muted">
-          {[formatPeriod(e.period), e.result.summary, top ? `상위 ${top}%` : ''].filter(Boolean).join(' · ')}
-        </span>
+        <span class="mt-1 block">{[e.result.summary, top ? `상위 ${top}%` : ''].filter(Boolean).join(', ') || '결과 미기재'}</span>
+        {formatPeriod(e.period) && <span class="num mt-0.5 block text-sm text-muted">{formatPeriod(e.period)}</span>}
       </span>
     </a>
   )

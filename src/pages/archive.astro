@@ -9,8 +9,7 @@ const groups = years.map((y) => ({ y, list: experiences.filter((e) => (yearOf(e)
 ---
 
 <Base title="전체 경험 아카이브" description="모든 공개 기록을 연도·분류별로">
-  <PageHero title="전체 경험 아카이브" en="ARCHIVE" description="연도별 모든 공개 기록. 분류 버튼으로 걸러보기" count={experiences.length}>
-    <Fragment slot="kicker">아카이브</Fragment>
+  <PageHero title="전체 경험 아카이브" en="ARCHIVE">
   </PageHero>
 
   <div class="sticky top-16 z-30 border-b border-line bg-bg/90 backdrop-blur-md">
@@ -41,7 +40,7 @@ const groups = years.map((y) => ({ y, list: experiences.filter((e) => (yearOf(e)
         </section>
       ))
     }
-    <p id="arc-empty" hidden class="empty-slot justify-center">이 분류의 기록 없음</p>
+    <p id="arc-empty" hidden class="empty-slot justify-center">기록 없음</p>
   </div>
 </Base>
 

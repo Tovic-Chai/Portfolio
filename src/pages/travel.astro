@@ -22,8 +22,7 @@ for (const e of visits)
 ---
 
 <Base title={c.label} description={c.description} cat="travel">
-  <PageHero title={c.label} en="JOURNEY" description="여행과, 대회·학회로 다녀온 곳" count={trips.length + venues.size} countLabel="곳">
-    <Fragment slot="kicker">여행 기록</Fragment>
+  <PageHero title={c.label} en="JOURNEY">
   </PageHero>
 
   <div class="wrap grid gap-16 py-10 md:py-14">
@@ -32,7 +31,7 @@ for (const e of visits)
         <div><dt class="text-muted">여행</dt><dd class="num text-2xl">{trips.length}</dd></div>
         <div><dt class="text-muted">나라</dt><dd class="text-lg font-semibold">{countries.join(', ') || '—'}</dd></div>
         <div><dt class="text-muted">도시</dt><dd class="text-lg font-semibold">{cities.join(', ') || '—'}</dd></div>
-        <div><dt class="text-muted">행사로 다녀온 곳</dt><dd class="num text-2xl">{venues.size}</dd></div>
+        <div><dt class="text-muted">행사 방문 장소</dt><dd class="num text-2xl">{venues.size}</dd></div>
       </dl>
       <TravelMap items={[...trips, ...visits]} list={false} />
     </section>
@@ -71,15 +70,15 @@ for (const e of visits)
             );
           })
         }
-        <p class="empty-slot is-line">다음 여행 자리 · 기록 관리 프로그램 → 새 기록 → 분류 "여행"</p>
+        <p class="empty-slot is-line">다음 여행 자리</p>
       </div>
     </section>
 
     {
       venues.size > 0 && (
         <section aria-labelledby="venues">
-          <h2 id="venues" class="display mb-2 text-3xl" data-split>다녀온 곳</h2>
-          <p class="mb-6 text-sm text-muted">대회·학회·행사로 간 장소</p>
+          <h2 id="venues" class="display mb-2 text-3xl" data-split>방문 장소</h2>
+          <p class="mb-6 text-sm text-muted">대회, 학회, 행사</p>
           <ul class="grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
             {[...venues.values()].map((v) => (
               <li class="border-b border-line py-4">
