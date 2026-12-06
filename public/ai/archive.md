@@ -309,7 +309,7 @@
 - 결과: 기능 목록과 MVP 우선순위 정리
 - AI 추론 역량 (사실 아님): 서비스 기획
 
-### 고2 스마트팜
+### 스마트팜
 
 - id: `highschool-smartfarm` · 파일: `content/experiences/highschool-smartfarm/index.md`
 - 기간: 미기재 (날짜 출처: unknown)

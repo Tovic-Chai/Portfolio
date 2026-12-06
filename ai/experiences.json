@@ -2111,8 +2111,37 @@
       "updated": "2026-12-05"
     },
     {
+      "id": "developer-club",
+      "title": "디벨로퍼",
+      "category": "activity",
+      "tags": [
+        "동아리"
+      ],
+      "period": {
+        "start": "",
+        "end": "",
+        "dateSource": "unknown"
+      },
+      "status": "done",
+      "featured": false,
+      "skills": [],
+      "record": {},
+      "links": [],
+      "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-06",
+        "questions": [
+          "어떤 동아리인지, 활동 기간과 내용은?"
+        ]
+      },
+      "file": "content/experiences/developer-club/index.md",
+      "updated": "2026-12-05"
+    },
+    {
       "id": "highschool-smartfarm",
-      "title": "고2 스마트팜",
+      "title": "스마트팜",
       "subtitle": "고등학교 2학년 프로젝트",
       "category": "project",
       "tags": [
@@ -2164,35 +2193,6 @@
         ]
       },
       "file": "content/experiences/highschool-smartfarm/index.md",
-      "updated": "2026-12-05"
-    },
-    {
-      "id": "developer-club",
-      "title": "디벨로퍼",
-      "category": "activity",
-      "tags": [
-        "동아리"
-      ],
-      "period": {
-        "start": "",
-        "end": "",
-        "dateSource": "unknown"
-      },
-      "status": "done",
-      "featured": false,
-      "skills": [],
-      "record": {},
-      "links": [],
-      "media": [],
-      "ai": {
-        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
-        "generatedBy": "claude-opus-5-5",
-        "generatedAt": "2026-12-06",
-        "questions": [
-          "어떤 동아리인지, 활동 기간과 내용은?"
-        ]
-      },
-      "file": "content/experiences/developer-club/index.md",
       "updated": "2026-12-05"
     },
     {

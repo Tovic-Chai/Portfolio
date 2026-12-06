@@ -395,8 +395,19 @@
       "file": "content/experiences/c-hanoi/index.md"
     },
     {
+      "id": "developer-club",
+      "title": "디벨로퍼",
+      "category": "activity",
+      "period": "",
+      "tags": [
+        "동아리"
+      ],
+      "featured": false,
+      "file": "content/experiences/developer-club/index.md"
+    },
+    {
       "id": "highschool-smartfarm",
-      "title": "고2 스마트팜",
+      "title": "스마트팜",
       "category": "project",
       "period": "",
       "tags": [
@@ -407,17 +418,6 @@
       ],
       "featured": false,
       "file": "content/experiences/highschool-smartfarm/index.md"
-    },
-    {
-      "id": "developer-club",
-      "title": "디벨로퍼",
-      "category": "activity",
-      "period": "",
-      "tags": [
-        "동아리"
-      ],
-      "featured": false,
-      "file": "content/experiences/developer-club/index.md"
     },
     {
       "id": "jangwang-game",

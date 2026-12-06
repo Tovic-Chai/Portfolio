@@ -188,11 +188,16 @@ const latestYear = years[years.length - 1];
               return (
                 <li data-cat={e.category}>
                   <a href={expUrl(e)} class="group flex h-full items-center gap-4 rounded-2xl bg-ink/25 p-4 ring-1 ring-paper/10 transition-colors hover:bg-ink/35 hover:ring-mustard/60 md:gap-5 md:p-5">
-                    <span class="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-paper/[0.06] ring-1 ring-paper/10 md:size-24" data-anchor>
+                    <span class="relative grid size-20 shrink-0 place-items-center md:size-24">
                       {c?.image ? (
-                        <Image src={c.image} alt={c.media.alt} widths={[200]} sizes="96px" class="size-full object-cover" />
+                        <span class="size-full overflow-hidden rounded-xl ring-1 ring-paper/10" data-anchor>
+                          <Image src={c.image} alt={c.media.alt} widths={[200]} sizes="96px" class="size-full object-cover" />
+                        </span>
                       ) : (
-                        <span class="size-2.5 rounded-full bg-[var(--cat)]" />
+                        // 사진 없음: 빈 사진 칸 대신 경로 위의 작은 원
+                        <span class="grid size-11 place-items-center rounded-full bg-[var(--block)] ring-1 ring-mustard/50" data-anchor>
+                          <span class="size-2.5 rounded-full bg-[var(--cat)]" />
+                        </span>
                       )}
                     </span>
                     <span class="min-w-0">

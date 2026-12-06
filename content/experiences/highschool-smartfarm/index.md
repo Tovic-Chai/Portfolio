@@ -1,6 +1,6 @@
 ---
 id: highschool-smartfarm
-title: 고2 스마트팜
+title: 스마트팜
 subtitle: 고등학교 2학년 프로젝트
 category: project
 tags:

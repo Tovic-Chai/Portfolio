@@ -34,23 +34,65 @@ function offsetIn(el: HTMLElement, scope: HTMLElement) {
   return { x, y };
 }
 
+// 꺾은선을 둥근 모서리 경로로
+function roundedPath(pts: { x: number; y: number }[], r: number) {
+  let d = `M${pts[0].x},${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]];
+    const r1 = Math.min(r, Math.hypot(b.x - a.x, b.y - a.y) / 2, Math.hypot(c.x - b.x, c.y - b.y) / 2);
+    const u = (p: { x: number; y: number }) => {
+      const len = Math.hypot(p.x - b.x, p.y - b.y) || 1;
+      return { x: b.x + ((p.x - b.x) / len) * r1, y: b.y + ((p.y - b.y) / len) * r1 };
+    };
+    const s = u(a);
+    const e = u(c);
+    d += ` L${s.x},${s.y} Q${b.x},${b.y} ${e.x},${e.y}`;
+  }
+  const last = pts[pts.length - 1];
+  return `${d} L${last.x},${last.y}`;
+}
+
+// 카드 사이 이동 경로: 글자 위를 지나지 않도록 카드 바깥 빈 줄로만 이동 (지그재그, 겹침 없음)
+// 점(data-anchor) → 세로로 빈 줄 → 가로로 다음 점의 x → 세로로 다음 점
+// 같은 행: 위에서 들어온 점은 아래 빈 줄로, 아래에서 들어온 점(또는 첫 점)은 위 빈 줄로 나감
 function layoutPath(scope: HTMLElement, path: SVGPathElement) {
   const svg = path.ownerSVGElement!;
   if (getComputedStyle(scope).position === 'static') scope.style.position = 'relative';
   svg.setAttribute('viewBox', `0 0 ${scope.offsetWidth} ${scope.offsetHeight}`);
-  const pts = [...scope.querySelectorAll<HTMLElement>('[data-anchor]')].map((a) => {
+  const nodes = [...scope.querySelectorAll<HTMLElement>('[data-anchor]')].map((a) => {
     const o = offsetIn(a, scope);
-    return { x: o.x + a.offsetWidth / 2, y: o.y + a.offsetHeight / 2 };
+    const card = (a.closest('li') ?? a) as HTMLElement;
+    const c = offsetIn(card, scope);
+    return { x: o.x + a.offsetWidth / 2, y: o.y + a.offsetHeight / 2, top: c.y, bottom: c.y + card.offsetHeight };
   });
-  if (pts.length < 2) return;
-  let d = `M${pts[0].x},${pts[0].y}`;
-  for (let i = 1; i < pts.length; i++) {
-    const p = pts[i - 1];
-    const q = pts[i];
-    const my = (p.y + q.y) / 2;
-    d += ` C${p.x},${my} ${q.x},${my} ${q.x},${q.y}`;
+  if (nodes.length < 2) return;
+  const pts: { x: number; y: number }[] = [{ x: nodes[0].x, y: nodes[0].y }];
+  let entered: 'above' | 'below' | null = null;
+  for (let i = 1; i < nodes.length; i++) {
+    const p = nodes[i - 1];
+    const q = nodes[i];
+    if (Math.abs(p.x - q.x) < 1) {
+      pts.push({ x: q.x, y: q.y }); // 같은 세로줄 (휴대폰 1열)
+      entered = q.y > p.y ? 'above' : 'below';
+      continue;
+    }
+    let lane: number;
+    if (q.top >= p.bottom) {
+      lane = (p.bottom + q.top) / 2; // 아래 행: 두 행 사이
+      entered = 'above';
+    } else if (p.top >= q.bottom) {
+      lane = (q.bottom + p.top) / 2; // 위 행
+      entered = 'below';
+    } else if (entered === 'above') {
+      lane = Math.max(p.bottom, q.bottom) + 8; // 같은 행, 아래 빈 줄
+      entered = 'below';
+    } else {
+      lane = Math.min(p.top, q.top) - 8; // 같은 행, 위 빈 줄
+      entered = 'above';
+    }
+    pts.push({ x: p.x, y: lane }, { x: q.x, y: lane }, { x: q.x, y: q.y });
   }
-  path.setAttribute('d', d);
+  path.setAttribute('d', roundedPath(pts, 14));
 }
 
 function init() {
@@ -58,6 +100,7 @@ function init() {
   mm = gsap.matchMedia();
   mm.add({ motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' }, (ctx) => {
     const { reduce } = ctx.conditions as { reduce: boolean };
+    const cleanups: (() => void)[] = [];
     document.documentElement.classList.add('motion-ready');
     if (reduce) {
       document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => (el.textContent = el.dataset.count ?? el.textContent));
@@ -170,11 +213,16 @@ function init() {
       const dot = scope.querySelector<SVGElement>('.dot');
       if (!path || !dot) return;
       layoutPath(scope, path);
-      gsap.fromTo(path, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: scope, start: 'top 60%', end: 'bottom 70%', scrub: 1 } });
+      // 창 크기·글꼴이 바뀌면 경로를 다시 계산하고 두 애니메이션도 새 경로로 다시 기록
+      const relayout = () => layoutPath(scope, path);
+      ScrollTrigger.addEventListener('refreshInit', relayout);
+      cleanups.push(() => ScrollTrigger.removeEventListener('refreshInit', relayout));
+      const st = { trigger: scope, start: 'top 60%', end: 'bottom 70%', scrub: 1, invalidateOnRefresh: true };
+      gsap.fromTo(path, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { ...st } });
       gsap.to(dot, {
         motionPath: { path, align: path, alignOrigin: [0.5, 0.5] },
         ease: 'none',
-        scrollTrigger: { trigger: scope, start: 'top 60%', end: 'bottom 70%', scrub: 1 },
+        scrollTrigger: { ...st },
       });
     });
 
@@ -202,6 +250,8 @@ function init() {
         scrollTrigger: { trigger: el, start: 'top 92%', once: true },
       });
     });
+
+    return () => cleanups.forEach((f) => f());
   });
 
   // 폰트·이미지 로드 후 위치 재계산
