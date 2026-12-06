@@ -62,7 +62,13 @@
     "byId": "by-id/{id}.json",
     "byCategory": "by-category/{category}.json",
     "byYear": "by-year/{yyyy}.json",
-    "tags": "tags.json"
+    "tags": "tags.json",
+    "ideas": "ideas.json",
+    "writings": "writings.json",
+    "creative": "creative.json",
+    "books": "books.json",
+    "courses": "courses.json",
+    "questions": "questions.md"
   },
   "experiences": [
     {

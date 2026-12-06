@@ -9,7 +9,8 @@ grade: 2            # 학년
 enrolled: "2025-03" # 입학
 location: 경주
 photo: ""           # content/media/profile.jpg 처럼 지정
-interests: []       # 관심 분야
+interests: []       # 관심 분야 (연구·기술)
+hobbies: []         # 개인 관심사 (취미 등)
 links:
   - label: GitHub
     url: https://github.com/Tovic-Chai

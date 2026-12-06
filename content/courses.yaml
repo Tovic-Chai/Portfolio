@@ -1,0 +1,12 @@
+# 수강 과목. 학기(term)는 profile.yaml 의 academics.terms 와 같은 표기 (예: "1-1")
+# type: 전공 | 교양 | 기타  ·  related: 관련 기록 id  ·  visibility: public | private
+# 예시 (# 지우고 채우기):
+# - id: course-id
+#   term: "1-1"
+#   name: 과목 이름
+#   type: 전공
+#   field: 분야
+#   notes: 배운 내용 메모
+#   related: [관련-기록-id]
+#   visibility: public
+[]

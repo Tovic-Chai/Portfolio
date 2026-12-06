@@ -1,0 +1,55 @@
+---
+// 글 한 편: 원문을 고치지 않고 그대로 표시 (Markdown 변환 없음, 줄바꿈·공백 유지)
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { writings, url, entryUrl, entryImage, formatDate, connections, kindLabel, type Entry } from '../../lib/data';
+
+export function getStaticPaths() {
+  return writings.map((w) => ({ params: { id: w.id }, props: { w } }));
+}
+const { w } = Astro.props as { w: Entry };
+const idx = writings.findIndex((x) => x.id === w.id);
+const newer = writings[idx - 1];
+const older = writings[idx + 1];
+const photos = (w.media ?? []).map((m: any) => ({ m, image: entryImage(w, m.file) })).filter((x: any) => x.image);
+const links = connections(w.id);
+---
+
+<Base title={w.title || formatDate(w.date) || '글'} description={(w.body ?? '').slice(0, 80)} cat="writings">
+  <article class="wrap max-w-[38rem] py-14 md:py-20">
+    <nav class="mb-10 text-sm text-muted" aria-label="위치"><a href={url('/writing/')} class="hover:text-flame">글 차례</a></nav>
+    <header class="mb-12">
+      {w.title && <h1 class="font-[family-name:var(--font-ko-serif)] text-[clamp(1.8rem,4.5vw,2.6rem)] leading-snug font-bold">{w.title}</h1>}
+      <p class="num mt-3 text-sm text-muted">{formatDate(w.date)}</p>
+    </header>
+
+    <div class="writing-body font-[family-name:var(--font-ko-serif)] text-[1.08rem] leading-[2.05] whitespace-pre-wrap break-keep">{w.body}</div>
+
+    {
+      photos.length > 0 && (
+        <div class="mt-14 grid gap-6">
+          {photos.map(({ m, image }: any) => (
+            <figure>
+              <Image src={image} alt={m.alt} widths={[600, 1000]} sizes="(min-width: 640px) 38rem, 100vw" class="w-full rounded-md" />
+              {m.caption && <figcaption class="mt-2 text-sm text-muted">{m.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      links.length > 0 && (
+        <p class="mt-14 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-5 text-sm text-muted">
+          <span>함께 보기</span>
+          {links.map((l) => <a href={entryUrl(l.collection, l.id)} class="underline underline-offset-4 hover:text-flame">{l.title.split(' — ')[0]} <span class="text-xs">{kindLabel(l.kind)}</span></a>)}
+        </p>
+      )
+    }
+
+    <nav class="mt-16 grid grid-cols-2 gap-6 border-t border-line pt-6 text-sm" aria-label="다른 글">
+      <span>{older && <a href={entryUrl('writings', older.id)} class="hover:text-flame">← {older.title || formatDate(older.date)}</a>}</span>
+      <span class="text-right">{newer && <a href={entryUrl('writings', newer.id)} class="hover:text-flame">{newer.title || formatDate(newer.date)} →</a>}</span>
+    </nav>
+  </article>
+</Base>

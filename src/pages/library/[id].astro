@@ -1,0 +1,93 @@
+---
+// 책 한 권: 표지 · 정보 · 인상 깊은 문장 · 생각 · 연결된 연구·아이디어
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/viz/Prose.astro';
+import { books, BOOK_STATUS, url, entryUrl, entryImage, connections, kindLabel, formatPeriod, type Entry } from '../../lib/data';
+
+export function getStaticPaths() {
+  return books.map((b) => ({ params: { id: b.id }, props: { b } }));
+}
+const { b } = Astro.props as { b: Entry };
+const img = b.cover ? entryImage(b, b.cover) : null;
+const links = connections(b.id);
+---
+
+<Base title={b.title} description={[b.author, b.summary].filter(Boolean).join(' · ')} cat="books">
+  <article class="wrap py-10 md:py-14">
+    <nav class="mb-8 text-sm text-muted" aria-label="위치"><a href={url('/library/')} class="hover:text-flame">서재</a></nav>
+    <div class="grid gap-10 md:grid-cols-[14rem_1fr] md:gap-14">
+      <div>
+        {
+          img ? (
+            <Image src={img} alt={`${b.title} 표지`} widths={[280, 560]} sizes="14rem" class="w-full max-w-56 rounded-md shadow-lg" />
+          ) : (
+            <div class="flex aspect-[2/3] w-full max-w-56 flex-col justify-between rounded-md border-l-8 border-[var(--cat)] bg-surface p-5 ring-1 ring-line">
+              <span class="font-[family-name:var(--font-ko-serif)] text-xl leading-snug font-bold">{b.title}</span>
+              <span class="text-xs text-muted">표지 자리</span>
+            </div>
+          )
+        }
+      </div>
+      <div class="min-w-0">
+        <p class="mb-3 flex flex-wrap gap-2 text-xs">
+          <span class="chip bg-[var(--cat)]! text-[var(--cat-ink)]!">{BOOK_STATUS[b.status as keyof typeof BOOK_STATUS] ?? b.status}</span>
+          {b.field && <span class="chip chip-outline">{b.field}</span>}
+        </p>
+        <h1 class="font-[family-name:var(--font-ko-serif)] text-[clamp(2rem,4.5vw,3rem)] leading-tight font-bold">{b.title}</h1>
+        {b.author && <p class="mt-2 text-lg text-muted">{b.author}</p>}
+        {formatPeriod(b.period) && <p class="num mt-2 text-sm text-muted">{formatPeriod(b.period)}</p>}
+        {b.summary && <p class="mt-6 max-w-[40rem] leading-relaxed">{b.summary}</p>}
+
+        {
+          b.quotes?.length > 0 && (
+            <section class="mt-12" aria-labelledby="quotes">
+              <h2 id="quotes" class="mb-4 text-sm font-semibold text-muted">인상 깊은 문장</h2>
+              <div class="grid gap-6">
+                {b.quotes.map((q: any) => (
+                  <figure class="border-l-4 border-[var(--cat)] pl-5">
+                    <blockquote class="font-[family-name:var(--font-ko-serif)] text-xl leading-relaxed whitespace-pre-line">{q.text}</blockquote>
+                    {(q.page || q.note) && <figcaption class="mt-2 text-sm text-muted">{[q.page && `p.${q.page}`, q.note].filter(Boolean).join(' · ')}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )
+        }
+        {
+          b.thoughts && (
+            <section class="mt-12">
+              <h2 class="mb-3 text-sm font-semibold text-muted">생각</h2>
+              <p class="max-w-[40rem] leading-relaxed whitespace-pre-line">{b.thoughts}</p>
+            </section>
+          )
+        }
+        {
+          b.review && (
+            <section class="mt-12">
+              <h2 class="mb-3 text-sm font-semibold text-muted">정리</h2>
+              <Prose md={b.review} />
+            </section>
+          )
+        }
+        {
+          links.length > 0 && (
+            <section class="mt-12 border-t border-line pt-6">
+              <h2 class="mb-3 text-sm font-semibold text-muted">연결된 연구·아이디어</h2>
+              <ul class="flex flex-wrap gap-2">
+                {links.map((l) => (
+                  <li data-cat={l.kind}>
+                    <a href={entryUrl(l.collection, l.id)} class="chip chip-outline hover:text-flame">
+                      <span class="size-2 rounded-full bg-[var(--cat)]" />
+                      {l.title.split(' — ')[0]} <span class="text-xs text-muted">{kindLabel(l.kind)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</Base>

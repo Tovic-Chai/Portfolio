@@ -54,7 +54,9 @@
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
+/* 밝은 화면 안에서도 어둡게 쓰는 구역 (창작 갤러리 등): data-theme="dark" 를 그 구역에 붙임 */
+:root[data-theme='dark'],
+[data-theme='dark'] {
   --bg: #121a15;
   --fg: #efe7d6;
   --muted: #a9a491;
@@ -73,11 +75,20 @@
 [data-cat='travel'] { --cat: #b4532a; }
 [data-cat='special'] { --cat: #c4623d; }
 [data-cat='activity'] { --cat: #1a1a17; }
-:root[data-theme='dark'] [data-cat='research'] { --cat: #8fbf9d; }
-:root[data-theme='dark'] [data-cat='travel'] { --cat: #f0a27a; }
-:root[data-theme='dark'] :is([data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat: #d9b48a; }
-:root[data-theme='dark'] [data-cat='activity'] { --cat: #efe7d6; --cat-ink: #1a1a17; }
-:root[data-theme='dark'] :is([data-cat='research'], [data-cat='travel'], [data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat-ink: #1a1a17; }
+/* 경험 외 묶음 */
+[data-cat='ideas'] { --cat: #b8913a; --cat-ink: #1a1a17; }
+[data-cat='writings'] { --cat: #7d6b55; }
+[data-cat='creative'] { --cat: #46705a; }
+[data-cat='books'] { --cat: #8b5e34; }
+[data-theme='dark'] [data-cat='ideas'] { --cat: #e0bb64; }
+[data-theme='dark'] [data-cat='writings'] { --cat: #cdbb9f; --cat-ink: #1a1a17; }
+[data-theme='dark'] [data-cat='creative'] { --cat: #9cc6ac; --cat-ink: #1a1a17; }
+[data-theme='dark'] [data-cat='books'] { --cat: #d9b48a; --cat-ink: #1a1a17; }
+[data-theme='dark'] [data-cat='research'] { --cat: #8fbf9d; }
+[data-theme='dark'] [data-cat='travel'] { --cat: #f0a27a; }
+[data-theme='dark'] :is([data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat: #d9b48a; }
+[data-theme='dark'] [data-cat='activity'] { --cat: #efe7d6; --cat-ink: #1a1a17; }
+[data-theme='dark'] :is([data-cat='research'], [data-cat='travel'], [data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat-ink: #1a1a17; }
 
 @layer base {
   html {
@@ -168,6 +179,13 @@
     display: flex;
     align-items: center;
     padding: 0.75rem 1rem;
+  }
+  /* 빈 칸 여러 개를 한 줄로 모은 표시 */
+  .empty-slot.is-line {
+    min-height: 0;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
   }
 }
 

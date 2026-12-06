@@ -1,0 +1,59 @@
+---
+// 여행 기록 (기록의 travel 블록): 날짜별 일정, 방문 장소, 기억, 음식·문화
+import { formatDate, site } from '../../lib/data';
+interface Props {
+  t: Record<string, any>;
+}
+const { t } = Astro.props;
+const showEmpty = site.showEmptySlots !== false;
+const BLOCKS: [string, string][] = [
+  ['visited', '직접 적은 방문 장소'],
+  ['memories', '기억에 남는 경험'],
+  ['food', '음식·문화'],
+  ['thoughts', '당시의 생각'],
+];
+const has = (k: string) => (Array.isArray(t[k]) ? t[k].length > 0 : !!t[k]);
+const filled = BLOCKS.filter(([k]) => has(k));
+const empty = BLOCKS.filter(([k]) => !has(k));
+---
+
+<section id="journal" class="scroll-mt-24">
+  <h2 class="display mb-6 text-3xl">여행 기록</h2>
+  <dl class="mb-10 grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
+    <div><dt class="text-muted">나라</dt><dd class="mt-0.5 font-semibold">{t.countries?.join(', ') || '미작성'}</dd></div>
+    <div><dt class="text-muted">도시</dt><dd class="mt-0.5 font-semibold">{t.cities?.join(', ') || '미작성'}</dd></div>
+    <div class="col-span-2"><dt class="text-muted">함께한 사람</dt><dd class="mt-0.5 font-semibold">{t.companions || '미작성'}</dd></div>
+  </dl>
+
+  {
+    t.itinerary?.length > 0 && (
+      <ol class="relative mb-12 grid gap-0 border-l-2 border-[var(--cat)] pl-6" data-reveal-group>
+        {t.itinerary.map((d: any) => (
+          <li class="relative pb-8">
+            <span class="absolute top-1.5 -left-[33px] size-4 rounded-full border-[3px] border-[var(--cat)] bg-bg" />
+            <p class="num text-sm text-muted">
+              {d.day}일차 · {formatDate(d.date)}
+              {d.source && <span class="ml-2 rounded-full border border-current px-2 text-[0.7rem]">{d.source}</span>}
+            </p>
+            <p class="mt-1 font-[family-name:var(--font-ko-serif)] text-lg font-bold">{d.note}</p>
+            {!d.photo && showEmpty && <span class="empty-slot is-line mt-2 inline-flex">이날 사진 자리</span>}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    filled.length > 0 && (
+      <div class="grid gap-10 md:grid-cols-2">
+        {filled.map(([k, label]) => (
+          <div>
+            <h3 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">{label}</h3>
+            {k === 'visited' ? <ul class="flex flex-wrap gap-2">{t.visited.map((v: string) => <li class="chip chip-outline">{v}</li>)}</ul> : <p class="whitespace-pre-line">{t[k]}</p>}
+          </div>
+        ))}
+      </div>
+    )
+  }
+  {showEmpty && empty.length > 0 && <p class="empty-slot is-line mt-2">미작성 칸: {empty.map(([, l]) => l).join(' · ')}</p>}
+</section>

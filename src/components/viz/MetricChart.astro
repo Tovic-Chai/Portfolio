@@ -1,0 +1,60 @@
+---
+// 정량 비교 막대 (빌드 시 HTML/SVG, 막대는 data-grow 로 늘어남)
+// metric: { title, unit?, note?, lowerBetter?, kind?: 'beforeAfter', rows: [{label, value} | {label, before, after, unit}] }
+interface Props {
+  metric: any;
+  tone?: 'paper' | 'dark';
+}
+const { metric: m, tone = 'paper' } = Astro.props;
+const rows = m.rows ?? [];
+const fmt = (v: number, unit = m.unit ?? '') => `${Number(v).toLocaleString('ko-KR')}${unit}`;
+const max = Math.max(...rows.map((r: any) => Number(r.value ?? Math.max(r.before ?? 0, r.after ?? 0))), 1);
+// 가장 좋은 값 강조 (lowerBetter 면 최솟값)
+const values = rows.map((r: any) => Number(r.value)).filter((v: number) => !Number.isNaN(v));
+const best = values.length ? (m.lowerBetter ? Math.min(...values) : Math.max(...values)) : null;
+---
+
+<figure class:list={['metric', tone === 'dark' && 'metric-dark']} data-grow-group>
+  <figcaption class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+    <span class="font-semibold">{m.title}</span>
+    <span class="text-xs text-muted">{[m.note, m.lowerBetter ? '낮을수록 좋음' : ''].filter(Boolean).join(' · ')}</span>
+  </figcaption>
+  {
+    m.kind === 'beforeAfter' ? (
+      <ul class="grid gap-4">
+        {rows.map((r: any) => {
+          const top = Math.max(r.before, r.after, 1);
+          return (
+            <li>
+              <div class="mb-1 text-sm">{r.label}</div>
+              <div class="grid grid-cols-[3.5rem_1fr_auto] items-center gap-2 text-xs">
+                <span class="text-muted">제거 전</span>
+                <span class="h-3 rounded-full bg-[var(--line)]">
+                  <span class="block h-full rounded-full bg-forest dark:bg-paper/70" style={`width:${(r.before / top) * 100}%`} data-grow />
+                </span>
+                <span class="num w-14 text-right">{fmt(r.before, r.unit ?? '')}</span>
+                <span class="text-muted">제거 후</span>
+                <span class="h-3 rounded-full bg-[var(--line)]">
+                  <span class="block h-full rounded-full bg-flame" style={`width:${(r.after / top) * 100}%`} data-grow />
+                </span>
+                <span class="num w-14 text-right">{fmt(r.after, r.unit ?? '')}</span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <ul class="grid gap-2.5">
+        {rows.map((r: any) => (
+          <li class="grid grid-cols-[minmax(7rem,11rem)_1fr_auto] items-center gap-3 text-sm">
+            <span class="truncate">{r.label}{r.note && <span class="text-xs text-muted"> ({r.note})</span>}</span>
+            <span class="h-5 rounded-md bg-[var(--line)]">
+              <span class:list={['block h-full rounded-md', Number(r.value) === best ? 'bg-flame' : 'bg-forest/70 dark:bg-paper/50']} style={`width:${(Number(r.value) / max) * 100}%`} data-grow />
+            </span>
+            <span class:list={['num w-16 text-right', Number(r.value) === best && 'text-flame']}>{fmt(r.value)}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</figure>

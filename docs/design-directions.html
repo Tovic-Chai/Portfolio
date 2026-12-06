@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>디자인 방향 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Pretendard Variable', sans-serif; background: #d9d6cf; color: #1a1a17; word-break: keep-all; }
+  .bar { position: sticky; top: 0; z-index: 50; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 10px; background: rgb(217 214 207 / .92); backdrop-filter: blur(8px); }
+  .bar button { font: 600 14px 'Pretendard Variable'; border: 1px solid #b9b4a9; background: #f6f3ec; border-radius: 99px; padding: 8px 14px; cursor: pointer; }
+  .bar button.on { background: #1a1a17; color: #f6f3ec; border-color: #1a1a17; }
+  .wrap { max-width: 1180px; margin: 0 auto 60px; padding: 0 14px; }
+  .spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 16px 0; }
+  .spec > div { background: #f6f3ec; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; }
+  .spec h4 { margin: 0 0 5px; font-size: 12px; color: #6b675d; font-weight: 600; }
+  .sw { display: flex; gap: 5px; flex-wrap: wrap; } .sw span { display: inline-flex; flex-direction: column; font-size: 10.5px; color: #555; }
+  .sw i { width: 34px; height: 34px; border-radius: 7px; border: 1px solid rgb(0 0 0 / .1); margin-bottom: 2px; }
+  .frame { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .45); }
+  .ph { display: grid; place-items: center; font-size: 12px; opacity: .6; border: 1.5px dashed currentColor; }
+  img { display: block; max-width: 100%; }
+  .dir { display: none; } .dir.on { display: block; }
+
+  /* ===== A. 에디토리얼 아카이브 ===== */
+  .A { --f:#2d4a37; --p:#f3ecdd; --p2:#e9dfca; --m:#d8a849; --t:#c4623d; --k:#1a1a17; background: var(--p); color: var(--k); }
+  .A .serif { font-family: 'Gowun Batang', serif; font-weight: 700; }
+  .A .en { font-family: Fraunces, serif; font-variation-settings: 'opsz' 144; }
+  .A .out { font-family: Fraunces, serif; font-weight: 300; color: transparent; -webkit-text-stroke: 1.3px var(--m); white-space: nowrap; line-height: .9; }
+  .A .hero { background: var(--f); color: var(--p); padding: 44px 48px 36px; display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: end; position: relative; overflow: hidden; }
+  .A .hero .ph { aspect-ratio: 4/5; background: var(--t); color: var(--k); border: 0; }
+  .A .hero h1 { font-size: 112px; margin: 0; line-height: .85; font-weight: 800; }
+  .A .hero .meta { display: flex; justify-content: space-between; align-items: end; margin-top: 18px; gap: 20px; }
+  .A .now { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 40px 48px; }
+  .A .now ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .A .now li { border-top: 2px solid var(--k); padding-top: 10px; }
+  .A .now small { color: var(--t); font-weight: 600; }
+  .A .mag { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; padding: 0 48px 40px; }
+  .A .mag .feat { grid-row: span 2; } .A .mag img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .A .mag .feat img { aspect-ratio: 4/3; }
+  .A .strip { background: var(--k); color: var(--p); padding: 26px 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .A .strip b { font-family: Fraunces, serif; font-size: 36px; color: var(--m); display: block; font-weight: 600; }
+  .A .types { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0; border-top: 1px solid rgb(0 0 0 / .15); }
+  .A .types > div { padding: 28px; border-right: 1px solid rgb(0 0 0 / .15); }
+  .A .claim { display: flex; gap: 8px; margin: 6px 0; font-size: 13px; } .A .claim i { font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 99px; height: fit-content; white-space: nowrap; }
+
+  /* ===== B. 다크 시네마틱 ===== */
+  .B { --bg:#111512; --s:#1b221d; --bone:#ede6d6; --brass:#c9a55b; --ember:#b85c3a; --moss:#5f7353; background: var(--bg); color: var(--bone); }
+  .B .hero { position: relative; height: 520px; overflow: hidden; }
+  .B .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.7) brightness(.55); }
+  .B .hero .txt { position: absolute; left: 48px; bottom: 44px; right: 48px; }
+  .B .hero h1 { font-family: 'Noto Serif KR', serif; font-weight: 900; font-size: 96px; margin: 0; letter-spacing: -.02em; }
+  .B .hero p { font-family: Fraunces, serif; font-style: italic; font-size: 22px; color: var(--brass); margin: 6px 0 0; }
+  .B .chap { padding: 48px; display: grid; grid-template-columns: 160px 1fr; gap: 32px; border-top: 1px solid rgb(237 230 214 / .1); }
+  .B .chap h2 { font-family: Fraunces, serif; font-style: italic; font-weight: 400; color: var(--brass); font-size: 28px; margin: 0; }
+  .B .reel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .B .reel figure { margin: 0; position: relative; } .B .reel img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: saturate(.8); }
+  .B .reel figcaption { position: absolute; left: 12px; bottom: 10px; font-weight: 600; text-shadow: 0 2px 8px #000; }
+  .B .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .B .nums b { font-family: Fraunces, serif; font-size: 52px; font-weight: 300; display: block; color: var(--bone); }
+  .B .nums span { font-size: 13px; color: rgb(237 230 214 / .6); }
+  .B .paper { background: var(--bone); color: #1b1d1a; border-radius: 4px; padding: 26px 30px; }
+  .B .paper h3 { font-family: 'Noto Serif KR', serif; margin: 0 0 6px; }
+  .B .graph { height: 220px; background: radial-gradient(circle at 50% 50%, rgb(201 165 91 / .12), transparent 60%); border-radius: 12px; }
+
+  /* ===== C. 디지털 뮤지엄 ===== */
+  .C { --w:#f6f5f1; --c:#22231f; --sage:#7f8c6e; --rust:#a8553a; --ochre:#c49a45; --line:#d9d6cd; background: var(--w); color: var(--c); }
+  .C .hero { padding: 60px 56px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: end; border-bottom: 1px solid var(--line); }
+  .C .hero h1 { font-family: 'Gowun Batang', serif; font-size: 84px; margin: 0; line-height: 1; }
+  .C .label { font-size: 12px; line-height: 1.7; border-left: 2px solid var(--c); padding-left: 10px; color: #55564f; }
+  .C .label b { color: var(--c); font-size: 13px; }
+  .C .rooms { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); }
+  .C .rooms div { padding: 18px 16px; border-right: 1px solid var(--line); font-size: 13px; }
+  .C .rooms div b { display: block; font-family: 'Gowun Batang', serif; font-size: 20px; margin-top: 4px; }
+  .C .rooms div:nth-child(1) b { color: var(--rust); } .C .rooms div:nth-child(2) b { color: var(--sage); } .C .rooms div:nth-child(3) b { color: var(--ochre); }
+  .C .hall { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding: 48px 56px; align-items: end; }
+  .C .hall figure { margin: 0; } .C .hall img { width: 100%; background: #e8e6df; padding: 14px; aspect-ratio: auto; }
+  .C .hall figcaption { margin-top: 12px; }
+  .C .case { padding: 40px 56px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+  .C .case > div { padding: 0 24px; border-left: 1px solid var(--line); } .C .case > div:first-child { border-left: 0; padding-left: 0; }
+
+  /* ===== D. 연구 노트·가든 ===== */
+  .D { --pa:#fbfaf6; --ink:#1f2420; --g:#2d4a37; --hl:#efd88d; --t:#c4623d; --mute:#6c6f68; background: var(--pa) repeating-linear-gradient(0deg, transparent 0 27px, rgb(45 74 55 / .06) 27px 28px); color: var(--ink); }
+  .D .top { display: grid; grid-template-columns: 260px 1fr 260px; gap: 0; min-height: 560px; }
+  .D aside { padding: 28px 22px; border-right: 1px solid rgb(31 36 32 / .12); font-size: 13.5px; }
+  .D aside:last-child { border-right: 0; border-left: 1px solid rgb(31 36 32 / .12); }
+  .D aside h4 { font-size: 12px; color: var(--mute); margin: 18px 0 6px; font-weight: 600; }
+  .D aside a { display: block; color: var(--g); text-decoration: none; padding: 3px 0; }
+  .D main { padding: 34px 40px; }
+  .D h1 { font-family: 'Gowun Batang', serif; font-size: 54px; margin: 0; }
+  .D mark { background: linear-gradient(transparent 55%, var(--hl) 55%); color: inherit; }
+  .D .note { margin-top: 22px; padding: 16px 18px; background: #fff; border: 1px solid rgb(31 36 32 / .1); border-radius: 10px; }
+  .D .note small { color: var(--mute); }
+  .D .chip { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 99px; margin-right: 4px; }
+  .D .side { font-size: 12.5px; color: var(--mute); border-left: 2px solid var(--t); padding-left: 10px; margin: 10px 0; }
+  .D .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 40px 36px; }
+  .D .row img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; }
+
+  /* ===== E. 올리브 벤토 ===== */
+  .E { --bg:#e6e8df; --card:#fbfbf8; --ol:#4b5a3c; --ink:#1d211a; --t:#b7653f; --o:#c89c48; background: var(--bg); color: var(--ink); padding-bottom: 36px; }
+  .E .hero { padding: 54px 48px 26px; }
+  .E .hero h1 { font-size: 88px; font-weight: 800; letter-spacing: -.045em; line-height: 1; margin: 0; }
+  .E .hero h1 span { color: var(--ol); font-family: 'Gowun Batang', serif; font-weight: 700; letter-spacing: -.02em; }
+  .E .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; gap: 12px; padding: 0 48px; }
+  .E .t { background: var(--card); border-radius: 20px; padding: 18px; position: relative; overflow: hidden; }
+  .E .t small { color: #6d7166; font-weight: 600; font-size: 12px; } .E .t h3 { margin: 4px 0 0; font-size: 18px; letter-spacing: -.02em; }
+  .E .w2 { grid-column: span 2; } .E .h2 { grid-row: span 2; }
+  .E .dk { background: var(--ol); color: #f2f1e8; } .E .dk small { color: rgb(242 241 232 / .7); }
+  .E .img { padding: 0; } .E .img img { width: 100%; height: 100%; object-fit: cover; }
+  .E .img .cap { position: absolute; left: 16px; bottom: 14px; color: #fff; font-weight: 700; text-shadow: 0 2px 10px rgb(0 0 0 / .6); }
+  .E .big { font-size: 46px; font-weight: 800; letter-spacing: -.04em; }
+  @media (max-width: 760px) {
+    .A .hero, .A .now, .C .hero, .C .hall, .D .top, .B .chap { grid-template-columns: 1fr; padding-left: 18px; padding-right: 18px; }
+    .A .hero h1 { font-size: 64px; } .A .mag, .A .types, .A .strip, .C .rooms, .C .case, .D .row, .B .reel, .B .nums { grid-template-columns: 1fr 1fr; padding-left: 18px; padding-right: 18px; }
+    .E .bento { grid-template-columns: 1fr 1fr; padding: 0 14px; } .E .hero h1, .C .hero h1, .B .hero h1 { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="wrap" id="root"></div>
+
+<script>
+const IMG = (f) => `proposal-assets/${f}`;
+const D = {
+  name: '채정호', info: '동국대학교 WISE캠퍼스 · 컴퓨터공학과 · 2학년',
+  now: [
+    ['KSC2026 학부생 논문', '감정은 노드로 이루어지는가?', '연구 · 12/23 포스터 발표'],
+    ['UCWIT2026', 'MIDI 음표와 페달을 이용한 양손 3D 피아노 연주 모션 생성', '연구 · 제2저자'],
+    ['잔광', '2.5D 픽셀 오픈월드 게임 (Unity 6)', '게임 · 제작 중'],
+    ['ARC Prize 2026', 'ARC-AGI-3', '대회 · 진행 중'],
+  ],
+  works: [
+    ['경주 붐빔 예보', 'AI ON! 크리에이터 부문 최우수상', 'gyeongju-crowd.webp'],
+    ['잔광', '자동 시험 7,630개 · 세계 2,880×2,160칸', '01_title.webp'],
+    ['SPACE GUARDER', '월간 해커톤 15 / 280', 'space-guarder.webp'],
+  ],
+  awards: [['최우수상', 'AI ON! 크리에이터'], ['예선 1위', 'DATA·AI 분석 경진대회'], ['상위 1.9%', '구조물 안정성 AI 17/907'], ['4.43', '누적 평점 / 4.5']],
+  paper: { t: '간섭 게이팅을 통한 복소수 그래프 신경망의 위상 우위 현상 해석', v: 'KCC2026 · 포스터 P7.8-05 · 단독 저자' },
+  claims: [['가설', '위상 = 뼈대, 간섭 = 스위치, 진폭 = 세기'], ['결과', '위상 파괴 시 43.8%, 진폭 파괴 시 97.7%'], ['한계', '합성 데이터만 사용']],
+  idea: ['감정은 노드가 아니다', '결핍 그래프들이 시간에 따라 상호작용하며 생기는 국소 창발 패턴', ['10.05 보고서', '10.09 정리', '10.26 논문 투고']],
+};
+const claimColor = { 가설: '#efd88d', 결과: '#b9cfae', 한계: '#e7c0b0' };
+const claims = (cls = 'claim') => D.claims.map(([k, v]) => `<div class="${cls}"><i style="background:${claimColor[k]}">${k}</i><span>${v}</span></div>`).join('');
+const graphSVG = (stroke, fill, accent) => {
+  const n = [[50, 50, 'KSC'], [22, 30, 'KCC'], [78, 28, '라오콘'], [30, 75, '손글씨 연구'], [74, 72, 'DAKKU'], [52, 14, '복소수'], [12, 55, 'CIGN'], [88, 52, '감정 AI']];
+  const e = [[0, 1], [0, 2], [0, 3], [3, 4], [1, 5], [0, 5], [1, 6], [0, 7], [2, 1]];
+  return `<svg viewBox="0 0 100 90" width="100%" height="100%">${e.map(([a, b]) => `<line x1="${n[a][0]}" y1="${n[a][1]}" x2="${n[b][0]}" y2="${n[b][1]}" stroke="${stroke}" stroke-width=".35"/>`).join('')}${n.map(([x, y, t], i) => `<circle cx="${x}" cy="${y}" r="${i ? 1.8 : 3}" fill="${i ? fill : accent}"/><text x="${x + 3}" y="${y + 1}" font-size="3.2" fill="${fill}">${t}</text>`).join('')}</svg>`;
+};
+
+const DIRS = [
+  {
+    id: 'A', name: 'A · 에디토리얼 아카이브',
+    spec: {
+      방향: '지금 디자인의 발전형. 잡지 지면처럼 큰 세리프·외곽선 글자·색 블록, 칸은 촘촘하게',
+      참고: 'worksinprogress.co (호 단위 묶음·카드 문법), kinfolk.com (사진 타일·호 라벨), emergencemagazine.org (읽기·듣기·보기 분류), 첨부 이미지 2',
+      색: [['#2d4a37', 'Forest'], ['#f3ecdd', 'Paper'], ['#d8a849', 'Mustard'], ['#c4623d', 'Terracotta'], ['#1a1a17', 'Ink']],
+      글꼴: '고운바탕 (한글 제목) · Fraunces (영문·숫자) · Pretendard (본문)',
+      레이아웃: '초록 첫 화면 → 지금 하는 일 → 잡지형 대표 작업 → 검정 띠 성과 → 콘텐츠별 지면',
+      모션: '외곽선 글자 가로 이동, 노란 점이 기록 사이 이동, 선 그리기 그래프',
+    },
+    html: () => `<div class="frame A">
+      <div class="hero"><div class="ph">사진 자리</div>
+        <div><div class="en" style="font-size:112px;font-weight:800;line-height:.85">ARCHIVE</div><div class="out" style="font-size:112px">RCHIVE</div>
+          <div class="meta"><div><div class="serif" style="font-size:34px">${D.name}</div><div style="font-size:14px;opacity:.8">${D.info}</div></div><div style="font-size:13px;opacity:.75;max-width:260px">한 줄 소개 자리</div></div></div></div>
+      <div class="now"><div><div class="serif" style="font-size:34px;line-height:1.1">지금<br>하는 일</div></div><ol>${D.now.map(([t, s, k]) => `<li><small>${k}</small><div class="serif" style="font-size:19px;margin-top:4px">${t}</div><div style="font-size:13px;color:#5e5a4e">${s}</div></li>`).join('')}</ol></div>
+      <div class="mag">${D.works.map(([t, s, img], i) => `<div class="${i ? '' : 'feat'}"><img src="${IMG(img)}"><div class="serif" style="font-size:${i ? 18 : 26}px;margin-top:10px">${t}</div><div style="font-size:13px;color:#5e5a4e">${s}</div></div>`).join('')}</div>
+      <div class="strip">${D.awards.map(([b, s]) => `<div><b>${b}</b><span style="font-size:13px;opacity:.8">${s}</span></div>`).join('')}</div>
+      <div class="types">
+        <div><small style="color:#c4623d;font-weight:700">연구 아카이브</small><div class="serif" style="font-size:20px;margin:6px 0">${D.paper.t}</div><div style="font-size:12px;color:#5e5a4e;margin-bottom:8px">${D.paper.v}</div>${claims()}</div>
+        <div><small style="color:#2d4a37;font-weight:700">아이디어</small><div class="serif" style="font-size:20px;margin:6px 0">${D.idea[0]}</div><div style="font-size:13px">${D.idea[1]}</div><div style="margin-top:10px;font-size:12px;color:#5e5a4e">${D.idea[2].join(' → ')}</div></div>
+        <div style="background:#2d4a37;color:#f3ecdd"><small style="color:#d8a849;font-weight:700">여행</small><div class="serif" style="font-size:26px;margin:6px 0">후쿠오카</div><div style="font-size:13px;opacity:.8">2025.12.21 – 12.23 · GLOCAL EXPLORER</div><div class="ph" style="height:110px;margin-top:12px">사진 자리</div></div>
+      </div></div>`,
+  },
+  {
+    id: 'B', name: 'B · 다크 시네마틱',
+    spec: {
+      방향: '영화 오프닝처럼 어두운 화면에 큰 이미지·큰 숫자. 연구 글은 밝은 종이 패널로 읽기 쉽게',
+      참고: 'apple.com/airpods-pro (스크롤로 넘어가는 이미지 장면), bruno-simon.com (3D 놀이 요소), emergencemagazine.org (사진 중심 흐름)',
+      색: [['#111512', 'Night'], ['#1b221d', 'Moss dark'], ['#ede6d6', 'Bone'], ['#c9a55b', 'Brass'], ['#b85c3a', 'Ember']],
+      글꼴: 'Noto Serif KR 900 (한글 제목) · Fraunces Italic (영문) · Pretendard (본문)',
+      레이아웃: '전체 화면 이미지 첫 화면 → 연도별 챕터 → 세로 사진 릴 → 큰 숫자 → 종이 패널 연구',
+      모션: '이미지 마스크로 열리는 장면 전환, 느린 패럴랙스, 챕터 고정 후 넘김',
+    },
+    html: () => `<div class="frame B">
+      <div class="hero"><img src="${IMG('11_world_map.webp')}"><div class="txt"><div style="font-size:13px;letter-spacing:.02em;opacity:.7">${D.info}</div><h1>${D.name}</h1><p>한 줄 소개 자리</p></div></div>
+      <div class="chap"><h2>Now</h2><div class="reel">${[...D.works].map(([t, s, img]) => `<figure><img src="${IMG(img)}"><figcaption>${t}<br><small style="font-weight:400;opacity:.8">${s}</small></figcaption></figure>`).join('')}</div></div>
+      <div class="chap"><h2>2026</h2><div class="nums">${D.awards.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></div>
+      <div class="chap"><h2>Research</h2><div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px"><div class="paper"><div style="font-size:12px;color:#7a6f57">${D.paper.v}</div><h3>${D.paper.t}</h3>${claims()}</div><div class="graph">${graphSVG('rgb(237 230 214 / .35)', '#ede6d6', '#c9a55b')}</div></div></div>
+    </div>`,
+  },
+  {
+    id: 'C', name: 'C · 디지털 뮤지엄',
+    spec: {
+      방향: '전시장처럼 하얀 벽에 기록을 작품처럼 걸고 라벨을 붙임. 연구·프로젝트·창작을 전시실로 나눔',
+      참고: 'publicdomainreview.org (에세이·컬렉션 분리, 매체별 탐색), rijksmuseum.nl/en/collection (작품 그리드·상세), feltron.com (연간 보고서)',
+      색: [['#f6f5f1', 'Gallery'], ['#22231f', 'Charcoal'], ['#7f8c6e', 'Sage'], ['#a8553a', 'Rust'], ['#c49a45', 'Ochre']],
+      글꼴: '고운바탕 (작품 제목) · Pretendard (라벨·본문)',
+      레이아웃: '이름과 소개 → 전시실 목록 → 큰 작품 1 + 작은 작품 2 → 진열장 3칸 (연구·아이디어·여행)',
+      모션: '작품을 누르면 확대되며 상세로 전환 (Flip), 전시실 가로 스크롤',
+    },
+    html: () => `<div class="frame C">
+      <div class="hero"><h1>${D.name}의<br>기록 전시</h1><div class="label"><b>${D.name}</b><br>${D.info}<br>2025 – 현재 · 연구, 개발, 창작, 여행<br><span style="opacity:.7">한 줄 소개 자리</span></div></div>
+      <div class="rooms">${[['전시실 1', '연구'], ['전시실 2', '프로젝트'], ['전시실 3', '창작'], ['전시실 4', '여행·서재'], ['전시실 5', '아이디어']].map(([a, b]) => `<div>${a}<b>${b}</b></div>`).join('')}</div>
+      <div class="hall">${D.works.map(([t, s, img], i) => `<figure><img src="${IMG(img)}" style="${i ? 'aspect-ratio:1/1;object-fit:cover' : ''}"><figcaption class="label"><b>${t}</b><br>${s}<br>2026</figcaption></figure>`).join('')}</div>
+      <div class="case">
+        <div><div class="label" style="border-color:#a8553a"><b>연구</b> · ${D.paper.v}</div><div style="font-family:'Gowun Batang';font-size:19px;font-weight:700;margin:10px 0">${D.paper.t}</div>${claims()}</div>
+        <div><div class="label" style="border-color:#7f8c6e"><b>아이디어</b> · 3개 버전</div><div style="font-family:'Gowun Batang';font-size:19px;font-weight:700;margin:10px 0">${D.idea[0]}</div><div style="font-size:13px">${D.idea[1]}</div></div>
+        <div><div class="label" style="border-color:#c49a45"><b>여행</b> · 2025.12</div><div style="font-family:'Gowun Batang';font-size:19px;font-weight:700;margin:10px 0">후쿠오카</div><div class="ph" style="height:120px">사진 자리</div></div>
+      </div></div>`,
+  },
+  {
+    id: 'D', name: 'D · 연구 노트·디지털 가든',
+    spec: {
+      방향: '연구자의 노트처럼 기록끼리 연결. 첫 화면 가운데 지식 그래프, 옆에 노트 목록과 여백 메모',
+      참고: 'maggieappleton.com/garden (단계·유형·주제 필터), notes.andymatuschak.org (링크로만 이동), quartz.jzhao.xyz (백링크·그래프·미리보기), gwern.net (사이드노트·글 상태 표기), distill.pub (연구 글 레이아웃)',
+      색: [['#fbfaf6', 'Note'], ['#1f2420', 'Ink'], ['#2d4a37', 'Forest'], ['#efd88d', 'Highlight'], ['#c4623d', 'Terracotta']],
+      글꼴: '고운바탕 (제목) · Pretendard (본문·노트)',
+      레이아웃: '왼쪽 목차 · 가운데 그래프와 소개 · 오른쪽 최근 변경 → 아래 대표 작업',
+      모션: '그래프 노드 끌기·확대, 링크에 올리면 미리보기, 형광펜 줄 긋기',
+    },
+    html: () => `<div class="frame D"><div class="top">
+      <aside><div style="font-family:'Gowun Batang';font-size:22px;font-weight:700">${D.name}</div><div style="color:#6c6f68;font-size:12px">${D.info}</div>
+        <h4>연구</h4><a>복소수 그래프 신경망 (KCC)</a><a>감정은 노드가 아니다 (KSC)</a><a>피아노 연주 모션 (UCWIT)</a>
+        <h4>프로젝트</h4><a>경주 붐빔 예보</a><a>잔광</a><a>DAKKU</a><h4>아이디어</h4><a>손글씨 생성</a><a style="color:#6c6f68">아이디어 자리</a>
+        <h4>서재 · 여행 · 글</h4><a>후쿠오카</a><a style="color:#6c6f68">책 기록 자리</a></aside>
+      <main><h1>기록 <mark>관계도</mark></h1><p style="color:#6c6f68;margin-top:8px">한 줄 소개 자리</p>
+        <div style="height:250px;margin-top:10px">${graphSVG('rgb(45 74 55 / .35)', '#1f2420', '#c4623d')}</div>
+        <div class="note"><small>아이디어 · ${D.idea[2].join(' → ')}</small><div style="font-family:'Gowun Batang';font-size:20px;font-weight:700;margin:4px 0">${D.idea[0]}</div><div>${D.idea[1]}</div>
+          <div style="margin-top:8px"><span class="chip" style="background:#efd88d">가설</span><span class="chip" style="background:#e3eadf">KSC2026로 이어짐</span></div></div></main>
+      <aside><h4 style="margin-top:0">최근 변경</h4>${D.now.map(([t, s, k]) => `<div style="margin-bottom:10px"><div style="font-weight:600">${t}</div><div style="font-size:12px;color:#6c6f68">${k}</div></div>`).join('')}
+        <div class="side">여백 메모 자리 — 예: 관련 발표 "위상은 뼈대다" (라오콘)</div></aside></div>
+      <div class="row">${D.works.map(([t, s, img]) => `<div><img src="${IMG(img)}"><div style="font-weight:600;margin-top:8px">${t}</div><div style="font-size:12.5px;color:#6c6f68">${s}</div></div>`).join('')}</div></div>`,
+  },
+  {
+    id: 'E', name: 'E · 올리브 벤토',
+    spec: {
+      방향: 'Apple 제품 페이지처럼 크기가 다른 타일에 사진·숫자·글을 진열. 색은 올리브·모래·흙색',
+      참고: 'apple.com/kr/store (타일 진열), astro-bento-portfolio, bento.me 프로필',
+      색: [['#e6e8df', 'Sage gray'], ['#fbfbf8', 'Card'], ['#4b5a3c', 'Olive'], ['#b7653f', 'Clay'], ['#c89c48', 'Ochre'], ['#1d211a', 'Ink']],
+      글꼴: 'Pretendard (굵기 대비로 위계) · 고운바탕 (포인트)',
+      레이아웃: '큰 이름 → 벤토 타일 (지금 하는 일, 대표 작업 사진, 수상, 성적, 연구, 여행, 아이디어)',
+      모션: '타일 순차 등장, 사진 타일 확대, 숫자 세기, 스크롤 고정 섹션',
+    },
+    html: () => `<div class="frame E">
+      <div class="hero"><h1>${D.name}. <span>기록 아카이브.</span></h1><div style="color:#5f6358;margin-top:12px">${D.info} · 한 줄 소개 자리</div></div>
+      <div class="bento">
+        <div class="t w2 h2 img"><img src="${IMG('01_title.webp')}"><div class="cap">잔광 · 2.5D 픽셀 오픈월드 게임</div></div>
+        <div class="t dk"><small>지금 연구</small><h3>KSC2026 · 감정은 노드로 이루어지는가?</h3></div>
+        <div class="t"><small>AI ON! 크리에이터</small><div class="big" style="color:#b7653f">최우수상</div></div>
+        <div class="t"><small>누적 평점</small><div class="big">4.43<span style="font-size:16px;color:#6d7166"> / 4.5</span></div></div>
+        <div class="t"><small>구조물 안정성 AI</small><div class="big">1.9<span style="font-size:16px">%</span></div><small>17 / 907</small></div>
+        <div class="t w2 img"><img src="${IMG('gyeongju-crowd.webp')}" style="object-position:top"><div class="cap">경주 붐빔 예보</div></div>
+        <div class="t w2"><small>연구 · ${D.paper.v}</small><h3>${D.paper.t}</h3><div style="margin-top:8px;font-size:12.5px">${D.claims.map(([k, v]) => `<b style="color:#4b5a3c">${k}</b> ${v}`).join(' · ')}</div></div>
+        <div class="t"><small>여행</small><h3>후쿠오카 2025.12</h3><div class="ph" style="height:60px;margin-top:8px">사진 자리</div></div>
+        <div class="t"><small>아이디어</small><h3>${D.idea[0]}</h3></div>
+      </div></div>`,
+  },
+];
+
+const bar = document.getElementById('bar'), root = document.getElementById('root');
+DIRS.forEach((d, i) => {
+  const b = document.createElement('button'); b.textContent = d.name; b.onclick = () => show(i); bar.append(b);
+  const sec = document.createElement('section'); sec.className = 'dir';
+  const s = d.spec;
+  sec.innerHTML = `<div class="spec">
+    <div><h4>방향</h4>${s.방향}</div><div><h4>참고 사이트</h4>${s.참고}</div>
+    <div><h4>색상</h4><div class="sw">${s.색.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div></div>
+    <div><h4>글꼴</h4>${s.글꼴}</div><div><h4>레이아웃</h4>${s.레이아웃}</div><div><h4>모션</h4>${s.모션}</div></div>${d.html()}`;
+  root.append(sec);
+});
+function show(i) {
+  document.querySelectorAll('.dir').forEach((s, j) => s.classList.toggle('on', i === j));
+  bar.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', i === j));
+  scrollTo(0, 0);
+}
+show(0);
+</script>
+</body>
+</html>

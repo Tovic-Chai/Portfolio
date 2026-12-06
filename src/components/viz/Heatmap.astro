@@ -1,0 +1,109 @@
+---
+// 활동 히트맵 (GitHub 잔디 형태). 날짜 = 기록의 시작·종료·1차·2차 일정·아이디어 버전
+import { activity, findEntry } from '../../lib/data';
+
+interface Props {
+  year?: string; // 비우면 최근 53주
+  compact?: boolean;
+}
+const { year, compact = false } = Astro.props;
+const DAY = 86400000;
+const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+let start: number;
+let end: number;
+if (year) {
+  start = Date.UTC(+year, 0, 1);
+  end = Date.UTC(+year, 11, 31);
+} else {
+  end = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
+  start = end - 364 * DAY;
+}
+// 일요일 시작 주 단위
+const first = start - new Date(start).getUTCDay() * DAY;
+const weeks: { t: number; n: number; ids: string[] }[][] = [];
+for (let t = first, w: any[] = []; t <= end; t += DAY) {
+  const d = iso(t);
+  const ids = t < start ? [] : (activity[d] ?? []);
+  w.push({ t, n: t < start ? -1 : ids.length, ids });
+  if (w.length === 7) {
+    weeks.push(w);
+    w = [];
+  } else if (t + DAY > end) weeks.push(w);
+}
+const level = (n: number) => (n <= 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4);
+const total = Object.entries(activity).filter(([d]) => d >= iso(start) && d <= iso(end)).reduce((s, [, v]) => s + v.length, 0);
+const months = weeks.map((w, i) => {
+  const d = new Date(w[0].t);
+  const prev = i ? new Date(weeks[i - 1][0].t) : null;
+  return !prev || prev.getUTCMonth() !== d.getUTCMonth() ? `${d.getUTCMonth() + 1}월` : '';
+});
+const C = 12;
+const G = 3;
+---
+
+<figure class="heatmap" data-heatmap>
+  <div class="-mx-1 overflow-x-auto px-1 pb-1">
+    <svg viewBox={`0 0 ${30 + weeks.length * (C + G)} ${20 + 7 * (C + G)}`} class="min-w-[640px]" role="img" aria-label={`활동 ${total}건`}>
+      {months.map((m, i) => m && <text x={30 + i * (C + G)} y="11" font-size="10" fill="currentColor" opacity="0.6">{m}</text>)}
+      {['월', '수', '금'].map((d, i) => <text x="0" y={20 + (i * 2 + 1) * (C + G) + 10} font-size="9.5" fill="currentColor" opacity="0.55">{d}</text>)}
+      {weeks.map((w, i) =>
+        w.map((c, j) =>
+          c.n < 0 ? null : (
+            <rect
+              x={30 + i * (C + G)}
+              y={20 + j * (C + G)}
+              width={C}
+              height={C}
+              rx="2.5"
+              class={`hm hm-${level(c.n)}`}
+              data-date={iso(c.t)}
+              data-titles={c.ids.map((id) => findEntry(id)?.title.split(' — ')[0] ?? id).join('\n')}
+            >
+              <title>{`${iso(c.t)}${c.n ? ` · ${c.n}건` : ''}`}</title>
+            </rect>
+          ),
+        ),
+      )}
+    </svg>
+  </div>
+  {
+    !compact && (
+      <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <span class="hm-info" aria-live="polite">칸을 가리키면 그날의 기록 · 기록 날짜 {total}건</span>
+        <span class="flex items-center gap-1">
+          적음 {[0, 1, 2, 3, 4].map((l) => <span class={`hm-key hm-${l}`} />)} 많음
+        </span>
+      </figcaption>
+    )
+  }
+</figure>
+
+<style is:global>
+  .hm-0 { fill: var(--line); } .hm-key.hm-0 { background: var(--line); }
+  .hm-1 { fill: #b9c9a8; } .hm-key.hm-1 { background: #b9c9a8; }
+  .hm-2 { fill: #7f9e6e; } .hm-key.hm-2 { background: #7f9e6e; }
+  .hm-3 { fill: #4f7341; } .hm-key.hm-3 { background: #4f7341; }
+  .hm-4 { fill: #2d4a37; } .hm-key.hm-4 { background: #2d4a37; }
+  [data-theme='dark'] .hm-4 { fill: #a9d39a; } [data-theme='dark'] .hm-key.hm-4 { background: #a9d39a; }
+  .hm-key { display: inline-block; width: 11px; height: 11px; border-radius: 2.5px; }
+  .heatmap rect.hm:hover { stroke: var(--color-flame); stroke-width: 1.5; }
+</style>
+
+<script>
+  function setupHeatmaps() {
+    document.querySelectorAll<HTMLElement>('[data-heatmap]').forEach((root) => {
+      // 좁은 화면: 최근 날짜(오른쪽 끝)부터 보이게
+      const scroller = root.querySelector<HTMLElement>('.overflow-x-auto');
+      if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+      const info = root.querySelector<HTMLElement>('.hm-info');
+      if (!info) return;
+      root.querySelectorAll<SVGRectElement>('rect.hm').forEach((r) =>
+        r.addEventListener('mouseenter', () => {
+          const t = r.dataset.titles;
+          info.textContent = t ? `${r.dataset.date} · ${t.split('\n').join(', ')}` : `${r.dataset.date} · 기록 없음`;
+        }),
+      );
+    });
+  }
+  document.addEventListener('astro:page-load', setupHeatmaps);
+</script>

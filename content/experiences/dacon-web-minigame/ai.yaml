@@ -1,7 +1,12 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 게임 기획
   - 프론트엔드 개발
+questions:
+  - 팀 인원(기획 2명, GitHub 기여자 3명)과 본인 역할은?
+  - 대중투표·내부평가 결과는?

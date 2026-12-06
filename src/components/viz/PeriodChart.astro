@@ -1,0 +1,94 @@
+---
+// 기간 막대 그래프 (간트형). 기록마다 시작~끝 막대 + 일정 점 + 오늘 선
+// 진행 중 = 오늘까지 채운 막대 + 남은 기간 점선, 예정 = 점선 막대
+import { dateValue, formatPeriod } from '../../lib/data';
+interface Row {
+  label: string;
+  sub?: string;
+  href?: string;
+  start: string;
+  end?: string;
+  status?: string;
+  cat?: string;
+  stages?: { name: string; start: string; end?: string }[];
+}
+interface Props {
+  rows: Row[];
+}
+const { rows } = Astro.props;
+const today = Date.now();
+const DAY = 86400000;
+const items = rows
+  .filter((r) => r.start)
+  .map((r) => {
+    const s = dateValue(r.start) as number;
+    const e = r.end ? (dateValue(r.end, true) as number) : null;
+    return { ...r, s, e };
+  });
+const lo = Math.min(...items.map((r) => r.s));
+const hi = Math.max(today, ...items.map((r) => r.e ?? r.s));
+// 달 단위로 맞춤
+const d0 = new Date(lo);
+const d1 = new Date(hi);
+const t0 = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), 1);
+const t1 = Date.UTC(d1.getUTCFullYear(), d1.getUTCMonth() + 1, 1);
+const pct = (t: number) => ((t - t0) / (t1 - t0)) * 100;
+const months: { t: number; label: string }[] = [];
+for (let y = d0.getUTCFullYear(), m = d0.getUTCMonth(); Date.UTC(y, m, 1) < t1; m++) {
+  const t = Date.UTC(y, m, 1);
+  const dt = new Date(t);
+  // 연도는 왼쪽 머리칸에, 해가 바뀌는 1월만 연도 표시
+  months.push({ t, label: dt.getUTCMonth() === 0 && months.length > 0 ? `${dt.getUTCFullYear()}.1` : `${dt.getUTCMonth() + 1}월` });
+}
+const step = months.length > 14 ? 3 : 1;
+const todayPct = pct(today);
+---
+
+{
+  items.length > 0 && (
+    <div class="period-chart text-sm" data-grow-group>
+      <div class="mb-1 grid md:grid-cols-[13rem_1fr]" aria-hidden="true">
+        <span class="num text-xs text-muted">{d0.getUTCFullYear()}</span>
+        <span class="relative block h-6">
+          {months.map((m, i) => i % step === 0 && <span class="num absolute top-0 pl-1 text-xs whitespace-nowrap text-muted" style={`left:${pct(m.t)}%`}>{m.label}</span>)}
+        </span>
+      </div>
+      <ul class="relative grid gap-3">
+        <li class="pointer-events-none absolute inset-y-0 right-0 left-0 md:left-[13rem]" aria-hidden="true">
+          {months.map((m, i) => i > 0 && <span class="absolute inset-y-0 border-l border-line" style={`left:${pct(m.t)}%`} />)}
+          <span class="absolute inset-y-[-0.75rem] border-l-2 border-flame" style={`left:${todayPct}%`}>
+            <span class="absolute -bottom-5 -translate-x-1/2 rounded-full bg-flame px-1.5 text-[0.65rem] leading-4 text-paper">오늘</span>
+          </span>
+        </li>
+        {items.map((r) => {
+          const end = r.e ?? (r.status === 'planned' ? r.s + 30 * DAY : today);
+          const fillEnd = r.status === 'ongoing' ? Math.min(today, end) : end;
+          const left = pct(r.s);
+          const w = Math.max(pct(fillEnd) - left, 0.8);
+          const rest = r.status === 'ongoing' && end > today ? pct(end) - pct(today) : 0;
+          return (
+            <li class="relative grid gap-1 md:grid-cols-[13rem_1fr] md:items-center" data-cat={r.cat}>
+              <span class="min-w-0 pr-4">
+                {r.href ? <a href={r.href} class="block truncate font-semibold hover:text-flame">{r.label}</a> : <span class="block truncate font-semibold">{r.label}</span>}
+                {r.sub && <span class="block truncate text-xs text-muted">{r.sub}</span>}
+              </span>
+              <span class="relative block h-5">
+                {r.status === 'planned' ? (
+                  <span class="absolute inset-y-0 rounded-full border-2 border-dashed border-[var(--cat)]" style={`left:${left}%;width:${w}%`} title={`${formatPeriod({ start: r.start, end: r.end ?? '' })} · 예정`} />
+                ) : (
+                  <span data-grow class="absolute inset-y-0 origin-left rounded-full bg-[var(--cat)]" style={`left:${left}%;width:${w}%`} title={formatPeriod({ start: r.start, end: r.end ?? '' })} />
+                )}
+                {rest > 0 && <span class="absolute inset-y-[5px] rounded-r-full border-2 border-l-0 border-dashed border-[var(--cat)]" style={`left:${pct(today)}%;width:${rest}%`} />}
+                {(r.stages ?? []).map((st) => {
+                  const t = dateValue(st.start) as number;
+                  return t ? <span class="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--cat)] bg-bg" style={`left:${pct(t)}%`} title={`${st.name} · ${formatPeriod({ start: st.start, end: st.end ?? '' })}`} /> : null;
+                })}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="mt-8 text-xs text-muted md:ml-[13rem]">막대 = 기간 · 점 = 세부 일정 (가리키면 이름) · 점선 = 남은 기간·예정</p>
+    </div>
+  )
+}

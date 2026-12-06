@@ -35,4 +35,6 @@ record:
 media: []
 links: []
 updated: 2026-12-05
+related:
+  - kisti-koaltq-2026
 ---

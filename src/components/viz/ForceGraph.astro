@@ -1,0 +1,209 @@
+---
+// 기록 관계도. 빌드 시 d3-force 로 자리를 계산해 SVG 로 출력 (화면에서는 가리키기·선택·분류 끄기·끌어 옮기기)
+// 연결 = related(직접 연결, 실선) + 같은 태그 2개 이상(점선)
+import { forceSimulation, forceLink, forceManyBody, forceCenter, forceCollide, forceX, forceY } from 'd3-force';
+import { everything, relatedLinks, entryUrl, kindLabel } from '../../lib/data';
+
+interface Props {
+  ids?: string[]; // 보여줄 기록 (비우면 전체)
+  focus?: string; // 가운데 둘 기록
+  height?: number;
+  tagLinks?: boolean;
+  compact?: boolean;
+}
+const { ids, focus, height = 560, tagLinks = true, compact = false } = Astro.props;
+const W = 1000;
+const H = height;
+const pool = ids ? everything.filter((i) => ids.includes(i.id)) : everything;
+const idset = new Set(pool.map((p) => p.id));
+const links: { source: string; target: string; type: string; w?: number }[] = relatedLinks.filter((l) => idset.has(l.source) && idset.has(l.target));
+if (tagLinks) {
+  const seen = new Set(links.map((l) => [l.source, l.target].sort().join('|')));
+  for (let i = 0; i < pool.length; i++)
+    for (let j = i + 1; j < pool.length; j++) {
+      const shared = pool[i].tags.filter((t) => pool[j].tags.includes(t) && !['AI', '논문', '학술대회', '대회'].includes(t));
+      const k = [pool[i].id, pool[j].id].sort().join('|');
+      if (shared.length >= 2 && !seen.has(k)) {
+        links.push({ source: pool[i].id, target: pool[j].id, type: 'tag', w: shared.length });
+        seen.add(k);
+      }
+    }
+}
+const degree: Record<string, number> = {};
+for (const l of links) {
+  degree[l.source] = (degree[l.source] ?? 0) + 1;
+  degree[l.target] = (degree[l.target] ?? 0) + 1;
+}
+// 연결 없는 기록은 관계도에서 제외 (목록은 페이지 다른 곳에)
+const nodes: any[] = pool.filter((p) => degree[p.id] || p.id === focus).map((p) => ({ id: p.id, title: p.title.split(' — ')[0], kind: p.kind, collection: p.collection }));
+const sim = forceSimulation(nodes)
+  .force('link', forceLink(links.map((l) => ({ ...l }))).id((d: any) => d.id).distance((l: any) => (l.type === 'related' ? 90 : 140)).strength((l: any) => (l.type === 'related' ? 0.7 : 0.15)))
+  .force('charge', forceManyBody().strength(-260))
+  .force('center', forceCenter(W / 2, H / 2))
+  .force('x', forceX(W / 2).strength(0.04))
+  .force('y', forceY(H / 2).strength(0.07))
+  .force('collide', forceCollide(34))
+  .stop();
+if (focus) {
+  const f = nodes.find((n) => n.id === focus);
+  if (f) Object.assign(f, { fx: W / 2, fy: H / 2 });
+}
+for (let i = 0; i < 400; i++) sim.tick();
+const pos = Object.fromEntries(nodes.map((n) => [n.id, { x: n.x, y: n.y }]));
+// 화면 맞춤: 실제 점이 있는 영역 + 여백 (이름표 공간)
+const xs = nodes.map((n) => n.x);
+const ys = nodes.map((n) => n.y);
+const pad = 70;
+let vx = Math.min(...xs) - pad;
+let vy = Math.min(...ys) - pad / 2;
+let vw = Math.max(...xs) - Math.min(...xs) + pad * 2;
+let vh = Math.max(...ys) - Math.min(...ys) + pad * 1.4;
+// 비율이 너무 길쭉하지 않게 (원래 상자 비율 기준)
+const ratio = W / H;
+if (vw / vh > ratio) {
+  const nh = vw / ratio;
+  vy -= (nh - vh) / 2;
+  vh = nh;
+} else {
+  const nw = vh * ratio;
+  vx -= (nw - vw) / 2;
+  vw = nw;
+}
+const viewBox = `${vx} ${vy} ${vw} ${vh}`;
+// 확대·축소돼도 글자·점 크기가 비슷하게 보이도록
+const fontScale = Math.max(0.35, Math.min(1.6, vw / W));
+const kinds = [...new Set(nodes.map((n) => n.kind))];
+const r = (id: string) => 6 + Math.min(degree[id] ?? 0, 6) * 1.6;
+---
+
+{
+  nodes.length > 0 ? (
+    <div class="fgraph" data-fgraph>
+      {!compact && (
+        <div class="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="분류 표시">
+          {kinds.map((k) => (
+            <button type="button" class="chip chip-outline fg-filter text-xs" data-kind={k} data-cat={k} aria-pressed="true">
+              <span class="size-2 rounded-full bg-[var(--cat)]" />
+              {kindLabel(k)}
+            </button>
+          ))}
+        </div>
+      )}
+      <svg viewBox={viewBox} class="w-full touch-none select-none" style={`max-height:${H}px`} role="img" aria-label="기록 관계도">
+        <g class="fg-links">
+          {links.map((l) => (
+            <line
+              x1={pos[l.source]?.x}
+              y1={pos[l.source]?.y}
+              x2={pos[l.target]?.x}
+              y2={pos[l.target]?.y}
+              data-a={l.source}
+              data-b={l.target}
+              stroke="currentColor"
+              stroke-opacity={l.type === 'related' ? 0.45 : 0.18}
+              stroke-width={(l.type === 'related' ? 1.6 : 1) * fontScale}
+              stroke-dasharray={l.type === 'related' ? '' : '3 5'}
+            />
+          ))}
+        </g>
+        <g class="fg-nodes">
+          {nodes.map((n) => (
+            <a href={entryUrl(n.collection, n.id)} class="fg-node" data-id={n.id} data-kind={n.kind} data-cat={n.kind} transform={`translate(${pos[n.id].x},${pos[n.id].y})`}>
+              <title>{`${n.title} · ${kindLabel(n.kind)}`}</title>
+              <circle r={r(n.id) * fontScale} fill="var(--cat)" stroke="var(--bg)" stroke-width={2.5 * fontScale} class:list={[n.id === focus && 'fg-focus']} />
+              <text y={(r(n.id) + 14) * fontScale} text-anchor="middle" font-size={12.5 * fontScale} fill="currentColor">{n.title.length > 16 ? `${n.title.slice(0, 15)}…` : n.title}</text>
+            </a>
+          ))}
+        </g>
+      </svg>
+      {!compact && <p class="mt-2 text-xs text-muted">실선 = 기록에 적힌 직접 연결 · 점선 = 같은 태그 2개 이상 · 원 크기 = 연결 수 · 점을 끌어서 옮기기</p>}
+    </div>
+  ) : (
+    <div class="empty-slot h-40 justify-center">연결된 기록 없음 — 기록의 "관련 기록 id"를 채우면 관계도에 표시</div>
+  )
+}
+
+<style>
+  .fg-node { cursor: pointer; }
+  .fg-node circle { transition: r 0.2s, opacity 0.2s; }
+  .fg-node text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+  .fg-focus { stroke: var(--color-mustard); stroke-width: 4; }
+  [data-fgraph].is-hover .fg-node:not(.on) { opacity: 0.25; }
+  [data-fgraph].is-hover .fg-links line:not(.on) { stroke-opacity: 0.06; }
+  .fg-node.off, .fg-links line.off { display: none; }
+  .fg-filter[aria-pressed='false'] { opacity: 0.4; }
+</style>
+
+<script>
+  function setupGraphs() {
+    document.querySelectorAll<HTMLElement>('[data-fgraph]').forEach((root) => {
+      const svg = root.querySelector('svg')!;
+      const nodes = [...root.querySelectorAll<SVGAElement>('.fg-node')];
+      const lines = [...root.querySelectorAll<SVGLineElement>('.fg-links line')];
+      const pos = new Map(nodes.map((n) => [n.dataset.id!, n.transform.baseVal[0].matrix]));
+      // 가리키면 연결된 기록만 강조
+      nodes.forEach((n) => {
+        n.addEventListener('mouseenter', () => {
+          const id = n.dataset.id!;
+          const near = new Set([id]);
+          lines.forEach((l) => {
+            const on = l.dataset.a === id || l.dataset.b === id;
+            l.classList.toggle('on', on);
+            if (on) near.add(l.dataset.a === id ? l.dataset.b! : l.dataset.a!);
+          });
+          nodes.forEach((m) => m.classList.toggle('on', near.has(m.dataset.id!)));
+          root.classList.add('is-hover');
+        });
+        n.addEventListener('mouseleave', () => root.classList.remove('is-hover'));
+      });
+      // 분류 끄기
+      root.querySelectorAll<HTMLButtonElement>('.fg-filter').forEach((b) =>
+        b.addEventListener('click', () => {
+          const on = b.getAttribute('aria-pressed') !== 'true';
+          b.setAttribute('aria-pressed', String(on));
+          const offKinds = new Set([...root.querySelectorAll<HTMLButtonElement>('.fg-filter[aria-pressed="false"]')].map((x) => x.dataset.kind));
+          const hidden = new Set(nodes.filter((n) => offKinds.has(n.dataset.kind)).map((n) => n.dataset.id));
+          nodes.forEach((n) => n.classList.toggle('off', hidden.has(n.dataset.id)));
+          lines.forEach((l) => l.classList.toggle('off', hidden.has(l.dataset.a) || hidden.has(l.dataset.b)));
+        }),
+      );
+      // 끌어서 옮기기 (짧게 누르면 링크 이동)
+      let drag: { n: SVGAElement; moved: boolean } | null = null;
+      const pt = svg.createSVGPoint();
+      const toSvg = (e: PointerEvent) => {
+        pt.x = e.clientX;
+        pt.y = e.clientY;
+        return pt.matrixTransform(svg.getScreenCTM()!.inverse());
+      };
+      nodes.forEach((n) => {
+        n.addEventListener('pointerdown', (e) => {
+          drag = { n, moved: false };
+          n.setPointerCapture(e.pointerId);
+        });
+        n.addEventListener('click', (e) => {
+          if (drag?.moved) e.preventDefault();
+        });
+      });
+      svg.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const p = toSvg(e);
+        drag.moved = true;
+        const id = drag.n.dataset.id!;
+        drag.n.setAttribute('transform', `translate(${p.x},${p.y})`);
+        pos.set(id, { e: p.x, f: p.y } as any);
+        lines.forEach((l) => {
+          if (l.dataset.a === id) {
+            l.setAttribute('x1', String(p.x));
+            l.setAttribute('y1', String(p.y));
+          }
+          if (l.dataset.b === id) {
+            l.setAttribute('x2', String(p.x));
+            l.setAttribute('y2', String(p.y));
+          }
+        });
+      });
+      svg.addEventListener('pointerup', () => setTimeout(() => (drag = null), 0));
+    });
+  }
+  document.addEventListener('astro:page-load', setupGraphs);
+</script>

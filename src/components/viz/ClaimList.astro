@@ -1,0 +1,61 @@
+---
+// 연구 주장 구분: 아이디어 · 가설 · 실험 결과 · 확인된 사실 · 한계
+interface Props {
+  claims: { type: string; text: string; source?: string }[];
+  legend?: boolean;
+}
+const { claims = [], legend = true } = Astro.props;
+const CLAIM = {
+  idea: { label: '아이디어', cls: 'claim-idea' },
+  hypothesis: { label: '가설', cls: 'claim-hypothesis' },
+  experiment: { label: '실험 결과', cls: 'claim-experiment' },
+  fact: { label: '확인된 사실', cls: 'claim-fact' },
+  limit: { label: '한계', cls: 'claim-limit' },
+} as const;
+const used = Object.entries(CLAIM).filter(([k]) => claims.some((c) => c.type === k));
+---
+
+{
+  claims.length > 0 && (
+    <div class="claims">
+      {legend && (
+        <p class="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted" aria-hidden="true">
+          {used.map(([, v]) => (
+            <span class="flex items-center gap-1.5">
+              <span class:list={['claim-dot', v.cls]} />
+              {v.label}
+            </span>
+          ))}
+        </p>
+      )}
+      <ul class="grid gap-2">
+        {claims.map((c) => {
+          const k = CLAIM[c.type as keyof typeof CLAIM] ?? CLAIM.idea;
+          return (
+            <li class:list={['claim', k.cls]}>
+              <span class="claim-tag">{k.label}</span>
+              <span>
+                {c.text}
+                {c.source && <span class="block text-xs text-muted">출처: {c.source}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )
+}
+
+<style is:global>
+  .claim { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; align-items: baseline; padding: 0.6rem 0.85rem; border-radius: 10px; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); }
+  .claim-tag { font-size: 0.75rem; font-weight: 700; color: var(--c); white-space: nowrap; }
+  .claim-dot { width: 0.6rem; height: 0.6rem; border-radius: 999px; background: var(--c); display: inline-block; }
+  /* 확인 정도에 따라 선이 실선 → 점선 */
+  .claim-idea { --c: #9a8f6a; border-left-style: dotted; }
+  .claim-hypothesis { --c: #b8913a; border-left-style: dashed; }
+  .claim-experiment { --c: #557a46; }
+  .claim-fact { --c: #2d4a37; }
+  .claim-limit { --c: #c4623d; }
+  [data-theme='dark'] .claim-fact { --c: #8fbf9d; }
+  [data-theme='dark'] .claim-experiment { --c: #a3c493; }
+</style>

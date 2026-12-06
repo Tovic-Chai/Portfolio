@@ -1,8 +1,15 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 시계열 예측
   - 공공데이터 활용
   - 서비스 기획
+questions:
+  - 경주 붐빔 예보를 만들게 된 계기는?
+  - 저장소 설명은 "AI 이노베이터 출품작", 학교 뉴스는 "AI 크리에이터 부문 최우수상" — 어느 쪽이 맞는지?
+  - 시상식 사진이나 상장을 공개할 수 있는지?
+  - 데이터 수집·모델 구성 중 가장 어려웠던 점은?

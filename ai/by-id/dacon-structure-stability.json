@@ -56,6 +56,11 @@
       "컴퓨터 비전",
       "특징 설계",
       "일반화"
+    ],
+    "questions": [
+      "참가 인원 확인 (기록 907명, 기사 857명, 대회 페이지 910명)",
+      "최종 사용한 모델·방법은?",
+      "대회에 참가한 계기는?"
     ]
   },
   "file": "content/experiences/dacon-structure-stability/index.md",

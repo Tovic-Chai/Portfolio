@@ -1,8 +1,15 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 에이전트 설계
   - 문제 분석
   - 오류 분석
+questions:
+  - 대회에 참가한 계기는?
+  - '"히든 기준 상위 150명 범용성 테스트" 기준 — 공식 규정(상위 40명 2차 진출)과 다른 부분 확인'
+  - 2차 예선에 진출했는지?
+  - Trellis 저장소를 공개할 계획이 있는지? (현재 비공개라 링크 제외)

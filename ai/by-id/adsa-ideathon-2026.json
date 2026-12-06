@@ -42,6 +42,14 @@
     "outcome": "아이디어톤 발표"
   },
   "links": [],
+  "places": [
+    {
+      "name": "경주화백컨벤션센터(HICO)",
+      "lat": 35.8386,
+      "lng": 129.2867,
+      "note": "ADSA+ EXPO 2026"
+    }
+  ],
   "media": [],
   "sources": [
     {
@@ -50,6 +58,15 @@
       "note": "행사 일정·장소"
     }
   ],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-06",
+    "questions": [
+      "아이디어톤 주제와 팀 아이디어는?",
+      "포스터 이미지를 공개할 수 있는지?"
+    ]
+  },
   "file": "content/experiences/adsa-ideathon-2026/index.md",
   "updated": "2026-12-05"
 }

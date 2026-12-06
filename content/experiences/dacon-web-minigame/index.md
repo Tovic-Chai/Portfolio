@@ -71,4 +71,28 @@ sources:
 updated: 2026-12-05
 subtitle: 우주 탄막 서바이벌 — Phaser 3 브라우저 게임
 team: 팀 (기획 2명, GitHub 기여자 3명)
+layout: game
+project:
+  world: 우주 배경 탄막 생존 게임. 10분 버티면 클리어
+  numbers:
+    - label: 화면
+      value: 960 × 640 픽셀아트
+    - label: 무기
+      value: 8종
+    - label: 미니보스
+      value: 3종 · 처치 시 스킬 흡수
+    - label: 메인 보스
+      value: 3페이즈
+  systems:
+    - name: 성장
+      text: 기본 공격 자동 발사, 레벨업 때 강화 카드(노말·레어·에픽·레전드) 선택
+    - name: 스킬 흡수
+      text: 미니보스를 잡을 때마다 Q·E·C 스킬 획득
+    - name: 메인 보스
+      text: 시간 슬로우, 블랙홀, 분신 패턴
+  stack:
+    - name: Phaser 3
+    - name: Vite
+  service: https://tovic-chai.github.io/Web_mini_game/
+  repo: https://github.com/Tovic-Chai/Web_mini_game
 ---

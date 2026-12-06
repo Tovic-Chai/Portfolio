@@ -12,7 +12,9 @@ import Star from '../components/Star.astro';
 import { categories, byCategory, expUrl, formatPeriod, cover, catUrl, STATUS_LABEL, type Category } from '../lib/data';
 
 export function getStaticPaths() {
-  return categories.map((c) => ({ params: { category: c.path }, props: { c } }));
+  // 전용 페이지가 있는 분류는 제외 (src/pages/research.astro · travel.astro · library/ · study.astro)
+  const DEDICATED = ['research', 'travel', 'reading', 'study'];
+  return categories.filter((c) => !DEDICATED.includes(c.id)).map((c) => ({ params: { category: c.path }, props: { c } }));
 }
 const { c } = Astro.props as { c: Category };
 const list = byCategory(c.id);

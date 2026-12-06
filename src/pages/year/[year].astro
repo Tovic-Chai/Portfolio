@@ -1,0 +1,154 @@
+---
+// 연도별 회고 (어두운 숲색): 숫자 요약 → 달마다 → 분류 → 결과 → 학기 → 잔디
+// 모든 값은 기록에서 계산 (빌드 때 자동 갱신). 해석·평가 문장 없음
+import Base from '../../layouts/Base.astro';
+import Heatmap from '../../components/viz/Heatmap.astro';
+import { years, experiences, everything, activity, academics, catById, kindLabel, expUrl, entryUrl, url, formatDate, percentile } from '../../lib/data';
+
+export function getStaticPaths() {
+  return years.map((y) => ({ params: { year: y } }));
+}
+const { year } = Astro.params as { year: string };
+const idx = years.indexOf(year);
+const prevY = years[idx - 1];
+const nextY = years[idx + 1];
+
+// 이 해에 날짜(시작·종료·일정)가 하나라도 있는 기록
+const datesOf = (e: (typeof experiences)[number]) => [e.period.start, e.period.end, ...e.stages.flatMap((s) => [s.start, s.end])].filter(Boolean);
+const recs = experiences.filter((e) => datesOf(e).some((d) => d.startsWith(year)));
+const others = everything.filter((i) => i.collection !== 'experiences' && (i.date || '').startsWith(year));
+const days = Object.entries(activity).filter(([d]) => d.startsWith(year));
+const eventCount = days.reduce((s, [, ids]) => s + ids.length, 0);
+// 달마다 (기록 수, 같은 달 중복 제외)
+const months = Array.from({ length: 12 }, (_, m) => {
+  const key = `${year}-${String(m + 1).padStart(2, '0')}`;
+  const ids = new Set(days.filter(([d]) => d.startsWith(key)).flatMap(([, v]) => v));
+  return { m: m + 1, n: ids.size };
+});
+const maxN = Math.max(...months.map((x) => x.n), 1);
+const busiest = months.reduce((a, b) => (b.n > a.n ? b : a), months[0]);
+// 분류
+const byKind = Object.entries(
+  [...recs.map((e) => e.category), ...others.map((i) => i.kind)].reduce<Record<string, number>>((acc, k) => ((acc[k] = (acc[k] ?? 0) + 1), acc), {}),
+).sort((a, b) => b[1] - a[1]);
+const totalKinds = byKind.reduce((s, [, n]) => s + n, 0) || 1;
+// 결과가 적힌 기록 (수상·순위)
+const results = recs
+  .filter((e) => e.result.summary && (e.period.end || e.period.start).startsWith(year))
+  .sort((a, b) => (percentile(a.result) ?? 101) - (percentile(b.result) ?? 101));
+const terms = ((academics?.terms ?? []) as any[]).filter((t) => (t.start ?? '').startsWith(year) || (t.end ?? '').startsWith(year));
+---
+
+<Base title={`${year} 회고`} description={`${year}년 기록 요약`} dark>
+  <section class="wrap py-16 md:py-24">
+    <p class="mb-2 text-sm text-paper/60">연도별 회고</p>
+    <h1 class="num text-[clamp(6rem,22vw,15rem)] leading-[0.85] text-mustard" data-split="now">{year}</h1>
+    <dl class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <div><dt class="text-sm text-paper/60">기록</dt><dd class="num text-5xl" data-count={recs.length + others.length}>{recs.length + others.length}</dd></div>
+      <div><dt class="text-sm text-paper/60">날짜가 적힌 일정</dt><dd class="num text-5xl" data-count={eventCount}>{eventCount}</dd></div>
+      <div><dt class="text-sm text-paper/60">결과가 적힌 기록</dt><dd class="num text-5xl" data-count={results.length}>{results.length}</dd></div>
+      <div><dt class="text-sm text-paper/60">활동한 날</dt><dd class="num text-5xl" data-count={days.length}>{days.length}</dd></div>
+    </dl>
+  </section>
+
+  <section class="border-t border-white/10 py-14" aria-labelledby="by-month">
+    <div class="wrap">
+      <h2 id="by-month" class="mb-2 font-[family-name:var(--font-ko-serif)] text-2xl font-bold">달마다</h2>
+      {busiest.n > 0 && <p class="mb-8 text-sm text-paper/60">기록이 가장 많은 달 · {busiest.m}월 {busiest.n}건</p>}
+      <div class="flex h-48 items-end gap-1.5 sm:gap-3" data-grow-group>
+        {
+          months.map((x) => (
+            <div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+              {x.n > 0 && <span class="num text-xs text-paper/70">{x.n}</span>}
+              <span data-grow="y" class:list={['w-full rounded-t-md', x.m === busiest.m && x.n ? 'bg-mustard' : 'bg-paper/25']} style={`height:${(x.n / maxN) * 100}%;min-height:${x.n ? 4 : 1}px`} />
+              <span class="num text-xs text-paper/50">{x.m}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    byKind.length > 0 && (
+      <section class="border-t border-white/10 py-14" aria-labelledby="by-kind">
+        <div class="wrap">
+          <h2 id="by-kind" class="mb-6 font-[family-name:var(--font-ko-serif)] text-2xl font-bold">분류</h2>
+          <div class="flex h-4 overflow-hidden rounded-full" data-grow-group>
+            {byKind.map(([k, n]) => <span data-grow data-cat={k} class="h-full origin-left bg-[var(--cat)]" style={`width:${(n / totalKinds) * 100}%`} title={`${kindLabel(k)} ${n}`} />)}
+          </div>
+          <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {byKind.map(([k, n]) => (
+              <li data-cat={k} class="flex items-center gap-1.5">
+                <span class="size-2.5 rounded-full bg-[var(--cat)]" />
+                {kindLabel(k)} <span class="num text-paper/60">{n}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    results.length > 0 && (
+      <section class="border-t border-white/10 py-14" aria-labelledby="results">
+        <div class="wrap">
+          <h2 id="results" class="mb-6 font-[family-name:var(--font-ko-serif)] text-2xl font-bold">결과</h2>
+          <ol class="grid gap-x-10 md:grid-cols-2">
+            {results.map((e) => (
+              <li class="border-b border-white/10 py-4" data-cat={e.category}>
+                <a href={expUrl(e)} class="group block">
+                  <span class="block text-sm text-paper/55">{formatDate(e.period.end || e.period.start)} · {catById[e.category]?.label}</span>
+                  <span class="mt-0.5 block font-semibold group-hover:text-mustard">{e.title.split(' — ')[0]}</span>
+                  <span class="mt-1 block font-[family-name:var(--font-ko-serif)] text-lg text-mustard">{e.result.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    terms.length > 0 && (
+      <section class="border-t border-white/10 py-14" aria-labelledby="terms">
+        <div class="wrap">
+          <h2 id="terms" class="mb-6 font-[family-name:var(--font-ko-serif)] text-2xl font-bold">학기</h2>
+          <dl class="flex flex-wrap gap-x-12 gap-y-6">
+            {terms.map((t) => (
+              <div>
+                <dt class="text-sm text-paper/60">{t.label}</dt>
+                <dd class="num mt-1 text-4xl">{t.gpa != null ? t.gpa.toFixed(2) : '—'}</dd>
+                {t.credits && <dd class="text-xs text-paper/50">{t.credits}학점</dd>}
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="border-t border-white/10 py-14" aria-labelledby="grass">
+    <div class="wrap">
+      <h2 id="grass" class="mb-6 font-[family-name:var(--font-ko-serif)] text-2xl font-bold">활동 잔디</h2>
+      <Heatmap year={year} />
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-14" aria-labelledby="all">
+    <div class="wrap">
+      <h2 id="all" class="mb-4 font-[family-name:var(--font-ko-serif)] text-2xl font-bold">이 해의 기록</h2>
+      <ul class="flex flex-wrap gap-1.5">
+        {recs.map((e) => <li data-cat={e.category}><a href={expUrl(e)} class="inline-flex items-center gap-1.5 rounded-full border border-paper/20 px-3 py-1 text-sm hover:border-mustard"><span class="size-2 rounded-full bg-[var(--cat)]" />{e.title.split(' — ')[0]}</a></li>)}
+        {others.map((i) => <li data-cat={i.kind}><a href={entryUrl(i.collection, i.id)} class="inline-flex items-center gap-1.5 rounded-full border border-paper/20 px-3 py-1 text-sm hover:border-mustard"><span class="size-2 rounded-full bg-[var(--cat)]" />{i.title}</a></li>)}
+      </ul>
+      <nav class="mt-14 flex justify-between text-sm" aria-label="다른 해">
+        <span>{prevY && <a href={url(`/year/${prevY}/`)} class="num hover:text-mustard">← {prevY}</a>}</span>
+        <a href={url('/timeline/')} class="text-paper/60 hover:text-mustard">타임라인</a>
+        <span>{nextY && <a href={url(`/year/${nextY}/`)} class="num hover:text-mustard">{nextY} →</a>}</span>
+      </nav>
+    </div>
+  </section>
+</Base>

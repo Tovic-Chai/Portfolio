@@ -2,7 +2,7 @@
   "category": {
     "id": "reading",
     "label": "독서",
-    "path": "reading",
+    "path": "library",
     "layout": "shelf",
     "description": "읽은 책 정리와 소감",
     "order": 7

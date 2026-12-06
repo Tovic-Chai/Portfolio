@@ -1,7 +1,13 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 연구 설계
   - 가설 설정
+questions:
+  - 프로젝트 시작일과 현재 단계는?
+  - 공개 가능한 데모·그림이 있는지?
+  - 직접 구현한 부분은?

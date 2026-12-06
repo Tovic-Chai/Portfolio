@@ -1,0 +1,54 @@
+---
+// 외부 웹앱·PDF·영상 미리보기. 누르기 전에는 불러오지 않음 (페이지 무게·스크롤 방해 방지)
+// 포스터 없으면 누르기 전 낮은 띠로만 표시하고, 누르면 ratio 비율로 펼침
+interface Props {
+  src: string;
+  title: string;
+  kind?: 'app' | 'pdf' | 'video';
+  ratio?: string; // 예: '16/10'
+  poster?: string;
+}
+const { src, title, kind = 'app', ratio = '16/10', poster } = Astro.props;
+const yt = /youtube\.com\/watch\?v=([\w-]+)|youtu\.be\/([\w-]+)/.exec(src);
+const frameSrc = yt ? `https://www.youtube-nocookie.com/embed/${yt[1] ?? yt[2]}` : src;
+const label = { app: '여기서 바로 써 보기', pdf: 'PDF 열기', video: '영상 재생' }[kind];
+---
+
+<figure class="embed overflow-hidden rounded-xl ring-1 ring-line">
+  <div class:list={['relative bg-surface', !poster && 'h-36']} style={poster ? `aspect-ratio:${ratio}` : ''} data-embed={frameSrc} data-title={title} data-ratio={ratio}>
+    {poster && <img src={poster} alt="" class="absolute inset-0 size-full object-cover opacity-80" />}
+    <button type="button" class="embed-play absolute inset-0 grid place-items-center gap-2 text-center">
+      <span class="chip bg-ink! px-5! py-2.5! text-paper!">{label}</span>
+      <span class="text-xs text-muted">{kind === 'pdf' ? '휴대폰에서는 첫 페이지만 보일 수 있음 · 아래 링크로 열기' : '누르면 불러옴'}</span>
+    </button>
+  </div>
+  <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-sm">
+    <span>{title}</span>
+    <a href={src} target="_blank" rel="noopener" class="text-flame underline underline-offset-4">새 창으로 열기</a>
+  </figcaption>
+</figure>
+
+<script>
+  function setupEmbeds() {
+    document.querySelectorAll<HTMLElement>('[data-embed]').forEach((box) => {
+      const btn = box.querySelector<HTMLButtonElement>('.embed-play');
+      btn?.addEventListener(
+        'click',
+        () => {
+          const f = document.createElement('iframe');
+          f.src = box.dataset.embed!;
+          f.title = box.dataset.title ?? '';
+          f.loading = 'lazy';
+          f.allow = 'fullscreen; autoplay; encrypted-media';
+          f.className = 'absolute inset-0 size-full border-0 bg-bg';
+          box.classList.remove('h-36');
+          box.style.aspectRatio = box.dataset.ratio ?? '16/10';
+          box.style.maxHeight = '85vh';
+          box.replaceChildren(f);
+        },
+        { once: true },
+      );
+    });
+  }
+  document.addEventListener('astro:page-load', setupEmbeds);
+</script>

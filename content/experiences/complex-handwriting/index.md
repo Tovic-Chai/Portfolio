@@ -35,4 +35,15 @@ record:
 media: []
 links: []
 updated: 2026-12-05
+related:
+  - dakku
+  - ksc-2026-mind-not-node
+research:
+  topic: 복소수 신경망 기반 한글 손글씨 생성
+  proposal: 복소수 신경망으로 개인 한글 손글씨를 생성
+  experiments: "데이터 수집 계획: 태블릿 10문장 + A4 10문장"
+  progress: 설계 단계
+  claims:
+    - type: idea
+      text: 복소수 신경망으로 개인 손글씨 생성, DAKKU 손글씨 폰트와 연결
 ---

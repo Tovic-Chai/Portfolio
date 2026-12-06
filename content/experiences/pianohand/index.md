@@ -39,4 +39,6 @@ record:
 media: []
 links: []
 updated: 2026-12-05
+related:
+  - undergrad-researcher
 ---

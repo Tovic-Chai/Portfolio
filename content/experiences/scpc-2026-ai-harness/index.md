@@ -76,4 +76,6 @@ sources:
     url: https://research.samsung.com/scpc
     note: 일정 출처
 updated: 2026-12-05
+related:
+  - arc-prize-2026
 ---

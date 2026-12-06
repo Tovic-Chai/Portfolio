@@ -1,0 +1,111 @@
+---
+// 서재: 책장 보기(책등) ↔ 목록 보기. 데이터: content/books/<id>/index.md + 분류 "독서" 경험 기록
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { books, experiences, BOOK_STATUS, entryUrl, entryImage, expUrl, formatPeriod } from '../../lib/data';
+
+type Row = { id: string; title: string; author: string; status: string; field: string; period: string; href: string; image: ImageMetadata | null; quotes: number };
+const rows: Row[] = [
+  ...books.map((b) => ({
+    id: b.id,
+    title: b.title,
+    author: b.author,
+    status: b.status,
+    field: b.field,
+    period: formatPeriod(b.period),
+    href: entryUrl('books', b.id),
+    image: b.cover ? entryImage(b, b.cover) : null,
+    quotes: b.quotes?.length ?? 0,
+  })),
+  ...experiences
+    .filter((e) => e.category === 'reading')
+    .map((e) => ({ id: e.id, title: e.title, author: '', status: 'read', field: '', period: formatPeriod(e.period), href: expUrl(e), image: null, quotes: 0 })),
+];
+const statuses = Object.entries(BOOK_STATUS) as [string, string][];
+const SPINE: Record<string, string> = { read: 'bg-[var(--cat)] text-[var(--cat-ink)]', reading: 'bg-mustard text-ink', want: 'border-2 border-[var(--cat)] text-[var(--cat)]' };
+const blanks = Math.max(6 - rows.length, 2);
+---
+
+<Base title="서재" description="읽은 책, 읽는 중인 책, 읽고 싶은 책" cat="books">
+  <PageHero title="서재" en="LIBRARY" description="읽은 책 · 읽는 중 · 읽고 싶은 책" count={rows.length} countLabel="권">
+    <Fragment slot="kicker">책 기록</Fragment>
+  </PageHero>
+
+  <div class="wrap py-10 md:py-14" data-lib>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <p class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+        {statuses.map(([k, label]) => <span class="inline-flex items-center gap-1.5"><span class:list={['inline-block h-3 w-2 rounded-[2px]', SPINE[k]]} />{label} {rows.filter((r) => r.status === k).length}</span>)}
+      </p>
+      <div class="flex gap-1.5" role="group" aria-label="보기 방식">
+        <button type="button" class="chip chip-outline lib-view text-xs" data-view="shelf" aria-pressed="true">책장</button>
+        <button type="button" class="chip chip-outline lib-view text-xs" data-view="list" aria-pressed="false">목록</button>
+      </div>
+    </div>
+
+    <!-- 책장 -->
+    <div class="lib-pane" data-pane="shelf">
+      <div class="flex min-h-48 items-end gap-1.5 overflow-x-auto border-b-[6px] border-forest px-2 dark:border-paper/40">
+        {
+          rows.map((r, i) => (
+            <a href={r.href} class:list={['flex w-12 shrink-0 items-start justify-center rounded-t-[3px] px-1 pt-3 text-sm transition-transform hover:-translate-y-2 [writing-mode:vertical-rl]', SPINE[r.status] ?? SPINE.read]} style={`height:${150 + ((r.title.length * 7 + i * 13) % 50)}px`} title={[r.title, r.author].filter(Boolean).join(' · ')}>
+              <span class="line-clamp-1 font-[family-name:var(--font-ko-serif)] font-bold">{r.title}</span>
+            </a>
+          ))
+        }
+        {Array.from({ length: blanks }).map((_, i) => <span class="w-12 shrink-0 rounded-t-[3px] border-2 border-dashed border-line" style={`height:${130 + (i % 3) * 16}px`} aria-hidden="true" />)}
+      </div>
+      {rows.length === 0 && <p class="empty-slot is-line mt-4">책 기록 없음 · 기록 관리 프로그램 → 서재에서 추가 (표지·인상 깊은 문장·생각)</p>}
+    </div>
+
+    <!-- 목록 -->
+    <div class="lib-pane" data-pane="list" hidden>
+      {
+        rows.length ? (
+          <ul class="border-t border-line">
+            {rows.map((r) => (
+              <li class="border-b border-line">
+                <a href={r.href} class="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 py-3">
+                  {r.image ? (
+                    <Image src={r.image} alt="" widths={[96]} sizes="3rem" class="aspect-[2/3] w-12 rounded-sm object-cover" />
+                  ) : (
+                    <span class:list={['grid aspect-[2/3] w-12 place-items-center rounded-sm text-xs', SPINE[r.status] ?? SPINE.read]}>{r.title.slice(0, 1)}</span>
+                  )}
+                  <span class="min-w-0">
+                    <span class="block truncate font-semibold group-hover:text-flame">{r.title}</span>
+                    <span class="block truncate text-sm text-muted">{[r.author, r.field].filter(Boolean).join(' · ')}</span>
+                  </span>
+                  <span class="text-right text-xs text-muted">
+                    {BOOK_STATUS[r.status as keyof typeof BOOK_STATUS]}
+                    {r.period && <span class="num block">{r.period}</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="empty-slot is-line">책 기록 없음</p>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lib-view[aria-pressed='true'] { background: var(--cat); color: var(--cat-ink); border-color: var(--cat); }
+</style>
+
+<script>
+  function setupLib() {
+    const root = document.querySelector<HTMLElement>('[data-lib]');
+    if (!root) return;
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.lib-view')];
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        root.querySelectorAll<HTMLElement>('.lib-pane').forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.view));
+      }),
+    );
+  }
+  document.addEventListener('astro:page-load', setupLib);
+</script>

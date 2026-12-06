@@ -19,6 +19,17 @@ import {
   percentile,
   copyDir,
 } from '../lib/archive.mjs';
+import {
+  COLLECTIONS,
+  IDEA_DOMAINS,
+  IDEA_STAGES,
+  CREATIVE_MEDIUMS,
+  CREATIVE_STATUS,
+  BOOK_STATUS,
+  loadCollection,
+  loadCourses,
+  validateEntry,
+} from '../lib/collections.mjs';
 
 const includePrivate = process.argv.includes('--private');
 const site = loadSite();
@@ -41,6 +52,23 @@ if (dup.length) {
   failed = true;
   console.error(`✗ 중복 id: ${[...new Set(dup)].join(', ')}`);
 }
+const collections = Object.fromEntries(Object.keys(COLLECTIONS).map((c) => [c, loadCollection(c, { includePrivate })]));
+for (const [c, items] of Object.entries(collections)) {
+  for (const e of items) {
+    const errors = validateEntry(e);
+    if (errors.length) {
+      failed = true;
+      console.error(`✗ ${c}/${e.id || e._dir}\n  - ${errors.join('\n  - ')}`);
+    }
+  }
+}
+const allIds = [...ids, ...Object.values(collections).flat().map((e) => e.id)];
+const dupAll = allIds.filter((id, i) => allIds.indexOf(id) !== i);
+if (dupAll.length && !dup.length) {
+  failed = true;
+  console.error(`✗ 묶음 사이 중복 id: ${[...new Set(dupAll)].join(', ')}`);
+}
+const courses = loadCourses({ includePrivate });
 if (failed) process.exit(1);
 
 const outDir = includePrivate ? path.join(PRIVATE_DIR, 'ai-export') : path.join(ROOT, 'ai');
@@ -117,6 +145,12 @@ write('index.json', {
     byCategory: 'by-category/{category}.json',
     byYear: 'by-year/{yyyy}.json',
     tags: 'tags.json',
+    ideas: 'ideas.json',
+    writings: 'writings.json',
+    creative: 'creative.json',
+    books: 'books.json',
+    courses: 'courses.json',
+    questions: 'questions.md',
   },
   experiences: records.map((r) => ({
     id: r.id,
@@ -177,11 +211,81 @@ for (const c of categories) {
     for (const [k, label] of RECORD_FIELDS) if (r.record[k]) md.push(`- ${label}: ${r.record[k].replace(/\n+/g, ' / ')}`);
     if (r.body) md.push('', r.body.trim());
     if (r.links.length) md.push(`- 링크: ${r.links.map((l) => `[${l.label}](${l.url})`).join(', ')}`);
+    if (r.related?.length) md.push(`- 관련 기록 id: ${r.related.join(', ')}`);
     if (r.ai?.inferredSkills?.length) md.push(`- AI 추론 역량 (사실 아님): ${r.ai.inferredSkills.join(', ')}`);
     if (r.raw) md.push('', '<details><summary>원본 기록</summary>', '', r.raw.trim(), '', '</details>');
     md.push('');
   }
 }
+// ---- 아이디어·글·창작·서재·수강 과목 ----
+const rel = (e) => (e._dir ? path.relative(ROOT, e._dir).replaceAll('\\', '/') : '');
+const pub = (e) => {
+  const { _dir, _location, ai, body, ...rest } = e;
+  const r = rel(e);
+  return {
+    ...rest,
+    body: body || undefined,
+    media: e.media.map((m) => ({ ...m, file: m.file ? `${r}/${m.file}` : undefined })),
+    visibility: includePrivate ? e.visibility : undefined,
+    ai: ai ? { note: 'AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.', ...ai } : undefined,
+    file: r ? `${r}/index.md` : undefined,
+  };
+};
+for (const [c, items] of Object.entries(collections)) {
+  write(`${c}.json`, { generated: today, collection: c, label: COLLECTIONS[c].label, count: items.length, items: items.map(pub) });
+  for (const e of items) write(`by-id/${e.id}.json`, pub(e));
+}
+write('courses.json', { generated: today, courses });
+
+const sec = (title, items, line) => {
+  if (!items.length) return;
+  md.push(`## ${title}`, '');
+  for (const e of items) md.push(...line(e), '');
+};
+sec('아이디어', collections.ideas, (e) => [
+  `### ${e.title}`,
+  `- id: \`${e.id}\` · 파일: \`${rel(e)}/index.md\``,
+  `- 분야: ${IDEA_DOMAINS[e.domain] ?? e.domain} · 단계: ${IDEA_STAGES[e.stage] ?? e.stage} · 작성 ${e.created || '미기재'}${e.updated ? ` · 수정 ${e.updated}` : ''}`,
+  ...(e.versions.length ? [`- 이전 버전: ${e.versions.map((v) => v.date).join(', ')}`] : []),
+  ...(e.related.length ? [`- 관련 기록 id: ${e.related.join(', ')}`] : []),
+  '',
+  e.body.trim(),
+]);
+sec('글', collections.writings, (e) => [`### ${e.title || e.date || e.id}`, `- id: \`${e.id}\` · 날짜 ${e.date || '미기재'} · 원문 그대로`, '', e.body.trim()]);
+sec('창작', collections.creative, (e) => [
+  `### ${e.title}`,
+  `- id: \`${e.id}\` · 분야: ${CREATIVE_MEDIUMS[e.medium] ?? e.medium} · 상태: ${CREATIVE_STATUS[e.status] ?? e.status} · 기간 ${formatPeriod(e.period) || '미기재'}`,
+  ...(e.tools.length ? [`- 도구: ${e.tools.join(', ')}`] : []),
+  ...(e.thoughts ? [`- 느낀 점: ${e.thoughts}`] : []),
+]);
+sec('서재', collections.books, (e) => [
+  `### ${e.title}${e.author ? ` — ${e.author}` : ''}`,
+  `- id: \`${e.id}\` · ${BOOK_STATUS[e.status] ?? e.status} · ${formatPeriod(e.period) || '기간 미기재'}`,
+  ...(e.summary ? [`- 주요 내용: ${e.summary}`] : []),
+  ...e.quotes.map((q) => `- 인상 깊은 부분: "${q.text}"${q.page ? ` (p.${q.page})` : ''}`),
+  ...(e.thoughts ? [`- 생각: ${e.thoughts}`] : []),
+]);
+if (courses.length) {
+  md.push('## 수강 과목', '');
+  for (const c of courses) md.push(`- ${c.term} ${c.name}${c.type ? ` (${c.type})` : ''}${c.notes ? ` — ${c.notes}` : ''}`);
+  md.push('');
+}
+
+// ---- 기록별 질문 목록 (비어 있는 칸 + AI가 정리한 확인 질문) ----
+const q = ['# 기록별 질문 목록', '', `생성일 ${today}. 답을 기록에 채우면 다음 생성 때 목록에서 빠짐. 질문은 AI가 만든 것으로 사실이 아님.`, ''];
+const fieldLabel = Object.fromEntries(RECORD_FIELDS);
+for (const e of experiences) {
+  const empty = RECORD_FIELDS.map(([k]) => k).filter((k) => !e.record[k] && k !== 'extra');
+  const extra = e.ai?.questions ?? [];
+  if (!empty.length && !extra.length && e.media.length) continue;
+  q.push(`## ${e.title}`, '', `- id: \`${e.id}\``);
+  if (empty.length) q.push(`- 비어 있는 칸: ${empty.map((k) => fieldLabel[k]).join(', ')}`);
+  if (!e.media.length) q.push('- 사진·자료 없음');
+  for (const x of extra) q.push(`- ${x}`);
+  q.push('');
+}
+write('questions.md', q.join('\n'));
+
 write('archive.md', md.join('\n'));
 
 // ---- llms.txt ----
@@ -202,6 +306,15 @@ if (!includePrivate) {
     `- [프로필](${base}/ai/profile.json)`,
     `- [목록·조회 방법](${base}/ai/index.json): id, 카테고리, 태그, 연도별 파일 경로`,
     `- [태그 → id](${base}/ai/tags.json)`,
+    `- [기록별 질문 목록](${base}/ai/questions.md): 비어 있는 칸과 보충 질문 (사실 아님)`,
+    '',
+    '## 경험 외 기록',
+    '',
+    `- [아이디어](${base}/ai/ideas.json): 분야·단계·버전·연결 기록`,
+    `- [글](${base}/ai/writings.json): 원문 그대로 (수정·해석 금지)`,
+    `- [창작](${base}/ai/creative.json)`,
+    `- [서재](${base}/ai/books.json)`,
+    `- [수강 과목](${base}/ai/courses.json)`,
     '',
     '## 카테고리별',
     '',

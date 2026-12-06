@@ -70,6 +70,96 @@
         "extra": "관련 실험 (라오콘 발표 기준): 행동 정확도 0.888\n패턴 판별: 노드 1개 약 60%, 노드 2개 81.6%, 그래프 전체 85.0%, 그래프+시간 97.8%\nedge 제거 시 관계 문제 100% → 26.8%, 시간 제거 시 결핍 문제 0.920 → 0.418"
       },
       "links": [],
+      "related": [
+        "laocoon-club",
+        "kcc-2026-cign",
+        "complex-handwriting"
+      ],
+      "research": {
+        "topic": "감정은 노드인가 — 결핍 그래프들이 시간에 따라 상호작용하며 생기는 국소 창발 패턴",
+        "motivation": "\"복합적인 감정은 기본 감정들의 조합만으로 충분히 표현할 수 있는가?\" → 감정이라는 결과보다 원인(결핍)을 먼저 보는 방향으로 전환",
+        "proposal": "감정을 하나의 노드가 아니라 결핍 그래프들의 시간적 상호작용에서 생기는 국소 창발 패턴으로 보는 가설",
+        "results": "노드 하나보다 그래프 전체, 그래프 전체보다 그래프+시간에서 패턴 판별 정확도가 높음\nedge·시간 정보를 제거하면 관계·결핍 문제 성능이 크게 떨어짐",
+        "metrics": [
+          {
+            "title": "패턴 판별 정확도",
+            "unit": "%",
+            "note": "라오콘 발표 「MIND is not NODE」 기준",
+            "rows": [
+              {
+                "label": "노드 1개",
+                "value": 60,
+                "note": "약"
+              },
+              {
+                "label": "노드 2개",
+                "value": 81.6
+              },
+              {
+                "label": "그래프 전체",
+                "value": 85
+              },
+              {
+                "label": "그래프 + 시간",
+                "value": 97.8
+              }
+            ]
+          },
+          {
+            "title": "요소 제거 실험",
+            "kind": "beforeAfter",
+            "note": "라오콘 발표 기준",
+            "rows": [
+              {
+                "label": "관계 문제 (edge 제거)",
+                "before": 100,
+                "after": 26.8,
+                "unit": "%"
+              },
+              {
+                "label": "결핍 문제 (시간 제거)",
+                "before": 0.92,
+                "after": 0.418
+              }
+            ]
+          }
+        ],
+        "papers": [
+          {
+            "title": "[학부생논문] 감정은 노드로 이루어지는가?",
+            "venue": "KSC2026 · 포스터 P7.6-02",
+            "date": "2026-12-23",
+            "url": "http://sub.kiise.or.kr/conference/2026/KSC/paper_index.asp"
+          }
+        ],
+        "progress": "1차 통과, 2026-12-23 포스터 발표 예정 (경주 HICO)",
+        "claims": [
+          {
+            "type": "hypothesis",
+            "text": "감정은 노드가 아니라 결핍 그래프들의 시간적 상호작용에서 생기는 국소 창발 패턴"
+          },
+          {
+            "type": "experiment",
+            "text": "그래프 + 시간 97.8% > 그래프 전체 85.0% > 노드 2개 81.6% > 노드 1개 약 60%"
+          },
+          {
+            "type": "experiment",
+            "text": "edge 제거 시 관계 문제 100% → 26.8%, 시간 제거 시 결핍 문제 0.920 → 0.418"
+          },
+          {
+            "type": "limit",
+            "text": "아직 감정이 창발했다고 하기는 이름 (본인 평가)"
+          }
+        ]
+      },
+      "places": [
+        {
+          "name": "경주화백컨벤션센터(HICO)",
+          "lat": 35.8386,
+          "lng": 129.2867,
+          "note": "KSC2026 포스터 발표 (예정)"
+        }
+      ],
       "media": [],
       "sources": [
         {
@@ -95,6 +185,11 @@
           "독립 연구",
           "가설 설정",
           "그래프 모델링"
+        ],
+        "questions": [
+          "12/23 포스터 발표 후 결과·받은 피드백은?",
+          "결핍 그래프 모델을 구현하면서 어려웠던 점은?",
+          "발표 포스터·논문을 공개할 수 있는지?"
         ]
       },
       "file": "content/experiences/ksc-2026-mind-not-node/index.md",
@@ -151,6 +246,35 @@
         "outcome": "1차 통과, 11월 27일 포스터 발표"
       },
       "links": [],
+      "related": [
+        "undergrad-researcher"
+      ],
+      "research": {
+        "topic": "MIDI 음표와 페달 정보로 양손 3D 피아노 연주 모션 생성",
+        "papers": [
+          {
+            "title": "MIDI 음표와 페달을 이용한 양손 3D 피아노 연주 모션 생성",
+            "venue": "UCWIT2026 · 포스터 P-22 · 공저자 (제2저자)",
+            "date": "2026-11-27",
+            "url": "https://ucwit2026.knu.ac.kr/program.html"
+          }
+        ],
+        "progress": "1차 통과, 2026-11-27 포스터 발표",
+        "claims": [
+          {
+            "type": "fact",
+            "text": "UCWIT2026 포스터 P-22, 제2저자"
+          }
+        ]
+      },
+      "places": [
+        {
+          "name": "경북대학교",
+          "lat": 35.8889,
+          "lng": 128.6107,
+          "note": "UCWIT2026 포스터 발표"
+        }
+      ],
       "media": [],
       "sources": [
         {
@@ -164,6 +288,16 @@
           "note": "논문 제목·발표 번호"
         }
       ],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-06",
+        "questions": [
+          "논문에서 직접 맡은 부분(데이터, 모델, 실험, 작성 중 무엇)은?",
+          "pianohand 와 같은 연구인지?",
+          "발표 사진이나 포스터를 공개할 수 있는지?"
+        ]
+      },
       "file": "content/experiences/ucwit-2026/index.md",
       "updated": "2026-12-05"
     },
@@ -190,6 +324,22 @@
         "extra": "데이터 수집 계획: 태블릿 10문장 + A4 10문장\nDAKKU 손글씨 폰트(complex-font)와 연결"
       },
       "links": [],
+      "related": [
+        "dakku",
+        "ksc-2026-mind-not-node"
+      ],
+      "research": {
+        "topic": "복소수 신경망 기반 한글 손글씨 생성",
+        "proposal": "복소수 신경망으로 개인 한글 손글씨를 생성",
+        "experiments": "데이터 수집 계획: 태블릿 10문장 + A4 10문장",
+        "progress": "설계 단계",
+        "claims": [
+          {
+            "type": "idea",
+            "text": "복소수 신경망으로 개인 손글씨 생성, DAKKU 손글씨 폰트와 연결"
+          }
+        ]
+      },
       "media": [],
       "ai": {
         "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
@@ -201,6 +351,9 @@
         ],
         "inferredSkills": [
           "연구 설계"
+        ],
+        "questions": [
+          "연구를 실제로 시작했는지, 현재 단계는?"
         ]
       },
       "file": "content/experiences/complex-handwriting/index.md",
@@ -233,6 +386,27 @@
         "extra": "장비: OptiTrack PrimeX 13W, Yamaha MODX8+\nMultimedia Tools and Applications 저널 준비"
       },
       "links": [],
+      "related": [
+        "pianohand",
+        "ucwit-2026"
+      ],
+      "research": {
+        "topic": "오디오와 3D 손 자세로 피아노 연주를 평가하고 LLM으로 자연어 피드백 생성",
+        "motivation": "교수님이 신디사이저와 모션캡처를 활용한 논문을 써 보라고 함",
+        "method": "가설 H1~H7: 음정·박자·운지 분해, 멀티뷰, 시간 정렬, 이벤트 단위 평가\n장비: OptiTrack PrimeX 13W, Yamaha MODX8+",
+        "progress": "피아노 연주 평가 데이터셋 분석, 관련 논문 번역, 연구가설 작성, 데이터셋 신청 (2026-11-30)",
+        "next": "손 모션을 먼저 생성하는 방식과 운지법을 먼저 추정하는 방식 비교\nFürElise 데이터에 SKY-Piano 통합\nMultimedia Tools and Applications 저널 준비",
+        "claims": [
+          {
+            "type": "hypothesis",
+            "text": "음정·박자·운지를 나누고 시간 정렬·이벤트 단위로 평가 (H1~H7)"
+          },
+          {
+            "type": "idea",
+            "text": "손 모션 우선 생성 vs 운지법 우선 추정 비교 (확장 계획)"
+          }
+        ]
+      },
       "media": [],
       "ai": {
         "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
@@ -245,6 +419,10 @@
         "inferredSkills": [
           "연구 수행",
           "멀티모달 데이터 처리"
+        ],
+        "questions": [
+          "연구실 이름·지도교수 공개 여부는?",
+          "지금까지의 연구 결과물(그림·데모)이 있는지?"
         ]
       },
       "file": "content/experiences/undergrad-researcher/index.md",
@@ -311,6 +489,77 @@
         "extra": "세션: P7.8 인공지능 이론, 단독 저자\n발표 대본 작성 2026-06-16 ~ 06-22"
       },
       "links": [],
+      "related": [
+        "laocoon-club",
+        "ksc-2026-mind-not-node"
+      ],
+      "research": {
+        "topic": "복소수 그래프 신경망에서 위상이 진폭보다 중요한 현상(Phase Matters More)의 원인 해석",
+        "motivation": "\"Phase Matters More\" 현상(위상이 진폭보다 중요)을 아무도 설명하지 못함",
+        "proposal": "위상 = 뼈대, 간섭 = 스위치, 진폭 = 세기로 나눈 삼중 인코딩과 파라미터 없는 cos 게이트 모델 (CIGN)",
+        "experiments": "위상 무작위화·진폭 제거 실험으로 정보 파괴 영향 비교\nDSBM 합성 데이터에서 방향 신호 세기(flow)에 따른 기준 모델 비교",
+        "results": "DSBM에서 flow 0.75 이상이면 MagNet 등 모든 기준 모델보다 높음\n약한 신호(0.55~0.65)에서는 MagNet이 더 안정적",
+        "metrics": [
+          {
+            "title": "정보 파괴 실험",
+            "unit": "%",
+            "note": "정확도",
+            "rows": [
+              {
+                "label": "원본",
+                "value": 100
+              },
+              {
+                "label": "진폭 파괴",
+                "value": 97.7
+              },
+              {
+                "label": "위상 파괴",
+                "value": 43.8
+              }
+            ]
+          }
+        ],
+        "papers": [
+          {
+            "title": "[학부생논문] 간섭 게이팅을 통한 복소수 그래프 신경망의 위상 우위 현상 해석",
+            "venue": "KCC2026 · 포스터 P7.8-05 (인공지능 이론)",
+            "date": "2026-06-26",
+            "url": "https://kcc2026.kiise.or.kr/Proceedings/data/PB.pdf"
+          }
+        ],
+        "progress": "1차 통과, 포스터 발표 완료 (2026-06-26, 제주 ICC)",
+        "claims": [
+          {
+            "type": "hypothesis",
+            "text": "위상은 뼈대, 간섭은 스위치, 진폭은 세기 역할"
+          },
+          {
+            "type": "experiment",
+            "text": "위상 파괴 시 정확도 43.8%, 진폭 파괴 시 97.7% (원본 100%)"
+          },
+          {
+            "type": "experiment",
+            "text": "DSBM flow 0.75 이상에서 MagNet 등 기준 모델보다 높음"
+          },
+          {
+            "type": "fact",
+            "text": "KCC2026 학부생 논문 1차 통과, 단독 저자 포스터 발표"
+          },
+          {
+            "type": "limit",
+            "text": "합성 데이터만 사용, 유의성 검정·구성요소별 ablation 없음"
+          }
+        ]
+      },
+      "places": [
+        {
+          "name": "제주국제컨벤션센터(ICC 제주)",
+          "lat": 33.2399,
+          "lng": 126.4108,
+          "note": "KCC2026 포스터 발표"
+        }
+      ],
       "media": [],
       "sources": [
         {
@@ -336,6 +585,12 @@
           "독립 연구",
           "실험 설계",
           "이론 분석"
+        ],
+        "questions": [
+          "포스터 이미지(또는 PDF)를 웹사이트에 공개해도 되는지?",
+          "복소수 신경망 연구를 시작한 계기 — 어떤 글·실험을 보고 시작했는지?",
+          "단독 연구를 하면서 가장 막혔던 부분과 해결 방법은?",
+          "포스터 세션에서 받은 질문·피드백 중 기억에 남는 것은?"
         ]
       },
       "file": "content/experiences/kcc-2026-cign/index.md",

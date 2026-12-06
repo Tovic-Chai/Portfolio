@@ -1,0 +1,103 @@
+---
+// 여행: 전체 지도(여행 + 행사로 다녀온 곳) → 여행 기록(잡지형) → 다녀온 장소 목록
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TravelMap from '../components/TravelMap.astro';
+import { experiences, catById, expUrl, formatPeriod, cover, formatDate } from '../lib/data';
+
+const c = catById.travel;
+const trips = experiences.filter((e) => e.category === 'travel');
+const visits = experiences.filter((e) => e.category !== 'travel' && e.places.some((p) => p.lat != null));
+const countries = [...new Set(trips.flatMap((e) => e.travel?.countries ?? []))];
+const cities = [...new Set(trips.flatMap((e) => e.travel?.cities ?? []))];
+// 장소별로 묶기 (같은 장소 여러 번)
+const venues = new Map<string, { name: string; recs: typeof visits }>();
+for (const e of visits)
+  for (const p of e.places) {
+    const v = venues.get(p.name) ?? { name: p.name, recs: [] };
+    v.recs.push(e);
+    venues.set(p.name, v);
+  }
+---
+
+<Base title={c.label} description={c.description} cat="travel">
+  <PageHero title={c.label} en="JOURNEY" description="여행과, 대회·학회로 다녀온 곳" count={trips.length + venues.size} countLabel="곳">
+    <Fragment slot="kicker">여행 기록</Fragment>
+  </PageHero>
+
+  <div class="wrap grid gap-16 py-10 md:py-14">
+    <section aria-label="지도">
+      <dl class="mb-5 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+        <div><dt class="text-muted">여행</dt><dd class="num text-2xl">{trips.length}</dd></div>
+        <div><dt class="text-muted">나라</dt><dd class="text-lg font-semibold">{countries.join(', ') || '—'}</dd></div>
+        <div><dt class="text-muted">도시</dt><dd class="text-lg font-semibold">{cities.join(', ') || '—'}</dd></div>
+        <div><dt class="text-muted">행사로 다녀온 곳</dt><dd class="num text-2xl">{venues.size}</dd></div>
+      </dl>
+      <TravelMap items={[...trips, ...visits]} list={false} />
+    </section>
+
+    <section aria-labelledby="journals">
+      <h2 id="journals" class="display mb-6 text-3xl" data-split>여행 기록</h2>
+      <div class="grid gap-8">
+        {
+          trips.map((e) => {
+            const cv = cover(e);
+            const t = e.travel ?? {};
+            return (
+              <a href={expUrl(e)} data-cat="travel" class:list={['group grid overflow-hidden rounded-2xl bg-surface ring-1 ring-line', cv?.image ? 'md:grid-cols-[1.1fr_1fr]' : 'border-l-4 border-[var(--cat)] md:grid-cols-[16rem_1fr]']}>
+                {cv?.image ? (
+                  <div class="relative min-h-56 overflow-hidden">
+                    <Image src={cv.image} alt={cv.media.alt} widths={[600, 1000]} sizes="(min-width: 768px) 55vw, 100vw" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                ) : (
+                  // 사진 없음: 색 덩어리 대신 도시 이름 글자
+                  <div class="flex flex-col justify-between gap-6 p-6 md:p-8">
+                    <span class="font-[family-name:var(--font-ko-serif)] text-[clamp(2rem,4vw,2.7rem)] leading-tight font-bold break-keep text-[var(--cat)]">{t.cities?.[0] ?? e.title}</span>
+                    <span class="text-xs text-muted">사진 자리</span>
+                  </div>
+                )}
+                <div class:list={['p-6 md:p-8', !cv?.image && 'md:pl-0']}>
+                  <p class="num text-sm text-muted">{formatPeriod(e.period)}</p>
+                  <h3 class="mt-2 font-[family-name:var(--font-ko-serif)] text-[clamp(1.5rem,2.6vw,2rem)] leading-snug font-bold group-hover:text-flame">{e.title}</h3>
+                  {e.subtitle && <p class="mt-1 text-muted">{e.subtitle}</p>}
+                  <p class="mt-4 flex flex-wrap gap-2 text-xs">
+                    {[...(t.countries ?? []), ...(t.cities ?? [])].map((x: string) => <span class="chip chip-outline">{x}</span>)}
+                    {t.itinerary?.length > 0 && <span class="chip chip-outline">{t.itinerary.length}일 일정</span>}
+                  </p>
+                  {e.record.what && <p class="mt-4 line-clamp-3 text-sm leading-relaxed">{e.record.what}</p>}
+                </div>
+              </a>
+            );
+          })
+        }
+        <p class="empty-slot is-line">다음 여행 자리 · 기록 관리 프로그램 → 새 기록 → 분류 "여행"</p>
+      </div>
+    </section>
+
+    {
+      venues.size > 0 && (
+        <section aria-labelledby="venues">
+          <h2 id="venues" class="display mb-2 text-3xl" data-split>다녀온 곳</h2>
+          <p class="mb-6 text-sm text-muted">대회·학회·행사로 간 장소</p>
+          <ul class="grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
+            {[...venues.values()].map((v) => (
+              <li class="border-b border-line py-4">
+                <p class="font-semibold">{v.name}</p>
+                <ul class="mt-1 grid gap-0.5 text-sm">
+                  {v.recs.map((e) => (
+                    <li data-cat={e.category} class="flex items-baseline gap-2">
+                      <span class="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[var(--cat)]" />
+                      <a href={expUrl(e)} class="hover:text-flame">{e.title.split(' — ')[0]}</a>
+                      <span class="num text-xs text-muted">{formatDate(e.period.end || e.period.start)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>

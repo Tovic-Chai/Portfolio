@@ -1,0 +1,102 @@
+---
+// 아이디어 정원: 분야·단계로 거르는 노트 목록 + 관계도
+// 데이터: content/ideas/<id>/index.md (DATA_SCHEMA.md 아이디어 항목)
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ForceGraph from '../../components/viz/ForceGraph.astro';
+import { ideas, IDEA_DOMAINS, IDEA_STAGES, entryUrl, connections, formatDate } from '../../lib/data';
+
+const domains = Object.entries(IDEA_DOMAINS) as [string, string][];
+const stages = Object.entries(IDEA_STAGES) as [string, string][];
+const count = (k: string) => ideas.filter((i) => i.domain === k).length;
+// 단계 표시: 메모 ○ → 발전 중 ◐ → 정리됨 ● · 보류 ◌
+const STAGE_MARK: Record<string, string> = { note: '○', developing: '◐', organized: '●', paused: '◌' };
+const graphIds = ideas.flatMap((i) => [i.id, ...connections(i.id).map((x) => x.id)]);
+---
+
+<Base title="아이디어" description="생각과 아이디어를 분야·단계별로 모은 노트" cat="ideas">
+  <PageHero title="아이디어" en="IDEAS" description="떠오른 생각을 메모 → 발전 중 → 정리됨 순으로 키우는 노트" count={ideas.length} countLabel="개">
+    <Fragment slot="kicker">생각 노트</Fragment>
+  </PageHero>
+
+  <div class="wrap py-10 md:py-14" data-idea-root>
+    <!-- 거르기 -->
+    <div class="grid gap-3 border-b border-line pb-6">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="분야">
+        <button type="button" class="chip chip-outline idea-filter text-xs" data-domain="" aria-pressed="true">전체 <span class="num">{ideas.length}</span></button>
+        {
+          domains.map(([k, label]) => (
+            <button type="button" class="chip chip-outline idea-filter text-xs" data-domain={k} aria-pressed="false" disabled={count(k) === 0}>
+              {label} <span class="num">{count(k)}</span>
+            </button>
+          ))
+        }
+      </div>
+      <p class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+        {stages.map(([k, label]) => <span><span class="mr-1 text-[var(--cat)]">{STAGE_MARK[k]}</span>{label}</span>)}
+      </p>
+    </div>
+
+    {
+      ideas.length === 0 ? (
+        <p class="empty-slot is-line mt-6">공개한 아이디어 없음 · 기록 관리 프로그램 → 아이디어에서 추가 (노션 페이지 가져오기 가능)</p>
+      ) : (
+        <ul class="mt-2 grid gap-x-10 md:grid-cols-2">
+          {ideas.map((i) => {
+            const links = connections(i.id);
+            return (
+              <li class="idea-item border-b border-line" data-domain={i.domain} data-stage={i.stage}>
+                <a href={entryUrl('ideas', i.id)} class="group grid grid-cols-[1.25rem_1fr] gap-x-3 py-6">
+                  <span class="text-lg leading-7 text-[var(--cat)]" title={IDEA_STAGES[i.stage as keyof typeof IDEA_STAGES]}>{STAGE_MARK[i.stage] ?? '○'}</span>
+                  <span class="min-w-0">
+                    <span class="block font-[family-name:var(--font-ko-serif)] text-xl font-bold leading-snug group-hover:text-flame">{i.title}</span>
+                    {i.summary && <span class="mt-1.5 line-clamp-2 block text-sm leading-relaxed">{i.summary}</span>}
+                    <span class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
+                      <span>{IDEA_DOMAINS[i.domain as keyof typeof IDEA_DOMAINS] ?? i.domain}</span>
+                      {i.created && <span class="num">{formatDate(i.created)}</span>}
+                      {i.updated && i.updated !== i.created && <span class="num">고침 {formatDate(i.updated)}</span>}
+                      {i.versions.length > 0 && <span>버전 {i.versions.length + 1}</span>}
+                      {links.length > 0 && <span>연결 {links.length}</span>}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+
+    {
+      ideas.length > 0 && (
+        <section class="mt-16" aria-labelledby="idea-graph">
+          <h2 id="idea-graph" class="display mb-2 text-3xl" data-split>생각 관계도</h2>
+          <p class="mb-6 text-sm text-muted">아이디어끼리, 그리고 연구·프로젝트와의 연결</p>
+          <ForceGraph ids={[...new Set(graphIds)]} height={420} />
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .idea-filter[aria-pressed='true'] { background: var(--cat); color: var(--cat-ink, var(--color-paper)); border-color: var(--cat); }
+  .idea-filter:disabled { opacity: 0.4; cursor: default; }
+  .idea-item[hidden] { display: none; }
+</style>
+
+<script>
+  function setupIdeas() {
+    const root = document.querySelector<HTMLElement>('[data-idea-root]');
+    if (!root) return;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.idea-filter')];
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const d = b.dataset.domain;
+        root.querySelectorAll<HTMLElement>('.idea-item').forEach((li) => (li.hidden = !!d && li.dataset.domain !== d));
+      }),
+    );
+  }
+  document.addEventListener('astro:page-load', setupIdeas);
+</script>

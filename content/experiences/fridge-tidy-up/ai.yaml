@@ -1,6 +1,10 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 서비스 기획
+questions:
+  - 기획 이후 실제 개발로 이어졌는지?

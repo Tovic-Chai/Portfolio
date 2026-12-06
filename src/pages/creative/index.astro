@@ -1,0 +1,105 @@
+---
+// 창작 갤러리 (어두운 숲색 배경): 창작 기록 + 직접 만든 게임 화면
+// 데이터: content/creative/<id>/index.md, 게임 화면 = layout: game 기록의 사진
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { creative, experiences, CREATIVE_MEDIUMS, CREATIVE_STATUS, entryUrl, entryImage, expUrl, mediaImage, formatPeriod } from '../../lib/data';
+
+const works = creative.map((w) => {
+  const m = w.media.find((x: any) => x.cover && x.type === 'image') ?? w.media.find((x: any) => x.type === 'image');
+  return { w, image: m ? entryImage(w, m.file) : null, alt: m?.alt ?? w.title, model: w.media.some((x: any) => x.type === 'model') };
+});
+const games = experiences
+  .filter((e) => e.layout === 'game')
+  .map((e) => ({ e, shots: e.media.map((m) => ({ m, image: mediaImage(e, m) })).filter((x) => x.image) }))
+  .filter((g) => g.shots.length);
+const mediums = (Object.entries(CREATIVE_MEDIUMS) as [string, string][]).filter(([k]) => creative.some((w) => w.medium === k));
+---
+
+<Base title="창작" description="그림, 3D, 게임, 영상 등 직접 만든 것" cat="creative" dark>
+  <div class="creative-dark">
+    <section class="wrap py-14 md:py-20">
+      <p class="mb-4 text-sm text-paper/60">창작</p>
+      <h1 class="display text-[clamp(2.6rem,7vw,5rem)]" data-split="now">만든 것들</h1>
+      <p class="mt-4 max-w-[34rem] text-paper/70">그림 · 3D · 캐릭터 · 게임 · 영상 · 음악 — 완성작과 제작 과정</p>
+      {
+        mediums.length > 0 && (
+          <div class="mt-8 flex flex-wrap gap-1.5" role="group" aria-label="분야">
+            <button type="button" class="chip cr-filter text-xs" data-medium="" aria-pressed="true">전체</button>
+            {mediums.map(([k, label]) => <button type="button" class="chip cr-filter text-xs" data-medium={k} aria-pressed="false">{label}</button>)}
+          </div>
+        )
+      }
+    </section>
+
+    <section class="wrap pb-16" aria-label="창작 기록">
+      {
+        works.length ? (
+          <div class="columns-1 gap-5 sm:columns-2 lg:columns-3" data-reveal-group>
+            {works.map(({ w, image, alt, model }) => (
+              <a href={entryUrl('creative', w.id)} class="cr-item group mb-5 block break-inside-avoid overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10" data-medium={w.medium}>
+                {image ? (
+                  <Image src={image} alt={alt} widths={[480, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                ) : (
+                  <span class="grid aspect-[4/3] place-items-center text-sm text-paper/40">이미지 자리</span>
+                )}
+                <span class="flex items-baseline justify-between gap-3 px-4 py-3">
+                  <span class="min-w-0">
+                    <span class="block truncate font-semibold group-hover:text-mustard">{w.title}</span>
+                    <span class="text-xs text-paper/55">{[CREATIVE_MEDIUMS[w.medium as keyof typeof CREATIVE_MEDIUMS], formatPeriod(w.period), model && '3D 보기'].filter(Boolean).join(' · ')}</span>
+                  </span>
+                  {w.status !== 'done' && <span class="shrink-0 rounded-full border border-paper/30 px-2 text-[0.7rem] text-paper/70">{CREATIVE_STATUS[w.status as keyof typeof CREATIVE_STATUS]}</span>}
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="rounded-lg border border-dashed border-paper/20 px-4 py-2.5 text-xs text-paper/55">창작 기록 없음 · 기록 관리 프로그램 → 창작에서 추가 (사진·3D 모델·영상, 제작 과정·버전)</p>
+        )
+      }
+    </section>
+
+    {
+      games.map(({ e, shots }) => (
+        <section class="border-t border-white/10 py-14" aria-label={`${e.title} 화면`}>
+          <div class="wrap">
+            <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 class="font-[family-name:var(--font-ko-serif)] text-2xl font-bold">
+                {e.title.split(' — ')[0]} <span class="text-base font-normal text-paper/55">게임 화면</span>
+              </h2>
+              <a href={expUrl(e)} class="text-sm text-mustard underline underline-offset-4">게임 소개 보기</a>
+            </div>
+            <div class="grid grid-cols-2 gap-3 md:grid-cols-3" data-reveal-group>
+              {shots.map(({ m, image }) => (
+                <figure class="overflow-hidden rounded-lg ring-1 ring-white/10">
+                  <Image src={image!} alt={m.alt} widths={[400, 700]} sizes="(min-width: 768px) 33vw, 50vw" class="aspect-[4/3] w-full object-cover [image-rendering:pixelated]" />
+                  {m.caption && <figcaption class="px-3 py-2 text-xs text-paper/60">{m.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .cr-filter { border: 1px solid rgb(243 236 221 / 0.3); color: rgb(243 236 221 / 0.8); background: transparent; }
+  .cr-filter[aria-pressed='true'] { background: var(--color-mustard); color: var(--color-ink); border-color: var(--color-mustard); }
+  .cr-item[hidden] { display: none; }
+</style>
+
+<script>
+  function setupCreative() {
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('.cr-filter')];
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const k = b.dataset.medium;
+        document.querySelectorAll<HTMLElement>('.cr-item').forEach((el) => (el.hidden = !!k && el.dataset.medium !== k));
+      }),
+    );
+  }
+  document.addEventListener('astro:page-load', setupCreative);
+</script>

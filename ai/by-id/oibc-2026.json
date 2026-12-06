@@ -61,6 +61,16 @@
       "note": "일정·과제 출처"
     }
   ],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-06",
+    "questions": [
+      "전체 참가 팀 수는? (상위 % 계산용)",
+      "팀·개인 여부와 사용한 방법은?",
+      "참가 계기는?"
+    ]
+  },
   "file": "content/experiences/oibc-2026/index.md",
   "updated": "2026-12-05"
 }

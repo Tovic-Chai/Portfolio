@@ -25,6 +25,27 @@
     "extra": "장비: OptiTrack PrimeX 13W, Yamaha MODX8+\nMultimedia Tools and Applications 저널 준비"
   },
   "links": [],
+  "related": [
+    "pianohand",
+    "ucwit-2026"
+  ],
+  "research": {
+    "topic": "오디오와 3D 손 자세로 피아노 연주를 평가하고 LLM으로 자연어 피드백 생성",
+    "motivation": "교수님이 신디사이저와 모션캡처를 활용한 논문을 써 보라고 함",
+    "method": "가설 H1~H7: 음정·박자·운지 분해, 멀티뷰, 시간 정렬, 이벤트 단위 평가\n장비: OptiTrack PrimeX 13W, Yamaha MODX8+",
+    "progress": "피아노 연주 평가 데이터셋 분석, 관련 논문 번역, 연구가설 작성, 데이터셋 신청 (2026-11-30)",
+    "next": "손 모션을 먼저 생성하는 방식과 운지법을 먼저 추정하는 방식 비교\nFürElise 데이터에 SKY-Piano 통합\nMultimedia Tools and Applications 저널 준비",
+    "claims": [
+      {
+        "type": "hypothesis",
+        "text": "음정·박자·운지를 나누고 시간 정렬·이벤트 단위로 평가 (H1~H7)"
+      },
+      {
+        "type": "idea",
+        "text": "손 모션 우선 생성 vs 운지법 우선 추정 비교 (확장 계획)"
+      }
+    ]
+  },
   "media": [],
   "ai": {
     "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
@@ -37,6 +58,10 @@
     "inferredSkills": [
       "연구 수행",
       "멀티모달 데이터 처리"
+    ],
+    "questions": [
+      "연구실 이름·지도교수 공개 여부는?",
+      "지금까지의 연구 결과물(그림·데모)이 있는지?"
     ]
   },
   "file": "content/experiences/undergrad-researcher/index.md",

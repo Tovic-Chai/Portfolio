@@ -1,0 +1,47 @@
+---
+// 글 목록: 기술 페이지와 다른 조용한 차례 형식 (연도별 · 제목 · 날짜)
+import Base from '../../layouts/Base.astro';
+import { writings, entryUrl, formatDate } from '../../lib/data';
+
+const byYear = new Map<string, typeof writings>();
+for (const w of writings) {
+  const y = (w.date || '').slice(0, 4) || '날짜 없음';
+  byYear.set(y, [...(byYear.get(y) ?? []), w]);
+}
+const firstLine = (s: string) => s.split(/\r?\n/).find((l) => l.trim()) ?? '';
+---
+
+<Base title="글" description="직접 쓴 글 모음" cat="writings">
+  <section class="wrap max-w-[46rem] py-14 md:py-20">
+    <p class="mb-4 text-sm text-muted">글</p>
+    <h1 class="font-[family-name:var(--font-ko-serif)] text-[clamp(2.4rem,6vw,3.8rem)] leading-tight font-bold" data-split="now">차례</h1>
+    <p class="mt-4 text-muted">원문 그대로 · {writings.length}편</p>
+
+    {
+      writings.length === 0 ? (
+        <p class="empty-slot is-line mt-10">공개한 글 없음 · 기록 관리 프로그램 → 글에서 추가 (원문 그대로 저장)</p>
+      ) : (
+        <div class="mt-12 grid gap-12">
+          {[...byYear].map(([y, list]) => (
+            <section>
+              <h2 class="num mb-2 text-sm text-muted">{y}</h2>
+              <ol class="border-t border-line">
+                {list.map((w) => (
+                  <li class="border-b border-line">
+                    <a href={entryUrl('writings', w.id)} class="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-4">
+                      <span class="min-w-0">
+                        <span class="font-[family-name:var(--font-ko-serif)] text-lg font-bold group-hover:text-flame">{w.title || firstLine(w.body).slice(0, 40)}</span>
+                        {w.title && <span class="mt-1 block truncate font-[family-name:var(--font-ko-serif)] text-sm text-muted">{firstLine(w.body)}</span>}
+                      </span>
+                      <span class="num text-sm text-muted">{formatDate(w.date)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      )
+    }
+  </section>
+</Base>

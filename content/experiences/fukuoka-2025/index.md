@@ -75,4 +75,32 @@ stages:
     start: 2026-05-19
     end: 2026-05-25
     note: ""
+layout: journal
+travel:
+  countries:
+    - 일본
+  cities:
+    - 후쿠오카
+  companions: GLOCAL EXPLORER 선발 학생 10명
+  visited:
+    - 큰 호수와 성
+    - 신사
+    - 후쿠오카공업대학
+    - 요구르트 공장
+    - 후쿠오카 타워
+    - 모모치 해변
+  itinerary:
+    - day: 1
+      date: 2025-12-21
+      note: 큐슈국립박물관, 지역문화 체험
+      source: 공식 일정(안)
+    - day: 2
+      date: 2025-12-22
+      note: 후쿠오카공업대학 특강·간담회, 한일 대학생 교류, 현지 기업 견학
+      source: 공식 일정(안)
+    - day: 3
+      date: 2025-12-23
+      note: 리플렉션 미니 워크숍
+      source: 공식 일정(안)
+  memories: 후쿠오카공업대학에서 안내해 준 일본인 학생과 친해짐
 ---

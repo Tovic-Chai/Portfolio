@@ -16,6 +16,14 @@
   "record": {},
   "links": [],
   "media": [],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-06",
+    "questions": [
+      "어떤 동아리인지, 활동 기간과 내용은?"
+    ]
+  },
   "file": "content/experiences/developer-club/index.md",
   "updated": "2026-12-05"
 }

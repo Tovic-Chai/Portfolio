@@ -59,4 +59,6 @@ sources:
     url: https://aida.kisti.re.kr/competition/main/competition/COMP_000000000000050/detail.do
     note: 일정 출처
 updated: 2026-12-05
+related:
+  - ceo-club
 ---

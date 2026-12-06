@@ -46,4 +46,9 @@ sources:
   - label: ADSA+ EXPO 2026 안내
     url: https://www.techsuda.com/adsa-plus-expo-2026-gyeongju-hico/
     note: 행사 일정·장소
+places:
+  - name: 경주화백컨벤션센터(HICO)
+    lat: 35.8386
+    lng: 129.2867
+    note: ADSA+ EXPO 2026
 ---

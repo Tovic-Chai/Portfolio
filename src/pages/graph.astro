@@ -1,0 +1,40 @@
+---
+// 전체 관계도: 모든 기록(경험·아이디어·글·창작·서재)의 직접 연결과 같은 태그 연결
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ForceGraph from '../components/viz/ForceGraph.astro';
+import { everything, relatedLinks, entryUrl, kindLabel } from '../lib/data';
+
+const linked = new Set(relatedLinks.flatMap((l) => [l.source, l.target]));
+const alone = everything.filter((i) => !linked.has(i.id));
+---
+
+<Base title="관계도" description="기록 사이의 연결">
+  <PageHero title="관계도" en="NETWORK" description="기록에 적힌 직접 연결과 같은 태그로 이어진 기록" count={everything.length} countLabel="개 기록">
+    <Fragment slot="kicker">기록 연결</Fragment>
+  </PageHero>
+
+  <div class="wrap grid gap-12 py-10 md:py-14">
+    <ForceGraph height={640} />
+
+    {
+      alone.length > 0 && (
+        <section aria-labelledby="alone">
+          <h2 id="alone" class="mb-2 text-sm font-semibold text-muted">직접 연결 없는 기록 {alone.length}</h2>
+          <p class="mb-3 text-xs text-muted">기록의 "관련 기록 id"를 채우면 실선으로 연결</p>
+          <ul class="flex flex-wrap gap-1.5">
+            {alone.map((i) => (
+              <li data-cat={i.kind}>
+                <a href={entryUrl(i.collection, i.id)} class="chip chip-outline text-xs hover:text-flame">
+                  <span class="size-2 rounded-full bg-[var(--cat)]" />
+                  {i.title.split(' — ')[0]}
+                  <span class="text-muted">{kindLabel(i.kind)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>

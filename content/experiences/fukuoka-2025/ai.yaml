@@ -1,6 +1,13 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 국제 교류
+questions:
+  - 여행 사진을 공개할 수 있는지?
+  - '"큰 호수와 성", "신사"의 이름은? (지도 표시용)'
+  - 기억에 남는 음식·문화 경험은?
+  - 함께 간 사람(공개 범위 고려해 "학생 10명" 정도로 표기 가능)과 소감은?

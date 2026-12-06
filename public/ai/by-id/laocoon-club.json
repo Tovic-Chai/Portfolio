@@ -22,6 +22,10 @@
     "learned": "발표 때 OpenAI 복소수 신경망 연구를 언급했으나 실제로는 복소수를 활용한 연구였음 (RoPE, PoPE)"
   },
   "links": [],
+  "related": [
+    "kcc-2026-cign",
+    "ksc-2026-mind-not-node"
+  ],
   "media": [],
   "ai": {
     "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
@@ -34,6 +38,10 @@
     "inferredSkills": [
       "발표",
       "개념 설명"
+    ],
+    "questions": [
+      "동아리 소개(소속, 성격)와 발표 날짜는?",
+      "발표 자료 이미지를 공개할 수 있는지?"
     ]
   },
   "file": "content/experiences/laocoon-club/index.md",

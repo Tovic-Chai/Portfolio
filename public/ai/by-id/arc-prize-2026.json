@@ -22,6 +22,9 @@
     "extra": "SCPC에서 만든 하네스 Trellis 구조 재활용 계획"
   },
   "links": [],
+  "related": [
+    "scpc-2026-ai-harness"
+  ],
   "media": [],
   "ai": {
     "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
@@ -33,6 +36,9 @@
     ],
     "inferredSkills": [
       "문제 해결 전략"
+    ],
+    "questions": [
+      "현재 진행 상황과 점수는?"
     ]
   },
   "file": "content/experiences/arc-prize-2026/index.md",

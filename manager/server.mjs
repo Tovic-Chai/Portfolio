@@ -28,6 +28,7 @@ import {
   copyDir,
 } from '../lib/archive.mjs';
 import { parseNotionCsv, parseNotionMarkdown } from './importers.mjs';
+import { COLLECTIONS, loadCollection, IDEA_DOMAINS, IDEA_STAGES, CREATIVE_MEDIUMS, CREATIVE_STATUS, BOOK_STATUS } from '../lib/collections.mjs';
 
 const PORT = Number(process.env.MANAGER_PORT || 4400);
 const UI_DIR = path.join(ROOT, 'manager', 'ui');
@@ -76,6 +77,88 @@ function findExpDir(id) {
   return null;
 }
 
+// ---------- 아이디어·글·창작·서재 ----------
+
+function entryDir(collection, id, visibility) {
+  return path.join(visibility === 'public' ? CONTENT_DIR : PRIVATE_DIR, collection, id);
+}
+
+function findEntryDir(collection, id) {
+  for (const v of ['public', 'private']) {
+    const d = entryDir(collection, id, v);
+    if (fs.existsSync(path.join(d, 'index.md'))) return d;
+  }
+  return null;
+}
+
+// 경험과 모든 묶음에서 id 로 폴더 찾기 (사진 연결용)
+function findAnyDir(id) {
+  return findExpDir(id) ?? Object.keys(COLLECTIONS).map((c) => findEntryDir(c, id)).find(Boolean) ?? null;
+}
+
+// 저장 시 파일에 쓰는 키 순서
+const ENTRY_KEYS = {
+  ideas: ['id', 'title', 'created', 'updated', 'domain', 'stage', 'summary', 'tags', 'related', 'references', 'visibility', 'media', 'links'],
+  writings: ['id', 'title', 'date', 'style', 'tags', 'related', 'visibility', 'media'],
+  creative: ['id', 'title', 'medium', 'status', 'period', 'tools', 'tags', 'related', 'thoughts', 'process', 'versions', 'visibility', 'media', 'links'],
+  books: ['id', 'title', 'author', 'status', 'period', 'field', 'cover', 'tags', 'related', 'summary', 'quotes', 'thoughts', 'review', 'visibility', 'media', 'links'],
+};
+
+function saveEntry(input) {
+  const { collection, prevId } = input;
+  if (!ENTRY_KEYS[collection]) return { ok: false, errors: [`알 수 없는 묶음: ${collection}`] };
+  const id = input.id || uniqueId(slugify(input.title || collection));
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) return { ok: false, errors: [`id 형식 오류: "${id}" (영문 소문자·숫자·하이픈)`] };
+  const visibility = input.visibility === 'public' ? 'public' : 'private';
+  const oldDir = prevId ? findEntryDir(collection, prevId) : null;
+  const newDir = entryDir(collection, id, visibility);
+  if (!oldDir && fs.existsSync(newDir)) return { ok: false, errors: [`이미 같은 id가 있음: ${id}`] };
+  if (oldDir && path.resolve(oldDir) !== path.resolve(newDir)) {
+    if (fs.existsSync(newDir)) return { ok: false, errors: [`이미 같은 id가 있음: ${id}`] };
+    fs.mkdirSync(path.dirname(newDir), { recursive: true });
+    moveDir(oldDir, newDir);
+  }
+  fs.mkdirSync(newDir, { recursive: true });
+  const file = path.join(newDir, 'index.md');
+  const prev = fs.existsSync(file) ? parseFrontmatter(fs.readFileSync(file, 'utf8')) : null;
+  const body = collection === 'writings' ? String(input.body ?? '') : String(input.body ?? '').trim();
+
+  // 아이디어: 본문이 바뀌면 이전 본문을 versions/<날짜>.md 로 보관 (생각의 변화 기록)
+  if (collection === 'ideas' && prev && prev.body.trim() && prev.body.trim() !== body && input.keepVersion !== false) {
+    const vdir = path.join(newDir, 'versions');
+    fs.mkdirSync(vdir, { recursive: true });
+    const date = String(prev.data.updated || prev.data.created || today());
+    let name = `${date}.md`;
+    for (let n = 2; fs.existsSync(path.join(vdir, name)); n++) name = `${date}-${n}.md`;
+    fs.writeFileSync(path.join(vdir, name), stringifyFrontmatter({ date, note: input.versionNote || '' }, prev.body));
+  }
+
+  const data = {};
+  for (const k of ENTRY_KEYS[collection]) {
+    const v = k === 'id' ? id : k === 'visibility' ? visibility : input[k];
+    if (v === undefined || v === '' || (Array.isArray(v) && !v.length)) continue;
+    data[k] = v;
+  }
+  if (collection === 'ideas') {
+    data.created ||= today();
+    data.updated = today();
+  }
+  if (prev?.data.media && !input.media) data.media = prev.data.media;
+  // 글은 본문을 그대로 저장 (앞뒤 공백·줄바꿈 포함)
+  const text = collection === 'writings' ? `${stringifyFrontmatter(data, '')}\n${body}` : stringifyFrontmatter(data, body);
+  fs.writeFileSync(file, text);
+  return { ok: true, id };
+}
+
+function deleteEntry(collection, id) {
+  const dir = findEntryDir(collection, id);
+  if (!dir) return { ok: false, errors: ['기록 없음'] };
+  const dest = path.join(TRASH_DIR, `${collection}-${id}-${stamp()}`);
+  fs.mkdirSync(dest, { recursive: true });
+  moveDir(dir, path.join(dest, 'record'));
+  return { ok: true, trash: path.relative(ROOT, dest) };
+}
+
 function readMediaIndex() {
   return fs.existsSync(MEDIA_INDEX) ? JSON.parse(fs.readFileSync(MEDIA_INDEX, 'utf8')) : {};
 }
@@ -95,7 +178,7 @@ function slugify(s) {
 function uniqueId(base) {
   let id = base;
   let n = 2;
-  while (findExpDir(id)) id = `${base}-${n++}`;
+  while (findAnyDir(id)) id = `${base}-${n++}`;
   return id;
 }
 
@@ -257,7 +340,7 @@ async function serveImage(res, file, width) {
 
 // 공개 사진: 웹용으로 줄여서 기록 폴더 media/ 에 복사. 비공개 사진: 원본 경로만 private/media-index.json 에 기록
 async function attachMedia({ id, source, alt = '', caption = '', makePublic }) {
-  const dir = findExpDir(id);
+  const dir = findAnyDir(id);
   if (!dir) return { ok: false, errors: ['기록 없음'] };
   if (!fs.existsSync(source)) return { ok: false, errors: ['사진 파일 없음'] };
   const file = path.join(dir, 'index.md');
@@ -296,7 +379,7 @@ async function attachMedia({ id, source, alt = '', caption = '', makePublic }) {
 }
 
 function removeMedia({ id, file, source }) {
-  const dir = findExpDir(id);
+  const dir = findAnyDir(id);
   if (!dir) return { ok: false, errors: ['기록 없음'] };
   if (file) {
     const f = path.join(dir, 'index.md');
@@ -453,15 +536,25 @@ function state() {
     raw: loadRaw(e.id),
     privateMedia: readMediaIndex()[e.id] ?? [],
   }));
+  const collections = Object.fromEntries(
+    Object.keys(COLLECTIONS).map((c) => [
+      c,
+      loadCollection(c, { includePrivate: true, onError: (m) => loadErrors.push(m) }).map((e) => ({ ...e, _dir: undefined })),
+    ]),
+  );
   const tags = {};
-  for (const e of experiences) for (const t of e.tags) tags[t] = (tags[t] ?? 0) + 1;
+  for (const e of [...experiences, ...Object.values(collections).flat()]) for (const t of e.tags) tags[t] = (tags[t] ?? 0) + 1;
+  const coursesFile = path.join(CONTENT_DIR, 'courses.yaml');
   return {
     profile: loadProfile(),
     profileYaml: fs.readFileSync(path.join(CONTENT_DIR, 'profile.yaml'), 'utf8'),
+    collections,
+    coursesYaml: fs.existsSync(coursesFile) ? fs.readFileSync(coursesFile, 'utf8') : '',
     categories: loadCategories(),
     experiences,
     tags,
     recordFields: RECORD_FIELDS,
+    meta: { IDEA_DOMAINS, IDEA_STAGES, CREATIVE_MEDIUMS, CREATIVE_STATUS, BOOK_STATUS, COLLECTIONS },
     preview: preview ? { url: preview.url } : null,
     loadErrors,
   };
@@ -471,6 +564,18 @@ const routes = {
   'GET /api/state': () => state(),
   'POST /api/experience': (b) => saveExperience(b),
   'POST /api/experience/delete': (b) => deleteExperience(b.id),
+  'POST /api/entry': (b) => saveEntry(b),
+  'POST /api/entry/delete': (b) => deleteEntry(b.collection, b.id),
+  'POST /api/courses': (b) => {
+    try {
+      const rows = YAML.parse(b.yaml) ?? [];
+      if (!Array.isArray(rows)) return { ok: false, errors: ['목록(- 로 시작하는 항목) 형식 필요'] };
+    } catch (err) {
+      return { ok: false, errors: [`YAML 형식 오류: ${err.message}`] };
+    }
+    fs.writeFileSync(path.join(CONTENT_DIR, 'courses.yaml'), b.yaml);
+    return { ok: true };
+  },
   'POST /api/profile': (b) => {
     try {
       YAML.parse(b.yaml); // 형식 확인 후 주석 포함 그대로 저장
@@ -512,6 +617,20 @@ const routes = {
       const items = f.name.toLowerCase().endsWith('.csv') ? parseNotionCsv(f.text) : [parseNotionMarkdown(f.text, f.name)];
       for (const it of items) {
         const id = uniqueId(slugify(it.title));
+        // 아이디어·글로 가져오기: 원문(머리글 아래 전체)을 그대로 본문에 보관
+        if (b.target === 'ideas' || b.target === 'writings') {
+          const r = saveEntry({
+            collection: b.target,
+            id,
+            title: it.title,
+            [b.target === 'ideas' ? 'created' : 'date']: it.period?.start || today(),
+            tags: it.tags,
+            body: f.name.toLowerCase().endsWith('.csv') ? it.raw : f.text.replace(/^﻿/, ''),
+            visibility: 'private',
+          });
+          if (r.ok) created.push(`${b.target}/${r.id}`);
+          continue;
+        }
         const r = saveExperience({
           ...it,
           id,
@@ -549,7 +668,7 @@ const server = http.createServer(async (req, res) => {
   try {
     if (url.pathname === '/api/fs/image') return serveImage(res, url.searchParams.get('path'), Number(url.searchParams.get('w')) || 360);
     if (url.pathname === '/api/media/public') {
-      const dir = findExpDir(url.searchParams.get('id'));
+      const dir = findAnyDir(url.searchParams.get('id'));
       const file = dir && path.join(dir, url.searchParams.get('file') || '');
       if (!file || !file.startsWith(dir)) return send(res, 404, { error: 'not found' });
       return serveImage(res, file, 480);

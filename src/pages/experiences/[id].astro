@@ -1,13 +1,19 @@
 ---
-// 경험 상세 페이지. 왼쪽 고정 요약 + 오른쪽 본문 (프로젝트는 사례 연구형 큰 이미지)
+// 경험 상세. 공통 틀(왼쪽 고정 요약 + 본문)에 기록 종류별 블록을 끼움
+//   research 블록 → 연구 노트 · project 블록 → 프로젝트(layout: service | game | case) · travel 블록 → 여행 기록
+//   layout: game 이면 어두운 시네마틱 머리
 import { Image } from 'astro:assets';
-import { marked } from 'marked';
 import Base from '../../layouts/Base.astro';
 import Star from '../../components/Star.astro';
 import StageTrack from '../../components/StageTrack.astro';
 import RecordFields from '../../components/RecordFields.astro';
 import TravelMap from '../../components/TravelMap.astro';
 import ExpCard from '../../components/ExpCard.astro';
+import Prose from '../../components/viz/Prose.astro';
+import ResearchBlock from '../../components/detail/ResearchBlock.astro';
+import ProjectBlock from '../../components/detail/ProjectBlock.astro';
+import JournalBlock from '../../components/detail/JournalBlock.astro';
+import ForceGraph from '../../components/viz/ForceGraph.astro';
 import {
   experiences,
   catById,
@@ -17,25 +23,29 @@ import {
   mediaImage,
   percentile,
   STATUS_LABEL,
+  connections,
+  entryUrl,
+  kindLabel,
   type Experience,
 } from '../../lib/data';
 
 export function getStaticPaths() {
   return experiences.map((e) => ({ params: { id: e.id }, props: { e } }));
 }
-const { e } = Astro.props as { e: Experience };
+const { e } = Astro.props as { e: Experience & { research?: any; project?: any; travel?: any; layout?: string; related?: string[] } };
 const c = catById[e.category];
 const top = percentile(e.result);
 const [mainTitle, subTitle] = e.title.includes(' — ') ? e.title.split(' — ') : [e.title, ''];
 const photos = e.media.map((m) => ({ m, image: mediaImage(e, m) })).filter((x) => x.image);
-const bodyHtml = e.body ? await marked.parse(e.body) : '';
+const game = e.layout === 'game';
 const idx = experiences.findIndex((x) => x.id === e.id);
 const prev = experiences[idx + 1];
 const next = experiences[idx - 1];
-const related = experiences
-  .filter((x) => x.id !== e.id)
+const linked = connections(e.id);
+const similar = experiences
+  .filter((x) => x.id !== e.id && !linked.some((l) => l.id === x.id))
   .map((x) => ({ x, score: x.tags.filter((t) => e.tags.includes(t)).length + (x.category === e.category ? 0.5 : 0) }))
-  .filter((r) => r.score >= 1)
+  .filter((r) => r.score >= 1.5)
   .sort((a, b) => b.score - a.score)
   .slice(0, 3)
   .map((r) => r.x);
@@ -46,65 +56,97 @@ const meta = [
   ['참여 형태', e.team],
   ['상태', STATUS_LABEL[e.status]],
 ].filter(([, v]) => v);
+const toc = [
+  e.stages.length && ['stages', '일정'],
+  e.research && ['research', '연구 노트'],
+  e.project && ['project', game ? '게임 소개' : '프로젝트'],
+  e.travel && ['journal', '여행 기록'],
+  ['record', '경험 기록'],
+  e.body && ['body', '본문'],
+  photos.length > 1 && ['photos', '사진'],
+  e.places.length && ['map', '지도'],
+  linked.length && ['links', '연결된 기록'],
+  ['evidence', '역량·출처'],
+].filter(Boolean) as [string, string][];
 ---
 
 <Base title={e.title} description={e.subtitle || e.record.what?.split('\n')[0] || c?.description} cat={e.category}>
-  <!-- 머리 -->
-  <section class="relative overflow-hidden border-b border-line">
-    <div class="absolute inset-y-0 left-0 w-2 bg-[var(--cat)]" aria-hidden="true"></div>
-    <div class="wrap py-10 md:py-14">
-      <nav class="mb-6 flex items-center gap-2 text-sm text-muted" aria-label="위치">
-        <a href={url('/archive/')} class="hover:text-flame">아카이브</a>
-        <span aria-hidden="true">/</span>
-        {c && <a href={catUrl(c)} class="hover:text-flame">{c.label}</a>}
-      </nav>
-      <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <h1 class="display max-w-[16em] text-[clamp(2.2rem,5.5vw,4.25rem)]" data-split="now">{mainTitle}</h1>
-          {subTitle && <p class="mt-4 max-w-[40rem] text-xl text-muted">{subTitle}</p>}
-          {e.subtitle && <p class="mt-3 text-lg"><Star class="mr-1 inline size-4 text-[var(--cat)]" />{e.subtitle}</p>}
+  {
+    game ? (
+      // 게임: 어두운 화면에 대표 화면을 크게
+      <section class="relative overflow-hidden bg-[#141a15] text-paper">
+        {photos[0] && <Image src={photos[0].image!} alt={photos[0].m.alt} widths={[1200, 2000]} sizes="100vw" class="absolute inset-0 size-full object-cover opacity-85" loading="eager" />}
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141a15] via-[#141a15]/20 to-transparent" aria-hidden="true" />
+        <div class="wrap relative flex min-h-[min(70dvh,620px)] flex-col justify-end py-10 md:py-14">
+          <nav class="mb-4 flex items-center gap-2 text-sm text-paper/70" aria-label="위치">
+            <a href={url('/projects/')} class="hover:text-mustard">프로젝트</a>
+            <span aria-hidden="true">/</span>
+            <span>게임</span>
+          </nav>
+          <h1 class="display text-[clamp(3rem,9vw,6.5rem)]" data-split="now">{mainTitle}</h1>
+          {e.subtitle && <p class="mt-3 max-w-[36rem] text-lg text-paper/85">{e.subtitle}</p>}
           <div class="mt-6 flex flex-wrap gap-2">
-            {e.tags.map((t) => <a href={url(`/search/?tag=${encodeURIComponent(t)}`)} class="chip chip-outline hover:bg-[var(--cat)] hover:text-[var(--cat-ink)]">#{t}</a>)}
+            <span class="chip bg-mustard! text-ink! font-semibold">{STATUS_LABEL[e.status]}</span>
+            {e.result.summary && <span class="chip chip-outline">{e.result.summary}</span>}
+            {e.tags.map((t) => <span class="chip chip-outline text-paper/80">#{t}</span>)}
           </div>
         </div>
-        {
-          (e.result.rank || e.result.award || e.result.summary) && (
-            <div class="flex items-center gap-5 lg:flex-col lg:items-end">
-              {e.result.rank ? (
-                <p class="num text-[clamp(5rem,12vw,9rem)] leading-[0.8] text-[var(--cat)]">
-                  <span data-count={e.result.rank}>{e.result.rank}</span>
-                  <span class="text-2xl text-muted">위</span>
-                </p>
-              ) : e.result.award ? (
-                <span data-sticker class="grid size-36 place-items-center rounded-full bg-mustard p-4 text-center font-[family-name:var(--font-ko-serif)] text-2xl font-bold text-ink">{e.result.award}</span>
-              ) : null}
-              <p class="max-w-[18rem] text-sm lg:text-right">
-                <span class="font-semibold">{e.result.summary}</span>
-                {top && <span class="block text-muted">상위 {top}%</span>}
-              </p>
-            </div>
-          )
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 대표 이미지 -->
-  {
-    photos.length > 0 ? (
-      <figure class="wrap mt-10" data-scene>
-        <Image src={photos[0].image!} alt={photos[0].m.alt} widths={[800, 1400, 2000]} sizes="(min-width: 1216px) 1216px, 100vw" class="w-full rounded-xl object-cover" loading="eager" />
-        {photos[0].m.caption && <figcaption class="mt-2 text-sm text-muted">{photos[0].m.caption}</figcaption>}
-      </figure>
+      </section>
     ) : (
-      <div class="wrap mt-10">
-        <div class="empty-slot aspect-[21/9] justify-center">대표 사진 자리</div>
-      </div>
+      <section class="relative overflow-hidden border-b border-line">
+        <div class="absolute inset-y-0 left-0 w-2 bg-[var(--cat)]" aria-hidden="true" />
+        <div class="wrap py-10 md:py-14">
+          <nav class="mb-6 flex items-center gap-2 text-sm text-muted" aria-label="위치">
+            <a href={url('/archive/')} class="hover:text-flame">아카이브</a>
+            <span aria-hidden="true">/</span>
+            {c && <a href={catUrl(c)} class="hover:text-flame">{c.label}</a>}
+          </nav>
+          <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <h1 class="display max-w-[16em] text-[clamp(2.2rem,5.5vw,4.25rem)]" data-split="now">{mainTitle}</h1>
+              {subTitle && <p class="mt-4 max-w-[40rem] text-xl text-muted">{subTitle}</p>}
+              {e.subtitle && <p class="mt-3 text-lg"><Star class="mr-1 inline size-4 text-[var(--cat)]" />{e.subtitle}</p>}
+              <div class="mt-6 flex flex-wrap gap-2">
+                {e.tags.map((t) => <a href={url(`/search/?tag=${encodeURIComponent(t)}`)} class="chip chip-outline hover:bg-[var(--cat)] hover:text-[var(--cat-ink)]">#{t}</a>)}
+              </div>
+            </div>
+            {(e.result.rank || e.result.award || e.result.summary) && (
+              <div class="flex items-center gap-5 lg:flex-col lg:items-end">
+                {e.result.rank ? (
+                  <p class="num text-[clamp(5rem,12vw,9rem)] leading-[0.8] text-[var(--cat)]">
+                    <span data-count={e.result.rank}>{e.result.rank}</span>
+                    <span class="text-2xl text-muted">위</span>
+                  </p>
+                ) : e.result.award ? (
+                  <span data-sticker class="grid size-36 place-items-center rounded-full bg-mustard p-4 text-center font-[family-name:var(--font-ko-serif)] text-2xl font-bold text-ink">{e.result.award}</span>
+                ) : null}
+                <p class="max-w-[18rem] text-sm lg:text-right">
+                  <span class="font-semibold">{e.result.summary}</span>
+                  {top && <span class="block text-muted">상위 {top}%</span>}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
     )
   }
 
-  <!-- 본문: 왼쪽 고정 요약 -->
-  <div class="wrap grid gap-12 py-14 lg:grid-cols-[17rem_1fr] lg:gap-16 md:py-20">
+  {
+    !game &&
+      (photos.length > 0 ? (
+        <figure class="wrap mt-10" data-scene>
+          <Image src={photos[0].image!} alt={photos[0].m.alt} widths={[800, 1400, 2000]} sizes="(min-width: 1216px) 1216px, 100vw" class="w-full rounded-xl object-cover" loading="eager" />
+          {photos[0].m.caption && <figcaption class="mt-2 text-sm text-muted">{photos[0].m.caption}</figcaption>}
+        </figure>
+      ) : (
+        <div class="wrap mt-10">
+          <div class="empty-slot h-16 justify-center">대표 사진 자리</div>
+        </div>
+      ))
+  }
+
+  <div class="wrap grid gap-12 py-10 md:py-14 lg:grid-cols-[16rem_1fr] lg:gap-16">
     <aside class="lg:sticky lg:top-24 lg:self-start">
       <dl class="grid grid-cols-2 gap-x-6 gap-y-4 text-sm lg:grid-cols-1">
         {
@@ -127,26 +169,22 @@ const meta = [
       }
       <nav class="mt-10 hidden text-sm lg:block" aria-label="이 페이지 목차">
         <p class="mb-2 text-muted">목차</p>
-        <ul class="grid gap-1.5">
-          {e.stages.length > 0 && <li><a href="#stages" class="hover:text-flame">일정</a></li>}
-          <li><a href="#record" class="hover:text-flame">경험 기록</a></li>
-          {bodyHtml && <li><a href="#body" class="hover:text-flame">본문</a></li>}
-          {photos.length > 1 && <li><a href="#photos" class="hover:text-flame">사진</a></li>}
-          {e.places.length > 0 && <li><a href="#map" class="hover:text-flame">지도</a></li>}
-          <li><a href="#evidence" class="hover:text-flame">역량·출처</a></li>
-        </ul>
+        <ul class="grid gap-1.5">{toc.map(([id, label]) => <li><a href={`#${id}`} class="hover:text-flame">{label}</a></li>)}</ul>
       </nav>
     </aside>
 
-    <div class="min-w-0">
+    <div class="grid min-w-0 gap-16">
       {
         e.stages.length > 0 && (
-          <section id="stages" class="mb-16 scroll-mt-24">
+          <section id="stages" class="scroll-mt-24">
             <h2 class="display mb-8 text-3xl">일정</h2>
             <StageTrack stages={e.stages} />
           </section>
         )
       }
+      {e.research && <ResearchBlock r={e.research} id={e.id} />}
+      {e.project && <ProjectBlock e={e} />}
+      {e.travel && <JournalBlock t={e.travel} />}
 
       <section id="record" class="scroll-mt-24">
         <h2 class="display mb-4 text-3xl">경험 기록</h2>
@@ -154,16 +192,16 @@ const meta = [
       </section>
 
       {
-        bodyHtml && (
-          <section id="body" class="prose-ko mt-16 scroll-mt-24">
-            <Fragment set:html={bodyHtml} />
+        e.body && (
+          <section id="body" class="scroll-mt-24">
+            <Prose md={e.body} />
           </section>
         )
       }
 
       {
         photos.length > 1 && (
-          <section id="photos" class="mt-16 scroll-mt-24">
+          <section id="photos" class="scroll-mt-24">
             <h2 class="display mb-6 text-3xl">사진</h2>
             <div class="columns-1 gap-4 sm:columns-2" data-reveal-group>
               {photos.slice(1).map(({ m, image }) => (
@@ -179,17 +217,40 @@ const meta = [
 
       {
         e.places.length > 0 && (
-          <section id="map" class="mt-16 scroll-mt-24">
+          <section id="map" class="scroll-mt-24">
             <h2 class="display mb-6 text-3xl">지도</h2>
             <TravelMap items={[e]} />
           </section>
         )
       }
 
-      <section id="evidence" class="mt-16 grid scroll-mt-24 gap-8 sm:grid-cols-2">
+      {
+        linked.length > 0 && (
+          <section id="links" class="scroll-mt-24">
+            <h2 class="display mb-2 text-3xl">연결된 기록</h2>
+            <p class="mb-4 text-sm text-muted">이 기록과 직접 연결된 연구·프로젝트·경험·아이디어</p>
+            <ul class="mb-6 grid gap-2 sm:grid-cols-2">
+              {linked.map((l) => (
+                <li data-cat={l.kind}>
+                  <a href={entryUrl(l.collection, l.id)} class="group flex items-center gap-3 rounded-xl bg-surface px-4 py-3 ring-1 ring-line hover:ring-[var(--cat)]">
+                    <span class="size-2 shrink-0 rounded-full bg-[var(--cat)]" />
+                    <span class="min-w-0">
+                      <span class="block truncate font-semibold group-hover:text-flame">{l.title.split(' — ')[0]}</span>
+                      <span class="text-xs text-muted">{kindLabel(l.kind)}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {linked.length >= 3 && <ForceGraph ids={[e.id, ...linked.map((l) => l.id)]} focus={e.id} height={340} tagLinks={false} compact />}
+          </section>
+        )
+      }
+
+      <section id="evidence" class="grid scroll-mt-24 gap-8 sm:grid-cols-2">
         <div>
-          <h2 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">관련 역량 <span class="text-sm font-normal text-muted">직접 작성</span></h2>
-          {e.skills.length ? <div class="flex flex-wrap gap-2">{e.skills.map((s) => <span class="chip">{s}</span>)}</div> : <span class="empty-slot">미작성</span>}
+          <h2 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">관련 기술·역량 <span class="text-sm font-normal text-muted">직접 작성</span></h2>
+          {e.skills.length ? <div class="flex flex-wrap gap-2">{e.skills.map((s) => <span class="chip">{s}</span>)}</div> : <span class="empty-slot is-line inline-flex">미작성</span>}
         </div>
         <div>
           <h2 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">AI 추론 역량 <span class="text-sm font-normal text-muted">사실 아님 · 참고용</span></h2>
@@ -219,12 +280,11 @@ const meta = [
     </div>
   </div>
 
-  <!-- 관련·이전·다음 -->
   {
-    related.length > 0 && (
+    similar.length > 0 && (
       <section class="wrap">
-        <h2 class="display mb-6 text-3xl">관련 기록</h2>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((x) => <ExpCard e={x} variant="tile" showCategory />)}</div>
+        <h2 class="display mb-6 text-3xl">비슷한 기록</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{similar.map((x) => <ExpCard e={x} variant="tile" showCategory />)}</div>
       </section>
     )
   }

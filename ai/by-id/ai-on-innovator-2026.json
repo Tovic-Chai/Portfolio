@@ -54,12 +54,16 @@
       "url": "https://github.com/Tovic-Chai/suneung-guard"
     }
   ],
+  "related": [
+    "ai-on-creator-2026"
+  ],
   "media": [
     {
       "file": "content/experiences/ai-on-innovator-2026/media/suneung-guard.webp",
       "alt": "수능 AI 커닝 차단 시스템 결과 페이지 첫 화면. 4중 검문과 핵심 수치",
       "caption": "결과 페이지 — 수능 AI 커닝 차단 시스템",
-      "cover": true
+      "cover": true,
+      "type": "image"
     }
   ],
   "sources": [
@@ -86,6 +90,10 @@
       "데이터 수집·선별",
       "임베딩 검색",
       "정책 제안"
+    ],
+    "questions": [
+      "결과(수상 여부)는?",
+      "수능 부정행위 주제를 고른 계기는?"
     ]
   },
   "file": "content/experiences/ai-on-innovator-2026/index.md",

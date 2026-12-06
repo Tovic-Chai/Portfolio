@@ -1,0 +1,122 @@
+---
+// 연구 아카이브 (노트형): 진행 흐름 → 연구 노트 목록 → 주제 관계도
+// 대상 = 분류 research 기록 + research 블록이 있는 기록
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PeriodChart from '../components/viz/PeriodChart.astro';
+import ClaimList from '../components/viz/ClaimList.astro';
+import ForceGraph from '../components/viz/ForceGraph.astro';
+import { experiences, catById, expUrl, formatPeriod, STATUS_LABEL, connections, entryUrl, kindLabel, dateValue } from '../lib/data';
+
+const c = catById.research;
+const list = experiences
+  .filter((e) => e.category === 'research' || e.research)
+  .sort((a, b) => (dateValue(b.period.start) ?? 0) - (dateValue(a.period.start) ?? 0));
+const current = list.filter((e) => e.status !== 'done');
+const short = (t: string) => t.split(' — ')[0];
+// 연구 주제가 제목과 거의 같으면 생략
+const sameStart = (a: string, b: string) => a.replace(/\s/g, '').slice(0, 8) === b.replace(/\s/g, '').slice(0, 8);
+const rows = [...list].reverse().map((e) => ({
+  label: short(e.title),
+  sub: e.organization,
+  href: expUrl(e),
+  start: e.period.start,
+  end: e.period.end,
+  status: e.status,
+  cat: 'research',
+  stages: e.stages,
+}));
+const CLAIM_ORDER = ['fact', 'experiment', 'hypothesis', 'idea', 'limit'];
+const CLAIM_LABEL: Record<string, string> = { idea: '아이디어', hypothesis: '가설', experiment: '실험 결과', fact: '확인된 사실', limit: '한계' };
+const counts = (claims: any[] = []) => CLAIM_ORDER.map((k) => [k, claims.filter((x) => x.type === k).length] as const).filter(([, n]) => n > 0);
+// 관계도: 연구 기록 + 직접 연결된 기록
+const graphIds = [...new Set(list.flatMap((e) => [e.id, ...connections(e.id).map((x) => x.id)]))];
+---
+
+<Base title={c.label} description={c.description} cat="research">
+  <PageHero title={c.label} en="RESEARCH" description={c.description} count={list.length}>
+    <Fragment slot="kicker">연구 노트</Fragment>
+  </PageHero>
+
+  <div class="wrap grid gap-20 py-12 md:py-16">
+    <!-- 진행 흐름 -->
+    <section aria-labelledby="flow">
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="flow" class="display text-3xl" data-split>진행 흐름</h2>
+        {current.length > 0 && <p class="text-sm text-muted">진행 중·예정 {current.length}건</p>}
+      </div>
+      <PeriodChart rows={rows} />
+    </section>
+
+    <!-- 연구 노트 목록 -->
+    <section aria-labelledby="notes">
+      <h2 id="notes" class="display mb-2 text-3xl" data-split>연구 노트</h2>
+      <p class="mb-6 text-sm text-muted">
+        문장마다 확인 정도 표시 —
+        {CLAIM_ORDER.map((k) => <span class="mr-3 inline-flex items-center gap-1.5 whitespace-nowrap"><span class:list={['claim-dot', `claim-${k}`]} />{CLAIM_LABEL[k]}</span>)}
+      </p>
+      <div class="border-t border-line">
+        {
+          list.map((e) => {
+            const r = e.research ?? {};
+            const links = connections(e.id);
+            const claims = (r.claims ?? []) as any[];
+            const preview = [...claims].sort((a, b) => CLAIM_ORDER.indexOf(a.type) - CLAIM_ORDER.indexOf(b.type)).slice(0, 2);
+            return (
+              <article class="grid gap-x-10 gap-y-4 border-b border-line py-10 md:grid-cols-[9rem_1fr] xl:grid-cols-[9rem_1fr_15rem]" data-cat="research">
+                <div class="flex items-center gap-3 md:block">
+                  <p class="num text-xl">{formatPeriod(e.period) ? formatPeriod(e.period).split(' – ')[0] : '날짜 미기재'}</p>
+                  <span class:list={['chip chip-outline text-xs md:mt-3', e.status === 'done' ? 'text-muted' : 'text-[var(--cat)]']}>{STATUS_LABEL[e.status]}</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm text-muted">{[e.organization, r.papers?.[0]?.venue?.split(' · ').slice(1).join(' · ')].filter(Boolean).join(' · ')}</p>
+                  <h3 class="mt-1 font-[family-name:var(--font-ko-serif)] text-[clamp(1.35rem,2.6vw,1.9rem)] leading-snug font-bold">
+                    <a href={expUrl(e)} class="hover:text-[var(--cat)]">{e.title.split(' — ')[1] ?? e.title}</a>
+                  </h3>
+                  {e.title.includes(' — ') && <p class="mt-1 text-sm text-muted">{short(e.title)}</p>}
+                  {r.topic && !sameStart(r.topic, e.title.split(' — ')[1] ?? e.title) && <p class="mt-4 max-w-[40rem] leading-relaxed">{r.topic}</p>}
+                  {preview.length > 0 && (
+                    <div class="mt-5 max-w-[44rem] text-sm">
+                      <ClaimList claims={preview} legend={false} />
+                    </div>
+                  )}
+                  {r.progress && <p class="mt-4 text-sm"><span class="text-muted">진행 · </span>{r.progress}</p>}
+                </div>
+                <!-- 여백 메모: 근거·연결 -->
+                <aside class="flex flex-wrap content-start gap-x-6 gap-y-2 border-line xl:grid xl:gap-3 text-xs text-muted md:col-start-2 xl:col-start-auto xl:border-l xl:border-dashed xl:pl-5">
+                  {claims.length > 0 && (
+                    <p class="flex flex-wrap gap-x-3 gap-y-1">
+                      {counts(claims).map(([k, n]) => (
+                        <span class="inline-flex items-center gap-1"><span class:list={['claim-dot', `claim-${k}`]} />{CLAIM_LABEL[k]} {n}</span>
+                      ))}
+                    </p>
+                  )}
+                  {(r.papers?.length > 0 || r.metrics?.length > 0) && (
+                    <p>{[r.papers?.length && `논문·발표 ${r.papers.length}`, r.metrics?.length && `정량 비교 ${r.metrics.length}`].filter(Boolean).join(' · ')}</p>
+                  )}
+                  {links.length > 0 && (
+                    <ul class="grid gap-1">
+                      {links.map((l) => (
+                        <li data-cat={l.kind} class="flex items-center gap-1.5">
+                          <span class="size-1.5 shrink-0 rounded-full bg-[var(--cat)]" />
+                          <a href={entryUrl(l.collection, l.id)} class="truncate hover:text-flame">{short(l.title)}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </aside>
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <!-- 주제 관계도 -->
+    <section aria-labelledby="graph">
+      <h2 id="graph" class="display mb-2 text-3xl" data-split>연구 주제 관계도</h2>
+      <p class="mb-6 text-sm text-muted">연구 기록과 직접 연결된 프로젝트·대회·경험</p>
+      <ForceGraph ids={graphIds} height={460} />
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,132 @@
+---
+// 창작 한 편 (어두운 배경): 대표 작품(사진·3D·영상) → 정보·도구 → 제작 과정 → 버전 → 생각
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ModelViewer from '../../components/viz/ModelViewer.astro';
+import Embed from '../../components/viz/Embed.astro';
+import { creative, CREATIVE_MEDIUMS, CREATIVE_STATUS, url, entryUrl, entryImage, entryAsset, connections, kindLabel, formatPeriod, formatDate, type Entry } from '../../lib/data';
+
+export function getStaticPaths() {
+  return creative.map((w) => ({ params: { id: w.id }, props: { w } }));
+}
+const { w } = Astro.props as { w: Entry };
+const media = w.media.map((m: any) => ({ m, image: m.type === 'image' ? entryImage(w, m.file) : null, asset: m.type !== 'image' && m.file ? entryAsset(w, m.file) : null }));
+const lead = media.find((x: any) => x.m.cover) ?? media[0];
+const rest = media.filter((x: any) => x !== lead);
+const img = (file: string) => (file ? entryImage(w, file) : null);
+const links = connections(w.id);
+---
+
+<Base title={w.title} description={CREATIVE_MEDIUMS[w.medium as keyof typeof CREATIVE_MEDIUMS] ?? '창작'} cat="creative" dark>
+  <div>
+    <article class="wrap py-10 md:py-14">
+      <nav class="mb-6 text-sm text-paper/60" aria-label="위치"><a href={url('/creative/')} class="hover:text-mustard">창작</a></nav>
+
+      <!-- 대표 작품 -->
+      {
+        lead ? (
+          lead.m.type === 'model' && lead.asset ? (
+            <ModelViewer src={lead.asset} alt={lead.m.alt || w.title} poster={lead.m.poster} />
+          ) : lead.m.type === 'video' ? (
+            <Embed src={lead.m.url || lead.asset || ''} title={lead.m.caption || w.title} kind="video" ratio="16/9" />
+          ) : lead.image ? (
+            <Image src={lead.image} alt={lead.m.alt} widths={[800, 1400, 2000]} sizes="(min-width: 1216px) 1216px, 100vw" class="mx-auto max-h-[80vh] w-auto rounded-lg object-contain" loading="eager" />
+          ) : null
+        ) : (
+          <p class="rounded-lg border border-dashed border-paper/20 px-4 py-2.5 text-xs text-paper/55">작품 이미지 자리</p>
+        )
+      }
+
+      <header class="mt-10 grid gap-6 md:grid-cols-[1fr_16rem]">
+        <div>
+          <h1 class="font-[family-name:var(--font-ko-serif)] text-[clamp(2rem,5vw,3.2rem)] leading-tight font-bold">{w.title}</h1>
+          <p class="mt-3 text-paper/70">{[CREATIVE_MEDIUMS[w.medium as keyof typeof CREATIVE_MEDIUMS], CREATIVE_STATUS[w.status as keyof typeof CREATIVE_STATUS], formatPeriod(w.period)].filter(Boolean).join(' · ')}</p>
+        </div>
+        {
+          w.tools?.length > 0 && (
+            <div>
+              <p class="mb-2 text-xs text-paper/55">사용한 도구</p>
+              <p class="flex flex-wrap gap-1.5">{w.tools.map((t: string) => <span class="rounded-full border border-paper/30 px-2.5 py-0.5 text-xs">{t}</span>)}</p>
+            </div>
+          )
+        }
+      </header>
+
+      {
+        w.body && <div class="mt-8 max-w-[42rem] leading-relaxed whitespace-pre-line text-paper/85">{w.body}</div>
+      }
+
+      {
+        rest.length > 0 && (
+          <div class="mt-12 columns-1 gap-4 sm:columns-2" data-reveal-group>
+            {rest.map(({ m, image, asset }: any) =>
+              image ? (
+                <figure class="mb-4 break-inside-avoid">
+                  <Image src={image} alt={m.alt} widths={[480, 900]} sizes="(min-width: 640px) 45vw, 100vw" class="w-full rounded-md" />
+                  {m.caption && <figcaption class="mt-1.5 text-xs text-paper/60">{m.caption}</figcaption>}
+                </figure>
+              ) : m.type === 'model' && asset ? (
+                <div class="mb-4 break-inside-avoid"><ModelViewer src={asset} alt={m.alt} poster={m.poster} /></div>
+              ) : null,
+            )}
+          </div>
+        )
+      }
+
+      {
+        w.process?.length > 0 && (
+          <section class="mt-14" aria-labelledby="process">
+            <h2 id="process" class="mb-5 font-[family-name:var(--font-ko-serif)] text-xl font-bold">제작 과정</h2>
+            <ol class="grid gap-6 border-l-2 border-mustard/60 pl-6">
+              {w.process.map((p: any) => (
+                <li class="relative">
+                  <span class="absolute top-1.5 -left-[31px] size-3 rounded-full bg-mustard" />
+                  <p class="num text-sm text-paper/60">{formatDate(p.date)}</p>
+                  <p class="mt-1">{p.note}</p>
+                  {img(p.file) && <Image src={img(p.file)!} alt={p.note} widths={[480, 800]} sizes="(min-width: 768px) 40rem, 100vw" class="mt-3 max-w-[40rem] rounded-md" />}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      {
+        w.versions?.length > 0 && (
+          <section class="mt-14" aria-labelledby="versions">
+            <h2 id="versions" class="mb-5 font-[family-name:var(--font-ko-serif)] text-xl font-bold">버전</h2>
+            <div class="flex gap-4 overflow-x-auto pb-2">
+              {w.versions.map((v: any) => (
+                <figure class="w-56 shrink-0">
+                  {img(v.file) ? <Image src={img(v.file)!} alt={v.label} widths={[448]} sizes="14rem" class="aspect-square w-full rounded-md object-cover" /> : <span class="grid aspect-square place-items-center rounded-md border border-dashed border-paper/20 text-xs text-paper/40">이미지 자리</span>}
+                  <figcaption class="mt-2 text-sm">
+                    {v.label} <span class="num text-xs text-paper/55">{formatDate(v.date)}</span>
+                    {v.note && <span class="block text-xs text-paper/60">{v.note}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        w.thoughts && (
+          <section class="mt-14 max-w-[42rem]">
+            <h2 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">만들며 한 생각</h2>
+            <p class="leading-relaxed whitespace-pre-line text-paper/85">{w.thoughts}</p>
+          </section>
+        )
+      }
+
+      {
+        links.length > 0 && (
+          <p class="mt-14 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/10 pt-5 text-sm text-paper/60">
+            <span>연결</span>
+            {links.map((l) => <a href={entryUrl(l.collection, l.id)} class="underline underline-offset-4 hover:text-mustard">{l.title.split(' — ')[0]} <span class="text-xs">{kindLabel(l.kind)}</span></a>)}
+          </p>
+        )
+      }
+    </article>
+  </div>
+</Base>

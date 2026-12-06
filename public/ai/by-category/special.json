@@ -37,6 +37,15 @@
       },
       "links": [],
       "media": [],
+      "ai": {
+        "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+        "generatedBy": "claude-opus-5-5",
+        "generatedAt": "2026-12-06",
+        "questions": [
+          "참여 회차: 3/20 전기·전자, 5/22 기계·로보틱스, 9/15 AI, 10/23 저학년, 11/27 화학·재료 중 어느 것?",
+          "방문해서 본 것·느낀 점은?"
+        ]
+      },
       "file": "content/experiences/lg-discovery-tour/index.md",
       "updated": "2026-12-05"
     }

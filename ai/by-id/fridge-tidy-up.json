@@ -32,6 +32,9 @@
     ],
     "inferredSkills": [
       "서비스 기획"
+    ],
+    "questions": [
+      "기획 이후 실제 개발로 이어졌는지?"
     ]
   },
   "file": "content/experiences/fridge-tidy-up/index.md",

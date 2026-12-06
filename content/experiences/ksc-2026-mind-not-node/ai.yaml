@@ -1,8 +1,14 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 독립 연구
   - 가설 설정
   - 그래프 모델링
+questions:
+  - 12/23 포스터 발표 후 결과·받은 피드백은?
+  - 결핍 그래프 모델을 구현하면서 어려웠던 점은?
+  - 발표 포스터·논문을 공개할 수 있는지?

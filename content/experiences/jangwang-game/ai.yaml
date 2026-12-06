@@ -1,7 +1,14 @@
 # AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님. 사실 근거로 사용 금지
 generatedBy: claude-opus-5-5
-generatedAt: "2026-12-05"
-basedOn: [record, result]
+generatedAt: 2026-12-05
+basedOn:
+  - record
+  - result
 inferredSkills:
   - 게임 개발
   - 테스트 자동화
+questions:
+  - 개발 시작 시기는? (타이틀 화면 v8 · 2026-10-02 표기)
+  - 1인 개발인지?
+  - 플레이 영상을 올릴 수 있는지?
+  - 세계관 설정(영지, 세력, 이념)을 페이지에 공개해도 되는지?

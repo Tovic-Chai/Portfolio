@@ -66,4 +66,6 @@ stages:
     start: 2026-12-03
     end: ""
     note: ""
+related:
+  - ai-on-creator-2026
 ---

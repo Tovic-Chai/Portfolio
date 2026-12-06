@@ -1,0 +1,26 @@
+---
+// Markdown 본문 (수식·다이어그램·[[기록 id]] 링크 지원)
+import 'katex/dist/katex.min.css';
+import { renderMarkdown } from '../../lib/markdown';
+interface Props {
+  md: string;
+  class?: string;
+}
+const { md, class: cls = '' } = Astro.props;
+const html = renderMarkdown(md);
+---
+
+{html && <div class:list={['prose-ko', cls]} set:html={html} />}
+
+<style is:global>
+  .prose-ko .wiki-link { color: var(--color-flame); text-decoration: underline dotted; text-underline-offset: 0.25em; }
+  .prose-ko .wiki-missing { color: var(--muted); text-decoration: line-through; }
+  .prose-ko .diagram { margin: 1.5em 0; overflow-x: auto; color: var(--fg); }
+  .prose-ko .diagram svg { max-width: 100%; height: auto; }
+  .prose-ko .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.3em 0; }
+  .prose-ko blockquote { border-left: 3px solid var(--color-mustard); padding-left: 1em; color: var(--muted); }
+  .prose-ko table { border-collapse: collapse; font-size: 0.92em; }
+  .prose-ko th, .prose-ko td { border-bottom: 1px solid var(--line); padding: 0.4em 0.8em; text-align: left; }
+  .prose-ko pre { overflow-x: auto; background: var(--surface); padding: 1em; border-radius: 10px; font-size: 0.85em; }
+  .prose-ko img { border-radius: 8px; }
+</style>

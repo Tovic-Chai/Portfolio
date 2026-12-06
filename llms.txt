@@ -11,6 +11,15 @@
 - [프로필](https://tovic-chai.github.io/Portfolio/ai/profile.json)
 - [목록·조회 방법](https://tovic-chai.github.io/Portfolio/ai/index.json): id, 카테고리, 태그, 연도별 파일 경로
 - [태그 → id](https://tovic-chai.github.io/Portfolio/ai/tags.json)
+- [기록별 질문 목록](https://tovic-chai.github.io/Portfolio/ai/questions.md): 비어 있는 칸과 보충 질문 (사실 아님)
+
+## 경험 외 기록
+
+- [아이디어](https://tovic-chai.github.io/Portfolio/ai/ideas.json): 분야·단계·버전·연결 기록
+- [글](https://tovic-chai.github.io/Portfolio/ai/writings.json): 원문 그대로 (수정·해석 금지)
+- [창작](https://tovic-chai.github.io/Portfolio/ai/creative.json)
+- [서재](https://tovic-chai.github.io/Portfolio/ai/books.json)
+- [수강 과목](https://tovic-chai.github.io/Portfolio/ai/courses.json)
 
 ## 카테고리별
 

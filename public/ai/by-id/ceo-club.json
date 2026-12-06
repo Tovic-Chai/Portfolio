@@ -22,6 +22,9 @@
     "extra": "활동: 10월 16일, 10월 18일 (인공지능 실험실)"
   },
   "links": [],
+  "related": [
+    "kisti-koaltq-2026"
+  ],
   "media": [],
   "ai": {
     "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
@@ -34,6 +37,10 @@
     "inferredSkills": [
       "팀 리딩",
       "멘토링"
+    ],
+    "questions": [
+      "동아리 정식 명칭·소속은?",
+      "활동 기간과 결과물은?"
     ]
   },
   "file": "content/experiences/ceo-club/index.md",

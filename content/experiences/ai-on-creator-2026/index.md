@@ -76,4 +76,56 @@ sources:
     url: http://wise.dongguk.ac.kr/article/generalnotice/detail/520718
     note: 접수 기간·시상 내역
 updated: 2026-12-05
+related:
+  - ai-on-innovator-2026
+layout: service
+project:
+  problem: 지역 관광객 불편 해소 (학교 뉴스 표현) — 경주 장소별 다음 한 달 붐빔 예측
+  features:
+    - 경주 전체·장소 9곳의 한 달 붐빔을 5단계(여유 ~ 매우 붐빔)로 표시
+    - 오늘·지도·달력·장소 화면
+    - 비 예보와 HICO 행사를 붐빔 이유로 표시
+  data:
+    - 한국관광공사 지역별 방문자 수 (2019~)
+    - 관광지 집중률 예측
+    - 기상청 단·중기예보
+    - 천문연 특일 정보
+    - HICO 일정
+    - OpenStreetMap
+  stack:
+    - name: JavaScript
+    - name: Leaflet
+      reason: 지도 화면
+  validation: 백테스트 2025-10-20 ~ 2026-10-19, 10,950건. 미리 정한 채택 기준 통과
+  metrics:
+    - title: 오차 (MAPE)
+      unit: "%"
+      lowerBetter: true
+      rows:
+        - label: 붐빔 예보 모델
+          value: 8.4
+        - label: 작년 같은 요일 값
+          value: 15.1
+        - label: 작년 값 × 최근 추세
+          value: 16.4
+    - title: 붐빈 날 포착
+      unit: "%"
+      rows:
+        - label: 붐빔 예보 모델
+          value: 77.8
+        - label: 작년 같은 요일 값
+          value: 69.3
+        - label: 작년 값 × 최근 추세
+          value: 82.3
+    - title: 단계 예측
+      unit: "%"
+      rows:
+        - label: 단계 정확
+          value: 73.2
+        - label: ±1단계 이내
+          value: 100
+  award: WISIAN AI ON! AI 크리에이터 부문 최우수상 (총장상)
+  service: https://tovic-chai.github.io/gyeongju-crowd/
+  repo: https://github.com/Tovic-Chai/gyeongju-crowd
+  embed: https://tovic-chai.github.io/gyeongju-crowd/
 ---

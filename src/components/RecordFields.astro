@@ -1,5 +1,5 @@
 ---
-// 경험 기록 양식 9칸. 비어 있으면 빈 칸 표시 (content/site.yaml showEmptySlots: false 로 숨김)
+// 경험 기록 양식 9칸. 채운 칸만 펼치고, 빈 칸은 한 줄로 모아 표시 (content/site.yaml showEmptySlots: false 면 숨김)
 import { type Experience, RECORD_FIELDS, site } from '../lib/data';
 interface Props {
   e: Experience;
@@ -7,18 +7,19 @@ interface Props {
 }
 const { e, skip = [] } = Astro.props;
 const showEmpty = site.showEmptySlots !== false;
-const fields = (RECORD_FIELDS as [string, string][]).filter(([k]) => !skip.includes(k)).filter(([k]) => showEmpty || e.record[k]);
+const fields = (RECORD_FIELDS as [string, string][]).filter(([k]) => !skip.includes(k));
+const filledF = fields.filter(([k]) => e.record[k]);
+const emptyF = fields.filter(([k]) => !e.record[k] && k !== 'extra');
 ---
 
 <dl class="grid gap-x-10 md:grid-cols-[11rem_1fr]">
   {
-    fields.map(([k, label]) => (
+    filledF.map(([k, label]) => (
       <>
         <dt class="border-t border-line pt-5 font-[family-name:var(--font-ko-serif)] text-lg font-bold md:pb-5">{label}</dt>
-        <dd class="pt-2 pb-5 whitespace-pre-line md:border-t md:border-line md:pt-5">
-          {e.record[k] ? e.record[k] : <span class="empty-slot">미작성</span>}
-        </dd>
+        <dd class="pt-2 pb-5 whitespace-pre-line md:border-t md:border-line md:pt-5">{e.record[k]}</dd>
       </>
     ))
   }
 </dl>
+{showEmpty && emptyF.length > 0 && <p class="empty-slot is-line mt-3">미작성 칸: {emptyF.map(([, l]) => l).join(' · ')}</p>}

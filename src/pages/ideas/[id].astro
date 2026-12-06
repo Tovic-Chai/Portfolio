@@ -1,0 +1,134 @@
+---
+// 아이디어 한 편: 읽기 단(본문) + 여백(연결·참고·태그) + 버전 기록
+// 원문(본문)과 AI 분석(ai.yaml)은 분리 표시
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/viz/Prose.astro';
+import { ideas, IDEA_DOMAINS, IDEA_STAGES, url, entryUrl, connections, kindLabel, formatDate, type Entry } from '../../lib/data';
+
+export function getStaticPaths() {
+  return ideas.map((i) => ({ params: { id: i.id }, props: { i } }));
+}
+const { i } = Astro.props as { i: Entry };
+const links = connections(i.id);
+const versions = [...(i.versions ?? [])].reverse(); // 최신 이전 버전부터
+const ai = i.ai && typeof i.ai === 'object' ? (i.ai as Record<string, any>) : null;
+const short = (t: string) => t.split(' — ')[0];
+---
+
+<Base title={i.title} description={i.summary || '아이디어'} cat="ideas">
+  <article class="wrap py-10 md:py-14">
+    <nav class="mb-6 flex items-center gap-2 text-sm text-muted" aria-label="위치">
+      <a href={url('/ideas/')} class="hover:text-flame">아이디어</a>
+      <span aria-hidden="true">/</span>
+      <span>{IDEA_DOMAINS[i.domain as keyof typeof IDEA_DOMAINS] ?? i.domain}</span>
+    </nav>
+
+    <header class="max-w-[44rem]">
+      <p class="mb-3 flex flex-wrap gap-2 text-xs">
+        <span class="chip bg-[var(--cat)]! text-[var(--cat-ink)]!">{IDEA_STAGES[i.stage as keyof typeof IDEA_STAGES] ?? i.stage}</span>
+        {i.tags.map((t: string) => <span class="chip chip-outline">#{t}</span>)}
+      </p>
+      <h1 class="font-[family-name:var(--font-ko-serif)] text-[clamp(2rem,5vw,3.2rem)] leading-tight font-bold" data-split="now">{i.title}</h1>
+      {i.summary && <p class="mt-4 text-lg leading-relaxed text-muted">{i.summary}</p>}
+      <p class="num mt-4 flex flex-wrap gap-x-4 text-sm text-muted">
+        {i.created && <span>처음 {formatDate(i.created)}</span>}
+        {i.updated && <span>고침 {formatDate(i.updated)}</span>}
+        {versions.length > 0 && <span>버전 {versions.length + 1}</span>}
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,44rem)_16rem] lg:justify-between">
+      <div class="min-w-0">
+        {i.body ? <Prose md={i.body} class="idea-body text-[1.05rem] leading-[1.9]" /> : <p class="empty-slot is-line">본문 없음</p>}
+
+        {
+          ai && (ai.summary || ai.questions?.length) && (
+            <aside class="mt-12 rounded-xl border border-dashed border-line p-5 text-sm">
+              <p class="mb-2 font-semibold text-muted">AI 분석 · 원문 아님</p>
+              {ai.summary && <p class="leading-relaxed">{ai.summary}</p>}
+              {ai.questions?.length > 0 && (
+                <ul class="mt-3 grid gap-1 text-muted">
+                  {ai.questions.map((q: string) => <li>· {q}</li>)}
+                </ul>
+              )}
+            </aside>
+          )
+        }
+
+        {
+          versions.length > 0 && (
+            <section class="mt-14" aria-labelledby="versions">
+              <h2 id="versions" class="mb-4 font-[family-name:var(--font-ko-serif)] text-xl font-bold">버전 기록</h2>
+              <ol class="grid gap-0 border-l-2 border-[var(--cat)] pl-5">
+                <li class="relative pb-4">
+                  <span class="absolute top-1.5 -left-[27px] size-3 rounded-full bg-[var(--cat)]" />
+                  <span class="num text-sm">{formatDate(i.updated || i.created) || '현재'}</span> <span class="text-sm text-muted">현재 본문</span>
+                </li>
+                {versions.map((v: any) => (
+                  <li class="relative pb-4">
+                    <span class="absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-[var(--cat)] bg-bg" />
+                    <details>
+                      <summary class="cursor-pointer text-sm">
+                        <span class="num">{formatDate(v.date) || v.date}</span>
+                        {v.note && <span class="ml-2 text-muted">{v.note}</span>}
+                      </summary>
+                      <div class="mt-3 rounded-lg bg-surface p-4 text-sm ring-1 ring-line">
+                        <Prose md={v.body} />
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+      </div>
+
+      <!-- 여백: 연결 · 참고 -->
+      <aside class="grid content-start gap-8 text-sm lg:sticky lg:top-24 lg:self-start">
+        <div>
+          <h2 class="mb-2 font-semibold text-muted">연결된 기록</h2>
+          {
+            links.length ? (
+              <ul class="grid gap-1.5">
+                {links.map((l) => (
+                  <li data-cat={l.kind} class="flex items-start gap-2">
+                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--cat)]" />
+                    <a href={entryUrl(l.collection, l.id)} class="hover:text-flame">
+                      {short(l.title)} <span class="text-xs text-muted">{kindLabel(l.kind)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="text-xs text-muted">없음</p>
+            )
+          }
+        </div>
+        {
+          i.references?.length > 0 && (
+            <div>
+              <h2 class="mb-2 font-semibold text-muted">참고 자료</h2>
+              <ul class="grid gap-1.5">
+                {i.references.map((r: any) => (
+                  <li>
+                    {r.url ? <a href={r.url} rel="noopener" class="underline underline-offset-4 hover:text-flame">{r.label || r.url}</a> : r.label}
+                    {r.note && <span class="block text-xs text-muted">{r.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          i.links?.length > 0 && (
+            <div>
+              <h2 class="mb-2 font-semibold text-muted">링크</h2>
+              <ul class="grid gap-1.5">{i.links.map((l: any) => <li><a href={l.url} rel="noopener" class="underline underline-offset-4 hover:text-flame">{l.label}</a></li>)}</ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </article>
+</Base>

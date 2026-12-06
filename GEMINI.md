@@ -7,3 +7,5 @@
 - `ai.yaml`·`ai` 필드는 AI 추론 → 사실 근거로 사용 금지
 - `private/` 내용을 공개 파일에 복사 금지
 - 수정 후 `npm run build` → `npm run check`
+- 글(`content/writings/`) 본문은 원문 그대로. 수정·해석 금지
+- 가져온 원문과 AI 분석 분리 (AI 분석은 `ai.yaml`)

@@ -37,4 +37,7 @@ record:
 media: []
 links: []
 updated: 2026-12-05
+related:
+  - kcc-2026-cign
+  - ksc-2026-mind-not-node
 ---

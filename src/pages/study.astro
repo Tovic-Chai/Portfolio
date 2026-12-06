@@ -1,0 +1,91 @@
+---
+// 대학 생활·학습: 성적 그래프 → 학기별 (수강 과목 · 그 학기에 한 기록) → 학습·과제 기록 목록
+// 학기 = content/profile.yaml academics.terms, 과목 = content/courses.yaml
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GpaChart from '../components/GpaChart.astro';
+import ExpCard from '../components/ExpCard.astro';
+import { experiences, catById, academics, courses, termOf, expUrl, findEntry, entryUrl, startOf, formatDate } from '../lib/data';
+
+const c = catById.study;
+const terms = ((academics?.terms ?? []) as any[]).slice().reverse();
+const studyList = experiences.filter((e) => e.category === 'study' || e.category === 'assignment');
+// 학기별 기록 (분류 상관없이 시작일 기준)
+const inTerm = (t: any) => experiences.filter((e) => termOf(e.period.start || e.stages[0]?.start || '')?.term === t.term);
+const coursesOf = (t: any) => courses.filter((x) => x.term === t.term);
+---
+
+<Base title={c.label} description={c.description} cat="study">
+  <PageHero title={c.label} en="STUDY" description="학기별 성적, 수강 과목, 그 학기에 한 일" count={terms.length} countLabel="학기">
+    <Fragment slot="kicker">학업 기록</Fragment>
+  </PageHero>
+
+  <div class="wrap grid gap-16 py-10 md:py-14">
+    {academics && <GpaChart />}
+
+    <section aria-labelledby="terms">
+      <h2 id="terms" class="display mb-6 text-3xl" data-split>학기별</h2>
+      <ol class="border-t border-line">
+        {
+          terms.map((t) => {
+            const recs = inTerm(t);
+            const cs = coursesOf(t);
+            return (
+              <li class="grid gap-x-10 gap-y-3 border-b border-line py-7 md:grid-cols-[12rem_1fr]">
+                <div>
+                  <p class="font-[family-name:var(--font-ko-serif)] text-xl font-bold">{t.label}</p>
+                  <p class="num mt-1 text-sm text-muted">{[t.gpa != null && `평점 ${t.gpa.toFixed(2)}`, t.credits && `${t.credits}학점`].filter(Boolean).join(' · ') || '진행 중'}</p>
+                </div>
+                <div class="grid gap-4">
+                  {cs.length > 0 ? (
+                    <p class="flex flex-wrap gap-1.5">
+                      {cs.map((x) => (
+                        <span class="chip chip-outline text-xs" title={x.notes}>
+                          {x.name}
+                          {x.type && <span class="text-muted">{x.type}</span>}
+                        </span>
+                      ))}
+                    </p>
+                  ) : (
+                    <p class="text-xs text-muted">수강 과목 미작성</p>
+                  )}
+                  {recs.length > 0 && (
+                    <ul class="grid gap-1 text-sm">
+                      {recs.map((e) => (
+                        <li data-cat={e.category} class="flex items-baseline gap-2">
+                          <span class="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[var(--cat)]" />
+                          <a href={expUrl(e)} class="hover:text-flame">{e.title.split(' — ')[0]}</a>
+                          <span class="num text-xs text-muted">{formatDate(startOf(e))}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {cs.some((x) => x.related.length) && (
+                    <p class="text-xs text-muted">
+                      과목과 연결된 기록:{' '}
+                      {cs.flatMap((x) => x.related.map((r) => findEntry(r)).filter(Boolean)).map((r: any) => <a href={entryUrl(r.collection, r.id)} class="mr-2 underline underline-offset-4">{r.title.split(' — ')[0]}</a>)}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+      {courses.length === 0 && <p class="empty-slot is-line mt-4">수강 과목 없음 · 기록 관리 프로그램 → 수강 과목에서 학기별 추가 (공개 여부 과목마다 선택)</p>}
+    </section>
+
+    {
+      studyList.length > 0 && (
+        <section aria-labelledby="study-recs">
+          <h2 id="study-recs" class="display mb-4 text-3xl" data-split>학습·과제 기록</h2>
+          <div class="border-t border-line">
+            {studyList.map((e) => (
+              <ExpCard e={e} variant="row" showCategory />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

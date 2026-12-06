@@ -76,6 +76,11 @@
     "inferredSkills": [
       "게임 AI",
       "알고리즘 구현"
+    ],
+    "questions": [
+      "참가 인원 \"약 900명\"의 출처(예선 순위표 등)는?",
+      "봇 전략의 핵심 아이디어는?",
+      "참가 계기는?"
     ]
   },
   "file": "content/experiences/nypc-2026/index.md",

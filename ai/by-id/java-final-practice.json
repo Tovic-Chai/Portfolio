@@ -20,6 +20,14 @@
   },
   "links": [],
   "media": [],
+  "ai": {
+    "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
+    "generatedBy": "claude-opus-5-5",
+    "generatedAt": "2026-12-06",
+    "questions": [
+      "직접 작성한 코드인지, 과제였는지?"
+    ]
+  },
   "file": "content/experiences/java-final-practice/index.md",
   "updated": "2026-12-05"
 }

@@ -6,6 +6,8 @@ const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<
 let S = null; // 서버 상태
 let current = null; // 편집 중인 기록 (null = 새 기록)
 let picked = null; // 선택한 사진 경로
+let coll = null; // 지금 보고 있는 묶음 (ideas | writings | creative | books)
+let centry = null; // 편집 중인 묶음 기록 (null = 새 기록)
 
 async function api(path, body) {
   const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -23,7 +25,10 @@ function toast(msg, bad = false) {
 
 function show(view) {
   $$('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== view));
-  $$('.nav button').forEach((b) => b.classList.toggle('active', b.dataset.view === view || (view === 'edit' && b.dataset.view === 'list')));
+  $$('.nav button').forEach((b) => {
+    const same = b.dataset.coll ? (view === 'coll' || view === 'coll-edit') && b.dataset.coll === coll : b.dataset.view === view;
+    b.classList.toggle('active', same || (view === 'edit' && b.dataset.view === 'list'));
+  });
   if (view === 'publish') refreshGit();
   if (view === 'backup') refreshBackups();
 }
@@ -39,6 +44,8 @@ async function load() {
   renderTaxonomy();
   if (S.loadErrors?.length) toast(`형식 오류로 건너뛴 기록 ${S.loadErrors.length}건: ${S.loadErrors.join(' / ')}`, true);
   $('#profile-yaml').value = S.profileYaml;
+  $('#courses-yaml').value = S.coursesYaml;
+  if (coll) renderColl();
 }
 
 // ---------- 목록 ----------
@@ -252,11 +259,14 @@ async function browse(dir) {
   );
 }
 
-async function openPicker() {
+// 사진 선택 대상: 경험 또는 아이디어·글·창작·서재 기록
+let pickTarget = null; // { id, visibility, done() }
+async function openPicker(target) {
+  pickTarget = target ?? { id: current.id, visibility: current.visibility, done: () => reopen(current.id) };
   picked = null;
   $('#pk-add').disabled = true;
-  $('#pk-public').checked = current.visibility === 'public';
-  $('#pk-public').disabled = current.visibility !== 'public';
+  $('#pk-public').checked = pickTarget.visibility === 'public';
+  $('#pk-public').disabled = pickTarget.visibility !== 'public';
   const roots = await api('/api/fs/roots');
   $('#pk-roots').innerHTML = roots.map((r) => `<button data-p="${esc(r.path)}">${esc(r.label)}</button>`).join('');
   $$('#pk-roots button').forEach((b) => (b.onclick = () => browse(b.dataset.p)));
@@ -325,9 +335,227 @@ async function refreshBackups() {
   );
 }
 
+// ---------- 아이디어·글·창작·서재 ----------
+
+// 필드 정의: [키, 이름, 종류, 선택지]
+// 종류: text | date | select | list(쉼표) | pairs(한 줄에 "이름 | 주소") | quotes(한 줄에 "문장 | 쪽") | area | raw(원문 그대로)
+function collSchema() {
+  const M = S.meta;
+  const common = [
+    ['tags', '태그 (쉼표)', 'list'],
+    ['related', '관련 기록 id (쉼표) — 연구·프로젝트·경험·아이디어 연결', 'list'],
+  ];
+  return {
+    ideas: {
+      help: '원문은 수정 없이 보관. 본문을 고쳐 저장하면 이전 본문이 날짜별 버전으로 남음. 가져온 아이디어는 비공개로 시작.',
+      fields: [
+        ['title', '제목', 'text'],
+        ['created', '처음 쓴 날', 'date'],
+        ['domain', '분야', 'select', M.IDEA_DOMAINS],
+        ['stage', '단계', 'select', M.IDEA_STAGES],
+        ['summary', '한 줄 요약 (직접 작성)', 'text'],
+        ...common,
+        ['references', '참고 자료 — 한 줄에 "이름 | 주소"', 'pairs'],
+        ['body', '아이디어 원문', 'area'],
+        ['versionNote', '이번 수정 메모 (이전 버전에 함께 저장)', 'text'],
+      ],
+    },
+    writings: {
+      help: '글은 입력한 그대로 저장 (띄어쓰기·줄바꿈 포함). 제목·형식 분류는 선택.',
+      fields: [
+        ['title', '제목 (선택)', 'text'],
+        ['date', '날짜', 'date'],
+        ['style', '보여주는 방식', 'select', { plain: '기본', photo: '사진과 함께', letter: '편지', fragment: '짧은 메모' }],
+        ...common,
+        ['body', '원문', 'raw'],
+      ],
+    },
+    creative: {
+      help: '완성작뿐 아니라 제작 중·연습·시안도 기록. 이전 버전 비교용 사진은 아래에서 추가.',
+      fields: [
+        ['title', '제목', 'text'],
+        ['medium', '분야', 'select', M.CREATIVE_MEDIUMS],
+        ['status', '상태', 'select', M.CREATIVE_STATUS],
+        ['period.start', '시작', 'date'],
+        ['period.end', '끝', 'date'],
+        ['tools', '사용한 도구 (쉼표)', 'list'],
+        ...common,
+        ['body', '설명·제작 과정', 'area'],
+        ['thoughts', '작업하며 느낀 점', 'area'],
+      ],
+    },
+    books: {
+      help: '표지는 아래 사진 선택으로 추가 (첫 사진 = 표지).',
+      fields: [
+        ['title', '책 제목', 'text'],
+        ['author', '저자', 'text'],
+        ['status', '상태', 'select', M.BOOK_STATUS],
+        ['period.start', '읽기 시작', 'date'],
+        ['period.end', '다 읽음', 'date'],
+        ['field', '분야', 'text'],
+        ...common,
+        ['summary', '주요 내용', 'area'],
+        ['quotes', '인상 깊었던 부분 — 한 줄에 "문장 | 쪽"', 'quotes'],
+        ['thoughts', '읽으며 떠오른 생각', 'area'],
+        ['review', '소감', 'area'],
+      ],
+    },
+  };
+}
+
+function entryDateOf(e) {
+  return e.created || e.date || e.period?.start || '';
+}
+
+function renderColl() {
+  if (!S || !coll) return;
+  const list = S.collections[coll] ?? [];
+  const sc = collSchema()[coll];
+  const q = $('#coll-q').value.trim().toLowerCase();
+  const shown = list.filter((e) => !q || [e.title, e.body, e.tags.join(' ')].join(' ').toLowerCase().includes(q));
+  $('#coll-title').firstChild.textContent = `${S.meta.COLLECTIONS[coll].label} `;
+  $('#coll-count').textContent = `${shown.length} / ${list.length}`;
+  $('#coll-help').textContent = sc.help;
+  const kind = (e) => ({ ideas: S.meta.IDEA_DOMAINS[e.domain], creative: S.meta.CREATIVE_MEDIUMS[e.medium], books: S.meta.BOOK_STATUS[e.status], writings: '' })[coll] ?? '';
+  $('#coll-rows').innerHTML = shown.length
+    ? shown
+        .map(
+          (e) => `<tr data-id="${e.id}"><td><strong>${esc(e.title || e.body.split('\n')[0].slice(0, 40) || e.id)}</strong><div class="muted small">${esc(e.tags.join(', '))}</div></td>
+        <td>${esc(kind(e) || '')}</td><td class="nowrap">${esc(entryDateOf(e))}</td>
+        <td><span class="pill ${e.visibility}">${e.visibility === 'public' ? '공개' : '비공개'}</span></td></tr>`,
+        )
+        .join('')
+    : '<tr><td colspan="4" class="muted">기록 없음 — "새로 쓰기"로 추가</td></tr>';
+}
+
+function getPath(o, k) {
+  return k.split('.').reduce((v, p) => (v == null ? v : v[p]), o);
+}
+
+function fieldHtml([k, label, type, options], v) {
+  const name = `f.${k}`;
+  if (type === 'select') {
+    return `<label>${esc(label)}<select name="${name}">${Object.entries(options)
+      .map(([ov, ol]) => `<option value="${ov}" ${ov === v ? 'selected' : ''}>${esc(ol)}</option>`)
+      .join('')}</select></label>`;
+  }
+  if (type === 'area' || type === 'raw' || type === 'pairs' || type === 'quotes') {
+    let text = v ?? '';
+    if (type === 'pairs') text = (v ?? []).map((r) => [r.label, r.url].filter(Boolean).join(' | ')).join('\n');
+    if (type === 'quotes') text = (v ?? []).map((r) => [r.text, r.page].filter(Boolean).join(' | ')).join('\n');
+    const rows = type === 'raw' || k === 'body' ? 14 : 4;
+    return `<label class="wide">${esc(label)}<textarea name="${name}" rows="${rows}" ${type === 'raw' ? 'spellcheck="false"' : ''}>${esc(text)}</textarea></label>`;
+  }
+  if (type === 'list') return `<label class="wide">${esc(label)}<input name="${name}" value="${esc((v ?? []).join(', '))}" list="tag-list"></label>`;
+  return `<label class="${k === 'title' || k === 'summary' || k === 'versionNote' ? 'wide' : ''}">${esc(label)}<input name="${name}" value="${esc(v ?? '')}" ${type === 'date' ? 'placeholder="2026-12-06"' : ''}></label>`;
+}
+
+function openColl(e) {
+  centry = e;
+  const sc = collSchema()[coll];
+  $('#ce-errors').hidden = true;
+  $('#ce-title').textContent = e ? e.title || e.id : `새 ${S.meta.COLLECTIONS[coll].label}`;
+  $('#ce-del').hidden = !e;
+  const v = e ?? { tags: [], related: [], visibility: 'private' };
+  $('#ce-fields').innerHTML =
+    '<legend>내용</legend>' +
+    sc.fields.map((f) => fieldHtml(f, getPath(v, f[0]))).join('') +
+    `<label class="check vis"><input type="checkbox" name="f.public" ${v.visibility === 'public' ? 'checked' : ''}> 웹사이트 공개</label>
+     <label class="wide">ID<input name="f.id" value="${esc(v.id ?? '')}" placeholder="비워두면 자동 생성 (영문 소문자·숫자·하이픈)"></label>`;
+  // 아이디어 이전 버전
+  const versions = e?.versions ?? [];
+  $('#ce-versions').hidden = coll !== 'ideas' || !versions.length;
+  $('#ce-vlist').innerHTML = versions
+    .map((x) => `<details><summary>${esc(x.date)} ${esc(x.note)}</summary><pre class="out">${esc(x.body)}</pre></details>`)
+    .join('');
+  // 사진
+  $('#ce-pick').disabled = !e;
+  $('#ce-media').innerHTML = !e
+    ? '<p class="muted">저장 후 추가 가능</p>'
+    : `<div class="media">${
+        e.media.map((m) => `<figure><img src="/api/media/public?id=${encodeURIComponent(e.id)}&file=${encodeURIComponent(m.file)}" alt=""><figcaption>${esc(m.alt || m.file)}</figcaption><button type="button" data-file="${esc(m.file)}">웹에서 제거</button></figure>`).join('') ||
+        '<p class="muted">없음</p>'
+      }</div>`;
+  $$('#ce-media button').forEach(
+    (b) =>
+      (b.onclick = async () => {
+        await api('/api/media/remove', { id: e.id, file: b.dataset.file });
+        await reopenColl(e.id);
+      }),
+  );
+  $('#ce-ai').hidden = !e?.ai;
+  $('#ce-ai-text').textContent = e?.ai ? JSON.stringify(e.ai, null, 2) : '';
+  show('coll-edit');
+  window.scrollTo(0, 0);
+}
+
+async function reopenColl(id) {
+  await load();
+  openColl(S.collections[coll].find((x) => x.id === id));
+}
+
+function collectColl() {
+  const f = $('#ce-form').elements;
+  const out = { collection: coll, prevId: centry?.id, id: f['f.id'].value.trim(), visibility: f['f.public'].checked ? 'public' : 'private' };
+  if (centry?.media) out.media = centry.media;
+  for (const [k, , type] of collSchema()[coll].fields) {
+    const el = f[`f.${k}`];
+    let val = type === 'raw' ? el.value : el.value.trim();
+    if (type === 'list') val = val.split(/[,，]/).map((t) => t.trim()).filter(Boolean);
+    if (type === 'pairs')
+      val = val.split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((r) => r[0]).map(([label, url]) => ({ label, url: url ?? '' }));
+    if (type === 'quotes')
+      val = val.split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((r) => r[0]).map(([text, page]) => ({ text, page: page ?? '' }));
+    if (k.includes('.')) {
+      const [a, b] = k.split('.');
+      (out[a] ??= {})[b] = val;
+    } else out[k] = val;
+  }
+  // 창작·서재의 과정·버전·인용 등 화면에 없는 값은 유지
+  for (const k of ['process', 'versions']) if (centry?.[k] && coll === 'creative') out[k] = centry[k];
+  return out;
+}
+
+$('#coll-q').addEventListener('input', renderColl);
+$('#coll-new').onclick = () => openColl(null);
+$('#coll-rows').onclick = (ev) => {
+  const tr = ev.target.closest('tr[data-id]');
+  if (tr) openColl(S.collections[coll].find((e) => e.id === tr.dataset.id));
+};
+$('#ce-back').onclick = () => show('coll');
+$('#ce-save').onclick = async () => {
+  const data = collectColl();
+  if (!data.title && coll !== 'writings') return toast('제목 입력 필요', true);
+  const r = await api('/api/entry', data);
+  if (!r.ok) {
+    $('#ce-errors').hidden = false;
+    $('#ce-errors').innerHTML = r.errors.map(esc).join('<br>');
+    return;
+  }
+  toast('저장 완료');
+  await reopenColl(r.id);
+};
+$('#ce-del').onclick = async () => {
+  if (!confirm(`삭제. private/trash 로 이동 (복구 가능). 진행?`)) return;
+  const r = await api('/api/entry/delete', { collection: coll, id: centry.id });
+  toast(r.ok ? `삭제 — ${r.trash}` : r.errors.join(' '), !r.ok);
+  await load();
+  show('coll');
+};
+$('#ce-pick').onclick = () => openPicker({ id: centry.id, visibility: centry.visibility, done: () => reopenColl(centry.id) });
+
 // ---------- 이벤트 ----------
 
-$$('.nav button').forEach((b) => (b.onclick = () => show(b.dataset.view)));
+$$('.nav button').forEach(
+  (b) =>
+    (b.onclick = () => {
+      if (b.dataset.coll) {
+        coll = b.dataset.coll;
+        renderColl();
+      }
+      show(b.dataset.view);
+    }),
+);
 ['#q', '#f-cat', '#f-vis'].forEach((s) => $(s).addEventListener('input', renderList));
 $('#rows').onclick = (ev) => {
   const tr = ev.target.closest('tr[data-id]');
@@ -349,11 +577,11 @@ $('#del').onclick = async () => {
 };
 $('#add-stage').onclick = () => stageRow();
 $('#add-link').onclick = () => linkRow();
-$('#pick').onclick = openPicker;
+$('#pick').onclick = () => openPicker();
 $('#pk-close').onclick = () => $('#picker').close();
 $('#pk-add').onclick = async () => {
   const r = await api('/api/media/attach', {
-    id: current.id,
+    id: pickTarget.id,
     source: picked,
     alt: $('#pk-alt').value.trim(),
     caption: $('#pk-cap').value.trim(),
@@ -363,7 +591,12 @@ $('#pk-add').onclick = async () => {
   $('#picker').close();
   $('#pk-alt').value = $('#pk-cap').value = '';
   toast(r.private ? '비공개 사진 연결' : '공개 사진 추가');
-  reopen(current.id);
+  pickTarget.done();
+};
+$('#save-courses').onclick = async () => {
+  const r = await api('/api/courses', { yaml: $('#courses-yaml').value });
+  toast(r.ok ? '수강 과목 저장' : r.errors.join(' '), !r.ok);
+  if (r.ok) load();
 };
 $('#save-profile').onclick = async () => {
   const r = await api('/api/profile', { yaml: $('#profile-yaml').value });
@@ -383,7 +616,7 @@ $('#save-cats').onclick = async () => {
 $('#imp-go').onclick = async () => {
   const files = await Promise.all([...$('#imp-files').files].map(async (f) => ({ name: f.name, text: await f.text() })));
   if (!files.length) return toast('파일 선택 필요', true);
-  const r = await api('/api/import/notion', { files, category: $('#imp-cat').value });
+  const r = await api('/api/import/notion', { files, category: $('#imp-cat').value, target: $('#imp-target').value });
   $('#imp-out').textContent = r.ok ? `비공개 초안 ${r.created.length}건 생성\n${r.created.join('\n')}` : r.errors.join('\n');
   load();
 };

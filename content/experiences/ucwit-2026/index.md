@@ -55,4 +55,22 @@ sources:
     note: 논문 제목·발표 번호
 updated: 2026-12-05
 team: 공저자 (제2저자), 학부연구생
+related:
+  - undergrad-researcher
+places:
+  - name: 경북대학교
+    lat: 35.8889
+    lng: 128.6107
+    note: UCWIT2026 포스터 발표
+research:
+  topic: MIDI 음표와 페달 정보로 양손 3D 피아노 연주 모션 생성
+  papers:
+    - title: MIDI 음표와 페달을 이용한 양손 3D 피아노 연주 모션 생성
+      venue: UCWIT2026 · 포스터 P-22 · 공저자 (제2저자)
+      date: 2026-11-27
+      url: https://ucwit2026.knu.ac.kr/program.html
+  progress: 1차 통과, 2026-11-27 포스터 발표
+  claims:
+    - type: fact
+      text: UCWIT2026 포스터 P-22, 제2저자
 ---

@@ -23,6 +23,9 @@
     "extra": "확장 계획: 손 모션 우선 생성 방식과 운지법 우선 추정 방식 비교, FürElise 데이터에 SKY-Piano 통합\n2026-11-30 데이터셋 신청"
   },
   "links": [],
+  "related": [
+    "undergrad-researcher"
+  ],
   "media": [],
   "ai": {
     "note": "AI가 생성·추론한 내용. 사용자가 작성한 사실이 아님.",
@@ -35,6 +38,11 @@
     "inferredSkills": [
       "연구 설계",
       "가설 설정"
+    ],
+    "questions": [
+      "프로젝트 시작일과 현재 단계는?",
+      "공개 가능한 데모·그림이 있는지?",
+      "직접 구현한 부분은?"
     ]
   },
   "file": "content/experiences/pianohand/index.md",
