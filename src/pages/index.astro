@@ -106,7 +106,7 @@ const latestYear = years[years.length - 1];
         {profile.bio ? <p class="text-lg">{profile.bio}</p> : <p class="empty-slot is-line">자기소개 자리</p>}
       </div>
       <div class="mt-6 flex flex-wrap gap-2">
-        <a href={url('/archive/')} class="chip">전체 기록</a>
+        <a href={url('/archive/')} class="chip">아카이브</a>
         <a href={url('/timeline/')} class="chip chip-outline">타임라인</a>
         {(profile.links ?? []).filter((l: any) => l.url).map((l: any) => <a href={l.url} class="chip chip-outline" rel="me noopener">{l.label}</a>)}
       </div>
@@ -174,7 +174,7 @@ const latestYear = years[years.length - 1];
     <div class="wrap">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 class="display text-[clamp(2rem,4.5vw,3rem)]" data-split>대표 경험</h2>
-        <a href={url('/archive/')} class="chip bg-mustard! text-ink! font-semibold">전체 {experiences.length}건</a>
+        <a href={url('/archive/')} class="chip bg-mustard! text-ink! font-semibold">아카이브</a>
       </div>
       <div class="relative mt-8" data-dot-path>
         <svg class="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
@@ -224,7 +224,7 @@ const latestYear = years[years.length - 1];
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h2 class="display text-[clamp(2rem,4.5vw,3rem)]" data-split>대회 순위</h2>
-        <a href={catUrl(catById.competition)} class="chip">대회·수상 전체</a>
+        <a href={catUrl(catById.competition)} class="chip">대회·수상</a>
       </div>
       <RankChart stack={false} />
     </div>

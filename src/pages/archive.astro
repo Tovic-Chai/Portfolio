@@ -8,8 +8,8 @@ const years = [...new Set(experiences.map((e) => yearOf(e) || '미기재'))];
 const groups = years.map((y) => ({ y, list: experiences.filter((e) => (yearOf(e) || '미기재') === y) }));
 ---
 
-<Base title="전체 경험 아카이브" description="모든 공개 기록을 연도·분류별로">
-  <PageHero title="전체 경험 아카이브" en="ARCHIVE">
+<Base title="아카이브" description="모든 공개 기록을 연도·분류별로">
+  <PageHero title="아카이브" en="ARCHIVE">
   </PageHero>
 
   <div class="sticky top-16 z-30 border-b border-line bg-bg/90 backdrop-blur-md">
@@ -28,8 +28,8 @@ const groups = years.map((y) => ({ y, list: experiences.filter((e) => (yearOf(e)
   <div class="wrap py-12">
     {
       groups.map((g) => (
-        <section class="arc-year grid gap-4 py-8 md:grid-cols-[10rem_1fr] md:gap-10">
-          <h2 class="num text-6xl md:sticky md:top-36 md:self-start md:text-7xl">{g.y}</h2>
+        <section class="arc-year grid gap-4 py-8 md:grid-cols-[7rem_1fr] md:gap-10">
+          <h2 class="num text-3xl whitespace-nowrap md:sticky md:top-36 md:self-start">{g.y}</h2>
           <div class="border-t border-line">
             {g.list.map((e) => (
               <div class="arc-item" data-c={e.category}>

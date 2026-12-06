@@ -52,7 +52,7 @@ const others = categories.filter((x) => x.id !== c.id);
       c.layout === 'ranking' && list.length > 0 && (
         <>
           <RankChart />
-          <h2 class="display mt-16 mb-4 text-3xl" data-split>전체 기록</h2>
+          <h2 class="display mt-16 mb-4 text-3xl" data-split>기록</h2>
           <div class="border-t border-line">
             {list.map((e) => (
               <ExpCard e={e} variant="rank" />

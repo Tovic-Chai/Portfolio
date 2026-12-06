@@ -54,7 +54,7 @@ const yearList = [...years].reverse();
 ---
 
 <Base title="타임라인" description="모든 활동의 기간과 1차·2차 일정">
-  <PageHero title="전체 활동 타임라인" en="TIMELINE">
+  <PageHero title="타임라인" en="TIMELINE">
   </PageHero>
 
   <!-- 활동 잔디 -->
@@ -82,7 +82,7 @@ const yearList = [...years].reverse();
   <section class="bg-[var(--block)] py-12 text-[var(--block-fg)] md:py-16" data-scene data-tl-root>
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="display text-[clamp(1.8rem,4vw,2.6rem)]" data-split>날짜순 일정</h2>
+        <h2 class="display text-[clamp(1.8rem,4vw,2.6rem)]" data-split>일정</h2>
         <div class="flex gap-1.5" role="group" aria-label="묶는 단위">
           {Object.entries(MODE_LABEL).map(([k, l], i) => <button type="button" class="tl-mode rounded-full border border-current px-3 py-1 text-xs" data-mode={k} aria-pressed={String(i === 0)}>{l}</button>)}
         </div>

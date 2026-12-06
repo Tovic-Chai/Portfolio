@@ -41,7 +41,7 @@ const graphIds = [...new Set(list.flatMap((e) => [e.id, ...connections(e.id).map
     <!-- 진행 흐름 -->
     <section aria-labelledby="flow">
       <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="flow" class="display text-3xl" data-split>연구 기간</h2>
+        <h2 id="flow" class="display text-3xl" data-split>기간</h2>
         {current.length > 0 && <p class="text-sm text-muted">진행 중, 예정 {current.length}건</p>}
       </div>
       <PeriodChart rows={rows} />
@@ -49,7 +49,7 @@ const graphIds = [...new Set(list.flatMap((e) => [e.id, ...connections(e.id).map
 
     <!-- 연구 노트 목록 -->
     <section aria-labelledby="notes">
-      <h2 id="notes" class="display mb-2 text-3xl" data-split>연구 노트</h2>
+      <h2 id="notes" class="display mb-2 text-3xl" data-split>목록</h2>
       <p class="mb-6 text-sm text-muted">
         문장별 확인 정도:
         {CLAIM_ORDER.map((k) => <span class="mr-3 inline-flex items-center gap-1.5 whitespace-nowrap"><span class:list={['claim-dot', `claim-${k}`]} />{CLAIM_LABEL[k]}</span>)}
@@ -113,7 +113,7 @@ const graphIds = [...new Set(list.flatMap((e) => [e.id, ...connections(e.id).map
 
     <!-- 주제 관계도 -->
     <section aria-labelledby="graph">
-      <h2 id="graph" class="display mb-2 text-3xl" data-split>연구 주제 관계도</h2>
+      <h2 id="graph" class="display mb-2 text-3xl" data-split>관계도</h2>
       <p class="mb-6 text-sm text-muted">연구 기록과 직접 연결된 프로젝트, 대회, 경험</p>
       <ForceGraph ids={graphIds} height={460} />
     </section>

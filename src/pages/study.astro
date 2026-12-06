@@ -77,7 +77,7 @@ const coursesOf = (t: any) => courses.filter((x) => x.term === t.term);
     {
       studyList.length > 0 && (
         <section aria-labelledby="study-recs">
-          <h2 id="study-recs" class="display mb-4 text-3xl" data-split>학습과 과제 기록</h2>
+          <h2 id="study-recs" class="display mb-4 text-3xl" data-split>기록</h2>
           <div class="border-t border-line">
             {studyList.map((e) => (
               <ExpCard e={e} variant="row" showCategory />

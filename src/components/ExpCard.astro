@@ -22,8 +22,8 @@ const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
       <Star class="size-4 translate-y-0.5 text-[var(--cat)] transition-transform duration-500 group-hover:rotate-90" />
       <span class="num text-lg sm:text-xl">{year || '—'}</span>
       <span>
-        <span class="font-semibold group-hover:text-flame">{e.title}</span>
-        {e.subtitle && <span class="mt-0.5 block text-sm text-muted">{e.subtitle}</span>}
+        <span class="font-semibold group-hover:text-flame">{e.title.split(' — ')[0]}</span>
+        {(e.title.split(' — ')[1] || e.subtitle) && <span class="mt-0.5 block text-sm text-muted">{e.title.split(' — ')[1] || e.subtitle}</span>}
       </span>
       <span class="col-start-3 text-sm text-muted sm:col-start-4 sm:text-right">
         {e.result.summary || (e.status !== 'done' ? STATUS_LABEL[e.status] : '')}
@@ -49,8 +49,8 @@ const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
           {showCategory && `${catById[e.category]?.label} · `}
           {period || '날짜 미기재'}
         </span>
-        <span class="text-lg leading-snug font-semibold group-hover:text-flame">{e.title}</span>
-        {e.subtitle && <span class="text-sm text-muted">{e.subtitle}</span>}
+        <span class="text-lg leading-snug font-semibold group-hover:text-flame">{e.title.split(' — ')[0]}</span>
+        {(e.title.split(' — ')[1] || e.subtitle) && <span class="text-sm text-muted">{e.title.split(' — ')[1] || e.subtitle}</span>}
         {e.result.summary && <span class="mt-auto pt-3 text-sm font-medium">{e.result.summary}</span>}
       </div>
     </a>
@@ -62,7 +62,8 @@ const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
     <a href={expUrl(e)} data-cat={e.category} class="group grid grid-cols-[1.25rem_1fr] items-baseline gap-x-3 border-b border-line py-5">
       <span class="size-2.5 translate-y-[-1px] rounded-full bg-[var(--cat)]" />
       <span>
-        <span class="block text-lg font-semibold group-hover:text-flame">{e.title}</span>
+        <span class="block text-lg font-semibold group-hover:text-flame">{e.title.split(' — ')[0]}</span>
+        {e.title.includes(' — ') && <span class="block text-sm text-muted">{e.title.split(' — ')[1]}</span>}
         <span class="mt-1 block">{[e.result.summary, top ? `상위 ${top}%` : ''].filter(Boolean).join(', ') || '결과 미기재'}</span>
         {formatPeriod(e.period) && <span class="num mt-0.5 block text-sm text-muted">{formatPeriod(e.period)}</span>}
       </span>

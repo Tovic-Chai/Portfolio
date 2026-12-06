@@ -23,16 +23,16 @@ const nav = [
   { href: '/creative/', label: '창작' },
   { href: '/library/', label: '서재' },
 ];
-// 전체 메뉴의 기록 보기
+// 전체 메뉴·바닥글의 "모아 보기" (분류 페이지는 "경험 분류"에 따로 있으므로 넣지 않음)
 const views = [
-  { href: '/archive/', label: '전체 아카이브' },
+  { href: '/archive/', label: '아카이브' },
   { href: '/timeline/', label: '타임라인' },
   { href: '/graph/', label: '관계도' },
-  { href: `/year/${years.at(-1) ?? '2026'}/`, label: `${years.at(-1) ?? '2026'} 회고` },
+  ...(years.length ? [{ href: `/year/${years[years.length - 1]}/`, label: '연도별 회고' }] : []),
   { href: '/study/', label: '대학 생활·학습' },
-  { href: '/competitions/', label: '대회·수상' },
   { href: '/gallery/', label: '갤러리' },
   { href: '/search/', label: '검색' },
+  { href: '/ai/', label: 'AI 데이터' },
 ];
 const active = (href: string) => path.startsWith(href);
 ---
@@ -86,42 +86,45 @@ const active = (href: string) => path.startsWith(href);
         </div>
       </div>
     </header>
-    <div id="drawer" hidden class="fixed inset-x-0 top-16 bottom-0 z-30">
+    <div id="drawer" hidden class="fixed inset-x-0 top-16 bottom-0 z-[35]">
       <div class="absolute inset-0 bg-ink/45" data-drawer-close aria-hidden="true"></div>
       <nav aria-label="전체 메뉴" class="relative max-h-full overflow-y-auto border-t border-line bg-bg shadow-[0_24px_48px_-16px_rgb(0_0_0/0.35)]">
-        <div class="wrap grid gap-x-12 pt-3 pb-8 md:grid-cols-[1.1fr_1fr] md:pt-6">
-          <ul class="md:grid md:grid-cols-2 md:gap-x-8 md:self-start">
-            <li class="md:col-span-2">
-              <a href={url('/')} class:list={['flex items-center justify-between border-b border-line py-3 font-[family-name:var(--font-ko-serif)] text-2xl font-bold', path === '/' && 'text-flame']}>
-                처음<Star class="size-4 text-flame" />
-              </a>
-            </li>
-            {nav.map((n) => (
-              <li>
-                <a href={url(n.href)} aria-current={active(n.href) ? 'page' : undefined} class:list={['flex items-center justify-between border-b border-line py-3 font-[family-name:var(--font-ko-serif)] text-2xl font-bold', active(n.href) && 'text-flame']}>
-                  {n.label}<Star class="size-4 text-flame" />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div class="wrap grid gap-x-12 gap-y-8 py-8 sm:grid-cols-2 md:grid-cols-3 md:py-12">
           <div>
-            <p class="mt-6 mb-2.5 text-sm text-muted md:mt-0">기록 보기</p>
-            <div class="grid grid-cols-2 gap-x-6 gap-y-1">
-              {views.map((v) => <a href={url(v.href)} class:list={['py-1.5 hover:text-flame', active(v.href) && 'text-flame']}>{v.label}</a>)}
-            </div>
-            <a href={url('/ai/')} class="chip mt-5 bg-mustard! px-4! py-2! text-ink! font-semibold">AI 데이터</a>
-            <p class="mt-7 mb-2.5 text-sm text-muted">분류별 경험</p>
-            <div class="grid grid-cols-2 gap-2">
+            <p class="mb-3 text-sm text-muted">주요 페이지</p>
+            <ul class="grid grid-cols-2 gap-x-6 sm:grid-cols-1">
+              {[{ href: '/', label: '처음' }, ...nav].map((n) => (
+                <li>
+                  <a href={url(n.href)} aria-current={(n.href === '/' ? path === '/' : active(n.href)) ? 'page' : undefined} class:list={['block py-1.5 font-[family-name:var(--font-ko-serif)] text-xl font-bold hover:text-flame', (n.href === '/' ? path === '/' : active(n.href)) && 'text-flame']}>
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="mb-3 text-sm text-muted">모아 보기</p>
+            <ul class="grid grid-cols-2 gap-x-6 sm:grid-cols-1">
+              {views.map((v) => (
+                <li>
+                  <a href={url(v.href)} class:list={['block py-1.5 hover:text-flame', active(v.href) && 'text-flame']}>{v.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="sm:col-span-2 md:col-span-1">
+            <p class="mb-3 text-sm text-muted">경험 분류</p>
+            <ul class="grid grid-cols-2 gap-x-6 md:grid-cols-1">
               {categories.map((c) => (
-                <a href={catUrl(c)} data-cat={c.id} class="flex items-center justify-between gap-2 rounded-xl bg-surface px-3.5 py-2.5 text-sm ring-1 ring-line">
-                  <span class="flex min-w-0 items-center gap-2">
+                <li data-cat={c.id}>
+                  <a href={catUrl(c)} class:list={['flex items-center gap-2 py-1.5 hover:text-flame', active(`/${c.path}/`) && 'text-flame']}>
                     <span class="size-2 shrink-0 rounded-full bg-[var(--cat)]" />
                     <span class="truncate">{c.label}</span>
-                  </span>
-                  <span class="num text-base text-muted">{byCategory(c.id).length}</span>
-                </a>
+                    <span class="num text-sm text-muted">{byCategory(c.id).length}</span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </nav>
@@ -145,21 +148,12 @@ const active = (href: string) => path.startsWith(href);
             <ul class="grid gap-1.5">{nav.map((n) => <li><a href={url(n.href)} class="hover:text-mustard">{n.label}</a></li>)}</ul>
           </div>
           <div>
-            <p class="mb-2 text-xs text-paper/50">경험 분류</p>
-            <ul class="grid gap-1.5">{categories.map((c) => <li><a href={catUrl(c)} class="hover:text-mustard">{c.label}</a></li>)}</ul>
+            <p class="mb-2 text-xs text-paper/50">모아 보기</p>
+            <ul class="grid gap-1.5">{views.map((v) => <li><a href={url(v.href)} class="hover:text-mustard">{v.label}</a></li>)}</ul>
           </div>
           <div>
-            <p class="mb-2 text-xs text-paper/50">모아 보기</p>
-            <ul class="grid gap-1.5">
-              <li><a href={url('/archive/')} class="hover:text-mustard">전체 아카이브</a></li>
-              <li><a href={url('/timeline/')} class="hover:text-mustard">타임라인</a></li>
-              <li><a href={url('/graph/')} class="hover:text-mustard">관계도</a></li>
-              {years.length > 0 && <li><a href={url(`/year/${years[years.length - 1]}/`)} class="hover:text-mustard">연도별 회고</a></li>}
-              <li><a href={url('/study/')} class="hover:text-mustard">대학 생활·학습</a></li>
-              <li><a href={url('/gallery/')} class="hover:text-mustard">사진</a></li>
-              <li><a href={url('/search/')} class="hover:text-mustard">검색</a></li>
-              <li><a href={url('/ai/')} class="hover:text-mustard">AI 데이터</a></li>
-            </ul>
+            <p class="mb-2 text-xs text-paper/50">경험 분류</p>
+            <ul class="grid gap-1.5">{categories.map((c) => <li><a href={catUrl(c)} class="hover:text-mustard">{c.label}</a></li>)}</ul>
           </div>
         </nav>
       </div>

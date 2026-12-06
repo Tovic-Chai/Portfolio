@@ -61,12 +61,12 @@ const toc = [
   e.research && ['research', '연구 노트'],
   e.project && ['project', game ? '게임 소개' : '프로젝트'],
   e.travel && ['journal', '여행 기록'],
-  ['record', '경험 기록'],
+  ['record', '기록'],
   e.body && ['body', '본문'],
   photos.length > 1 && ['photos', '사진'],
   e.places.length && ['map', '지도'],
   linked.length && ['links', '연결된 기록'],
-  ['evidence', '역량·출처'],
+  ['evidence', '역량, 출처'],
 ].filter(Boolean) as [string, string][];
 ---
 
@@ -179,7 +179,7 @@ const toc = [
       {e.travel && <JournalBlock t={e.travel} />}
 
       <section id="record" class="scroll-mt-24">
-        <h2 class="display mb-4 text-3xl">경험 기록</h2>
+        <h2 class="display mb-4 text-3xl">기록</h2>
         <RecordFields e={e} />
       </section>
 
@@ -241,7 +241,7 @@ const toc = [
 
       <section id="evidence" class="grid scroll-mt-24 gap-8 sm:grid-cols-2">
         <div>
-          <h2 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">관련 기술과 역량 <span class="text-sm font-normal text-muted">(직접 작성)</span></h2>
+          <h2 class="mb-3 font-[family-name:var(--font-ko-serif)] text-xl font-bold">기술과 역량 <span class="text-sm font-normal text-muted">(직접 작성)</span></h2>
           {e.skills.length ? <div class="flex flex-wrap gap-2">{e.skills.map((s) => <span class="chip">{s}</span>)}</div> : <span class="empty-slot is-line inline-flex">미작성</span>}
         </div>
         <div>
