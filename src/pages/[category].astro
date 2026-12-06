@@ -96,15 +96,15 @@ const others = categories.filter((x) => x.id !== c.id);
         list.map((e, i) => {
           const cv = cover(e);
           return (
-            <article data-cat={e.category} class:list={['grid items-center gap-8 border-t border-line py-14 md:grid-cols-2 md:gap-14', i % 2 && 'md:[&>*:first-child]:order-2']} data-scene>
-              <a href={expUrl(e)} class="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-[var(--cat)]">
+            <article data-cat={e.category} class:list={['grid items-center gap-6 border-t border-line py-10 md:grid-cols-2 md:gap-12', i % 2 && 'md:[&>*:first-child]:order-2']} data-scene>
+              <a href={expUrl(e)} class:list={['group relative block overflow-hidden rounded-xl', cv?.image ? 'aspect-[4/3]' : 'aspect-[16/9] bg-paper-2 ring-1 ring-line dark:bg-surface']}>
                 {cv?.image ? (
                   <Image src={cv.image} alt={cv.media.alt} widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 ) : (
-                  <div class="flex size-full flex-col justify-between p-7 text-ink">
+                  <div class="flex size-full flex-col justify-between border-t-4 border-[var(--cat)] p-6 text-[var(--cat)]">
                     <Star class="size-8" />
-                    <span class="display-en text-[clamp(3rem,8vw,6.5rem)] break-all">{e.title.split(' ')[0]}</span>
-                    <span class="text-xs opacity-60">대표 이미지 자리</span>
+                    <span class="display-en text-[clamp(2.4rem,6vw,4.5rem)] break-all">{e.title.split(' ')[0]}</span>
+                    <span class="text-xs text-muted">대표 이미지 자리</span>
                   </div>
                 )}
               </a>

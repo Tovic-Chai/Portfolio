@@ -9,7 +9,7 @@ const short = (t: string) => t.split(' — ')[0];
 const top3 = ranked.slice(0, 3);
 ---
 
-<div class="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+<div class:list={['grid items-center gap-12', stack && 'lg:grid-cols-[1.3fr_1fr]']}>
   <div data-grow-group>
     <p class="mb-5 text-sm text-muted">상위 % = 순위 ÷ 참가 인원 · 막대가 길수록 높은 순위</p>
     <ul class="grid gap-4">
@@ -40,9 +40,9 @@ const top3 = ranked.slice(0, 3);
       <div class="iso relative mx-auto hidden h-[360px] w-[360px] sm:block" data-stack aria-hidden="true">
         {top3.map(({ e, top }, i) => (
           <a href={expUrl(e)} tabindex="-1" class="iso-card" data-stack-card style={`--i:${i}`}>
-            <span class="num text-5xl leading-none text-navy">{e.result.rank}</span>
+            <span class="num text-5xl leading-none text-forest">{e.result.rank}</span>
             <span class="text-[0.8rem] font-semibold text-ink">{short(e.title)}</span>
-            <span class="text-xs text-signal">상위 {top}%</span>
+            <span class="text-xs font-semibold text-flame">상위 {top}%</span>
           </a>
         ))}
         <span class="iso-dot" />
@@ -64,13 +64,13 @@ const top3 = ranked.slice(0, 3);
     justify-content: space-between;
     padding: 18px 22px;
     border-radius: 12px;
-    background: #fff;
-    box-shadow: -16px 16px 0 var(--color-signal);
+    background: #faf6ec;
+    box-shadow: -16px 16px 0 var(--color-forest);
     transform: rotateX(56deg) rotateZ(-38deg);
     transform-origin: center;
   }
-  .iso-card:nth-child(2) { background: #eef4fb; }
-  .iso-card:nth-child(3) { background: var(--color-mist); }
+  .iso-card:nth-child(2) { background: #f3ecdd; }
+  .iso-card:nth-child(3) { background: #e9dfca; }
   .iso-dot {
     position: absolute;
     left: 40px;
@@ -79,7 +79,7 @@ const top3 = ranked.slice(0, 3);
     height: 18px;
     border-radius: 50%;
     background: var(--color-mustard);
-    box-shadow: 0 0 0 9px rgb(244 179 35 / 0.25);
+    box-shadow: 0 0 0 9px rgb(216 168 73 / 0.25);
     animation: float 4s ease-in-out infinite;
   }
   @keyframes float { 50% { transform: translate(24px, 18px); } }

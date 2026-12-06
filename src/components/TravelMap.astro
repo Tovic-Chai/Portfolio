@@ -31,7 +31,7 @@ const places = items.flatMap((e) =>
 <style is:global>
   .travel-map .leaflet-tile-pane { filter: sepia(0.35) saturate(0.7) hue-rotate(40deg) contrast(0.95); }
   [data-theme='dark'] .travel-map .leaflet-tile-pane { filter: invert(0.92) hue-rotate(180deg) saturate(0.4) brightness(0.9); }
-  .travel-pin { width: 18px; height: 18px; border-radius: 50%; background: var(--color-mustard); box-shadow: 0 0 0 6px rgb(244 179 35 / 0.3), 0 0 0 1.5px var(--color-ink); }
+  .travel-pin { width: 18px; height: 18px; border-radius: 50%; background: var(--color-mustard); box-shadow: 0 0 0 6px rgb(216 168 73 / 0.3), 0 0 0 1.5px var(--color-ink); }
   .travel-map .leaflet-popup-content { font-family: var(--font-sans); }
 </style>
 
@@ -59,7 +59,7 @@ const places = items.flatMap((e) =>
         box.append(a, document.createElement('br'), Object.assign(document.createElement('small'), { textContent: p.title }));
         L.marker([p.lat, p.lng], { icon }).addTo(map).bindPopup(box);
       });
-      if (latlngs.length > 1) L.polyline(latlngs, { color: '#e8572a', weight: 2, dashArray: '6 8' }).addTo(map);
+      if (latlngs.length > 1) L.polyline(latlngs, { color: '#c4623d', weight: 2, dashArray: '6 8' }).addTo(map);
       map.fitBounds(L.latLngBounds(latlngs).pad(0.4), { maxZoom: 12 });
     });
   }

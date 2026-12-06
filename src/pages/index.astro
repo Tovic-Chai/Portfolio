@@ -1,13 +1,17 @@
 ---
-// 메인: 짧은 한 화면 구성. 소개 → 숫자 → 주요 성과(상위 N건) → 프로젝트 → 연구·활동 → 그 외 기록(빈 칸 포함)
+// 메인: 첫 디자인의 색·구성, 칸은 작게
+// 첫 화면 → 소개·숫자 → 대표 경험 N건(2열 카드 + 이동하는 점) → 대회 순위 → 분류별 기록(빈 칸 포함)
+// 색 원칙: 카테고리 색은 작은 강조(점·선)에만. 넓은 면은 초록·종이·검정 세 가지
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Star from '../components/Star.astro';
+import RankChart from '../components/RankChart.astro';
 import {
   profile,
   site,
   experiences,
   featured,
+  categories,
   byCategory,
   url,
   catUrl,
@@ -17,8 +21,6 @@ import {
   catById,
   academics,
   cumulativeGpa,
-  percentile,
-  STATUS_LABEL,
 } from '../lib/data';
 
 const info = [profile.university, profile.major, profile.grade ? `${profile.grade}학년` : ''].filter(Boolean);
@@ -29,74 +31,72 @@ const facts = [
   ...(cumulativeGpa ? [{ label: '누적 평점', value: cumulativeGpa.gpa.toFixed(2), unit: `/ ${academics.scale}` }] : []),
 ];
 
-// 주요 성과: 대표 경험 중 프로젝트·여행 제외, 최신순 상위 N건 (content/site.yaml home.highlights)
-const N = site.home?.highlights ?? 6;
-const highlights = featured.filter((e) => !['project', 'travel'].includes(e.category)).slice(0, N);
-const projects = byCategory('project').sort((a, b) => Number(b.featured) - Number(a.featured) || b.media.length - a.media.length);
-const research = byCategory('research');
-const activities = [...byCategory('activity'), ...byCategory('special')];
-const short = (t: string) => t.split(' — ')[0];
-const detail = (t: string) => t.split(' — ')[1] ?? '';
-const badge = (e: (typeof experiences)[number]) => {
-  if (e.result.award) return e.result.award;
-  const top = percentile(e.result);
-  if (top) return `상위 ${top}%`;
-  return e.result.summary.split(/[,(]/)[0].trim();
-};
-
-// 그 외 기록: 비어 있어도 칸 표시
-const more = ['reading', 'travel', 'assignment', 'study'].map((id) => ({ c: catById[id], list: byCategory(id) })).filter((x) => x.c);
-const terms = (academics?.terms ?? []).filter((t: any) => t.gpa != null);
-const photoMain = projects.find((p) => cover(p)?.image);
+// 대표 경험: 최신 성과(프로젝트·여행 제외) + 사진 있는 대표 프로젝트 1건. 개수 = content/site.yaml home.highlights
+const N = site.home?.highlights ?? 4;
+const project = featured.find((e) => e.category === 'project' && cover(e)?.image);
+const picks = [...featured.filter((e) => !['project', 'travel'].includes(e.category)).slice(0, project ? N - 1 : N), ...(project ? [project] : [])];
+const badge = (e: (typeof experiences)[number]) =>
+  e.result.rank ? `${e.result.rank}위` : e.result.award || e.result.summary.split(/[,(]/)[0].trim() || catById[e.category]?.label;
 ---
 
 <Base>
-  <!-- 1. 첫 화면: 초록 블록 + ARCHIVE 외곽선 반복 (짧은 높이) -->
+  <!-- 1. 첫 화면 -->
   <section class="relative overflow-hidden bg-[var(--block)] text-[var(--block-fg)]">
-    <div class="wrap relative grid items-center gap-10 py-12 md:grid-cols-[minmax(0,4fr)_8fr] md:py-14">
-      <div class="relative z-10 order-2 md:order-1">
-        <div class="relative aspect-[4/5] w-[min(60%,280px)] overflow-hidden bg-flame md:w-[min(100%,280px)]">
+    <div class="wrap relative grid items-center gap-8 py-12 md:grid-cols-[auto_1fr] md:gap-14 md:py-16">
+      <div class:list={['relative z-10 order-2 md:order-1', !profile.photo && 'hidden md:block']}>
+        <div class="relative aspect-[4/5] w-40 overflow-hidden bg-flame md:w-56">
           {
             profile.photo ? (
               <img src={url(profile.photo)} alt={`${profile.name} 사진`} class="size-full object-cover mix-blend-multiply grayscale" />
             ) : (
-              <div class="grid size-full place-items-center p-6 text-center text-sm text-ink/60">프로필 사진 자리</div>
+              <div class="grid size-full place-items-center p-4 text-center text-xs text-ink/60">프로필 사진 자리</div>
             )
           }
-          <Star class="absolute -top-4 -left-4 size-9 text-mustard" />
+          <Star class="absolute -top-4 -left-4 size-8 text-mustard" />
         </div>
       </div>
       <div class="relative order-1 md:order-2">
-        <p class="display-en text-[clamp(3.6rem,10.5vw,9rem)] text-paper" aria-hidden="true" data-split="now">ARCHIVE</p>
+        <p class="display-en text-[clamp(3.6rem,10vw,8.5rem)] text-paper" aria-hidden="true" data-split="now">ARCHIVE</p>
         <div aria-hidden="true" class="pointer-events-none -mt-1 select-none">
-          <p class="outline-text text-[clamp(3.6rem,10.5vw,9rem)]" data-drift="-14">RCHIVE</p>
-          <p class="outline-text hidden pl-[8%] text-[clamp(3.6rem,10.5vw,9rem)] sm:block" data-drift="10">CHIVE</p>
+          <p class="outline-text text-[clamp(3.6rem,10vw,8.5rem)]" data-drift="-14">RCHIVE</p>
+          <p class="outline-text hidden pl-[8%] text-[clamp(3.6rem,10vw,8.5rem)] md:block" data-drift="10">CHIVE</p>
         </div>
-        <div class="mt-6 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+        <div class="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
           <div>
-            <h1 class="display text-4xl md:text-5xl">{profile.name}</h1>
-            <p class="mt-1.5 text-sm opacity-80">{info.join(' · ')}</p>
-            <p class="mt-3 max-w-[30rem] text-sm">{profile.headline || <span class="inline-block rounded-lg border border-dashed border-paper/35 px-3 py-1.5 opacity-70">한 줄 소개 자리</span>}</p>
+            <h1 class="display text-3xl md:text-4xl">{profile.name}</h1>
+            <p class="mt-1 text-sm opacity-80">{info.join(' · ')}</p>
           </div>
-          <div class="flex flex-wrap gap-2 md:justify-end">
-            <a href={url('/archive/')} class="chip bg-mustard! text-ink! font-semibold">전체 기록</a>
-            <a href={url('/timeline/')} class="chip chip-outline">타임라인</a>
-            {(profile.links ?? []).filter((l: any) => l.url).map((l: any) => <a href={l.url} class="chip chip-outline" rel="me noopener">{l.label}</a>)}
-          </div>
+          <p class="max-w-[22rem] text-sm opacity-85">{profile.headline || <span class="opacity-60">한 줄 소개 자리</span>}</p>
         </div>
       </div>
     </div>
   </section>
-  <div class="h-3 bg-ink" aria-hidden="true"></div>
+  <div class="relative h-10 bg-ink">
+    <a href="#intro" data-sticker class="absolute top-0 left-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-mustard text-center text-xs leading-tight font-semibold text-ink">
+      아래로<br />스크롤
+    </a>
+  </div>
 
-  <!-- 2. 숫자 -->
-  <section class="wrap">
-    <dl class="grid grid-cols-2 md:grid-cols-4" data-reveal-group>
+  <!-- 2. 소개 -->
+  <section id="intro" class="wrap grid gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-16">
+    <div>
+      <h2 class="display text-[clamp(2.2rem,5vw,3.6rem)]" data-split>안녕하세요,<br />{profile.name}입니다</h2>
+      <div class="mt-6 max-w-[34rem]">
+        {profile.bio ? <p class="text-lg">{profile.bio}</p> : <p class="empty-slot">자기소개 자리</p>}
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a href={url('/archive/')} class="chip">전체 기록</a>
+        <a href={url('/timeline/')} class="chip chip-outline">타임라인</a>
+        {(profile.links ?? []).filter((l: any) => l.url).map((l: any) => <a href={l.url} class="chip chip-outline" rel="me noopener">{l.label}</a>)}
+        {profile.interests?.map((t: string) => <span class="chip chip-outline">#{t}</span>)}
+      </div>
+    </div>
+    <dl class="grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl bg-line ring-1 ring-line" data-reveal-group>
       {
-        facts.map((f, i) => (
-          <div class:list={['py-5 md:py-6', i % 2 && 'pl-5 md:pl-6', i >= 2 && 'border-t border-line md:border-t-0', i > 0 && 'md:border-l md:border-line md:pl-6']}>
+        facts.map((f) => (
+          <div class="bg-bg p-5">
             <dt class="text-sm text-muted">{f.label}</dt>
-            <dd class="mt-0.5 whitespace-nowrap">
+            <dd class="mt-1 whitespace-nowrap">
               <span class="num text-4xl" data-count={f.value}>{f.value}</span>
               <span class="ml-1 text-sm text-muted">{f.unit}</span>
             </dd>
@@ -106,156 +106,91 @@ const photoMain = projects.find((p) => cover(p)?.image);
     </dl>
   </section>
 
-  <!-- 3. 주요 성과: 초록 블록, 선이 아래로 그려지며 점이 항목 사이를 이동 -->
-  <section class="bg-[var(--block)] py-14 text-[var(--block-fg)] md:py-20" data-scene>
+  <!-- 3. 대표 경험: 2열 카드, 노란 점이 카드 사이 이동 -->
+  <section class="relative overflow-hidden bg-[var(--block)] py-12 text-[var(--block-fg)] md:py-16" data-scene>
     <div class="wrap">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="display text-[clamp(2rem,4.5vw,3rem)]" data-split>주요 성과</h2>
-        <a href={url('/archive/')} class="text-sm opacity-75 underline-offset-4 hover:text-mustard hover:underline hover:opacity-100">전체 {experiences.length}건 보기</a>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="display text-[clamp(2rem,4.5vw,3rem)]" data-split>대표 경험</h2>
+        <a href={url('/archive/')} class="chip bg-mustard! text-ink! font-semibold">전체 {experiences.length}건</a>
       </div>
-      <div class="relative" data-dot-path>
+      <div class="relative mt-8" data-dot-path>
         <svg class="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
-          <path data-track fill="none" stroke="var(--color-mustard)" stroke-width="2" opacity="0.8" />
-          <circle class="dot" r="8" fill="var(--color-mustard)" />
+          <path data-track fill="none" stroke="var(--color-mustard)" stroke-width="1.5" opacity="0.6" />
+          <circle class="dot" r="6" fill="var(--color-mustard)" />
         </svg>
-        <ol class="relative">
+        <ol class="relative grid gap-3 md:grid-cols-2 md:gap-4" data-reveal-group>
           {
-            highlights.map((e) => (
-              <li data-reveal>
-                <a href={expUrl(e)} class="group grid grid-cols-[1.5rem_1fr] gap-x-4 border-b border-paper/10 py-4 sm:grid-cols-[1.5rem_6.5rem_1fr_auto] sm:items-center sm:gap-x-6">
-                  <span class="relative z-10 mt-1.5 size-3.5 justify-self-center rounded-full border-[3px] border-mustard bg-[var(--block)] sm:mt-0" data-anchor />
-                  <span class="num hidden text-lg opacity-70 sm:block">{(e.period.end || e.period.start).slice(0, 7).replace('-', '.')}</span>
-                  <span class="min-w-0">
-                    <span class="block font-[family-name:var(--font-ko-serif)] text-lg leading-snug font-bold group-hover:text-mustard">{short(e.title)}</span>
-                    <span class="mt-0.5 block truncate text-sm opacity-70">{detail(e.title) || e.subtitle || catById[e.category]?.label}</span>
-                  </span>
-                  <span class="col-start-2 mt-2 justify-self-start sm:col-start-4 sm:mt-0">
-                    <span class="inline-block bg-mustard px-3 py-1 text-sm font-semibold whitespace-nowrap text-ink">{badge(e)}</span>
-                  </span>
-                </a>
-              </li>
-            ))
+            picks.map((e) => {
+              const c = cover(e);
+              return (
+                <li data-cat={e.category}>
+                  <a href={expUrl(e)} class="group flex h-full items-center gap-4 rounded-2xl bg-ink/25 p-4 ring-1 ring-paper/10 transition-colors hover:bg-ink/35 hover:ring-mustard/60 md:gap-5 md:p-5">
+                    <span class="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-paper/[0.06] ring-1 ring-paper/10 md:size-24" data-anchor>
+                      {c?.image ? (
+                        <Image src={c.image} alt={c.media.alt} widths={[200]} sizes="96px" class="size-full object-cover" />
+                      ) : (
+                        <span class="px-1.5 text-center font-[family-name:var(--font-ko-serif)] text-lg leading-tight font-bold text-mustard md:text-xl">{badge(e)}</span>
+                      )}
+                    </span>
+                    <span class="min-w-0">
+                      <span class="flex items-center gap-1.5 text-xs opacity-65">
+                        <span class="size-1.5 rounded-full bg-[var(--cat)]" />
+                        {[formatPeriod(e.period), catById[e.category]?.label].filter(Boolean).join(' · ')}
+                      </span>
+                      <span class="mt-1 block font-[family-name:var(--font-ko-serif)] text-lg leading-snug font-bold group-hover:text-mustard">{e.title.split(' — ')[0]}</span>
+                      <span class="mt-0.5 line-clamp-1 text-sm opacity-70">{e.title.split(' — ')[1] || e.subtitle}</span>
+                      {e.result.summary && <span class="mt-1.5 line-clamp-1 text-sm text-mustard">{e.result.summary}</span>}
+                    </span>
+                  </a>
+                </li>
+              );
+            })
           }
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 4. 프로젝트 -->
-  <section class="bg-paper-2/60 py-14 md:py-20 dark:bg-surface">
+  <!-- 4. 대회 순위 -->
+  <section class="bg-paper-2 py-12 text-ink md:py-16 dark:bg-surface dark:text-fg" data-cat="competition">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="display text-[clamp(2rem,4.5vw,3rem)]" data-split>프로젝트</h2>
-        <a href={catUrl(catById.project)} class="text-sm text-muted underline-offset-4 hover:text-flame hover:underline">프로젝트 {projects.length}건</a>
+        <h2 class="display text-[clamp(2rem,4.5vw,3rem)]" data-split>대회 순위</h2>
+        <a href={catUrl(catById.competition)} class="chip">대회·수상 전체</a>
       </div>
-      <div class="grid gap-4 md:grid-cols-3 md:grid-rows-2" data-reveal-group>
+      <RankChart stack={false} />
+    </div>
+  </section>
+
+  <!-- 5. 분류별 기록: 비어 있는 분류도 칸 표시 -->
+  <section class="-mb-16 bg-ink py-12 text-paper md:py-16">
+    <div class="wrap">
+      <h2 class="display mb-6 text-[clamp(2rem,4.5vw,3rem)]" data-split>분류별 기록</h2>
+      <ul class="grid grid-cols-2 gap-2.5 lg:grid-cols-3" data-reveal-group>
         {
-          projects.slice(0, 3).map((e, i) => {
-            const cv = cover(e);
+          categories.map((c) => {
+            const list = byCategory(c.id);
             return (
-              <a href={expUrl(e)} data-cat={e.category} class:list={['group relative flex overflow-hidden rounded-2xl ring-1 ring-line', i === 0 ? 'min-h-72 md:col-span-2 md:row-span-2' : 'min-h-40 bg-bg']}>
-                {i === 0 && cv?.image && (
-                  <Image src={cv.image} alt={cv.media.alt} widths={[700, 1200]} sizes="(min-width: 768px) 66vw, 100vw" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                )}
-                <span class:list={['relative mt-auto flex w-full flex-col gap-1 p-5', i === 0 && cv?.image && 'bg-gradient-to-t from-ink/90 via-ink/60 to-transparent pt-16 text-paper']}>
-                  <span class:list={['text-xs', i === 0 && cv?.image ? 'text-paper/75' : 'text-muted']}>{[STATUS_LABEL[e.status], e.tags.slice(0, 3).join(' · ')].join(' · ')}</span>
-                  <span class:list={['font-[family-name:var(--font-ko-serif)] font-bold', i === 0 ? 'text-3xl' : 'text-2xl']}>{e.title}</span>
-                  {e.subtitle && <span class:list={['text-sm', i === 0 && cv?.image ? 'text-paper/85' : 'text-muted']}>{e.subtitle}</span>}
-                </span>
-                {i > 0 && <Star class="absolute top-5 right-5 size-5 text-[var(--cat)] transition-transform duration-500 group-hover:rotate-90" />}
-              </a>
+              <li data-cat={c.id}>
+                <a href={catUrl(c)} class="group flex h-full flex-col gap-1.5 rounded-xl border border-paper/12 px-4 py-3.5 transition-colors hover:border-mustard/70 hover:bg-paper/5">
+                  <span class="flex items-center justify-between gap-3">
+                    <span class="flex min-w-0 items-center gap-2">
+                      <span class="size-2 shrink-0 rounded-full bg-[var(--cat)]" />
+                      <span class="truncate font-[family-name:var(--font-ko-serif)] text-lg font-bold group-hover:text-mustard">{c.label}</span>
+                    </span>
+                    <span class="num text-2xl text-paper/85">{list.length}</span>
+                  </span>
+                  {list.length ? (
+                    <span class="truncate text-xs text-paper/60">{list.slice(0, 2).map((e) => e.title.split(' — ')[0]).join(' · ')}</span>
+                  ) : (
+                    <span class="text-xs text-paper/45">{c.id === 'reading' ? '책 기록 자리' : '기록 자리'}</span>
+                  )}
+                </a>
+              </li>
             );
           })
         }
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 연구 · 활동 -->
-  <section class="wrap grid gap-12 py-14 md:grid-cols-2 md:gap-16 md:py-20">
-    <div>
-      <div class="mb-5 flex items-end justify-between gap-4">
-        <h2 class="display text-[clamp(1.8rem,3.5vw,2.4rem)]">연구·논문</h2>
-        <a href={catUrl(catById.research)} class="text-sm text-muted hover:text-flame">{research.length}건</a>
-      </div>
-      <ul class="border-t border-line">
-        {
-          research.map((e) => (
-            <li data-cat={e.category}>
-              <a href={expUrl(e)} class="group flex items-start justify-between gap-4 border-b border-line py-3.5">
-                <span class="min-w-0">
-                  <span class="block font-semibold leading-snug group-hover:text-flame">{detail(e.title) || e.title}</span>
-                  <span class="mt-0.5 block text-sm text-muted">{[detail(e.title) ? short(e.title) : e.subtitle, formatPeriod(e.period)].filter(Boolean).join(' · ')}</span>
-                </span>
-                {e.result.summary && <span class="shrink-0 rounded-full border border-[var(--cat)] px-2.5 py-0.5 text-xs text-[var(--cat)]">{e.result.summary.split(',')[0]}</span>}
-              </a>
-            </li>
-          ))
-        }
       </ul>
-    </div>
-    <div>
-      <div class="mb-5 flex items-end justify-between gap-4">
-        <h2 class="display text-[clamp(1.8rem,3.5vw,2.4rem)]">활동</h2>
-        <a href={catUrl(catById.activity)} class="text-sm text-muted hover:text-flame">{activities.length}건</a>
-      </div>
-      <ul class="border-t border-line">
-        {
-          activities.map((e) => (
-            <li data-cat={e.category}>
-              <a href={expUrl(e)} class="group flex items-start justify-between gap-4 border-b border-line py-3.5">
-                <span class="min-w-0">
-                  <span class="block font-semibold leading-snug group-hover:text-flame">{e.title}</span>
-                  <span class="mt-0.5 block text-sm text-muted">{[e.team, formatPeriod(e.period)].filter(Boolean).join(' · ') || '세부 내용 미작성'}</span>
-                </span>
-                {e.result.summary && <span class="shrink-0 text-sm text-muted">{e.result.summary}</span>}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- 6. 그 외 기록: 비어 있어도 칸 -->
-  <section class="-mb-16 bg-ink py-14 text-paper md:py-16">
-    <div class="wrap">
-    <h2 class="display mb-6 text-[clamp(1.8rem,3.5vw,2.4rem)]" data-split>그 외 기록</h2>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
-      {
-        more.map(({ c, list }) => (
-          <a href={catUrl(c)} data-cat={c.id} class="group flex min-h-48 flex-col rounded-2xl p-5 ring-1 ring-paper/15 transition-colors hover:bg-paper/5 hover:ring-mustard">
-            <span class="flex items-baseline justify-between">
-              <span class="font-[family-name:var(--font-ko-serif)] text-xl font-bold group-hover:text-mustard">{c.label}</span>
-              <span class="num text-2xl text-paper/90">{list.length}</span>
-            </span>
-            {c.id === 'study' && terms.length > 0 ? (
-              <span class="mt-auto flex h-20 items-end gap-2 pt-4" aria-label="학기별 평점">
-                {terms.map((t: any) => (
-                  <span class="flex flex-1 flex-col items-center gap-1">
-                    <span class="text-[0.7rem] font-semibold">{t.gpa}</span>
-                    <span class="w-full rounded-t bg-mustard" style={`height:${(t.gpa - 3.9) * 80}px`} />
-                    <span class="text-[0.65rem] opacity-60">{t.term}</span>
-                  </span>
-                ))}
-              </span>
-            ) : list.length > 0 ? (
-              <ul class="mt-3 grid gap-1 text-sm">
-                {list.slice(0, 3).map((e) => (
-                  <li class="truncate">· {short(e.title)}</li>
-                ))}
-                <li class="empty-slot mt-1 min-h-0 border-paper/25 py-2 text-xs text-paper/60">다음 기록 자리</li>
-              </ul>
-            ) : (
-              <span class="mt-3 grid flex-1 gap-2">
-                <span class="empty-slot min-h-0 border-paper/25 py-2 text-xs text-paper/60">{c.id === 'reading' ? '책 기록 자리' : '기록 자리'}</span>
-                <span class="empty-slot min-h-0 border-paper/25 py-2 text-xs text-paper/60">{c.id === 'reading' ? '책 기록 자리' : '기록 자리'}</span>
-              </span>
-            )}
-          </a>
-        ))
-      }
-    </div>
     </div>
   </section>
 </Base>

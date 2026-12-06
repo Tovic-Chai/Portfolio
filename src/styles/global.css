@@ -23,12 +23,11 @@
   --color-paper-2: #e9dfca;
   --color-forest: #2d4a37;
   --color-forest-deep: #1f3528;
-  --color-mustard: #f4b323;
-  --color-flame: #e8572a;
+  --color-mustard: #d8a849;
+  --color-flame: #c4623d;
   --color-ink: #1a1a17;
-  --color-signal: #2e6fc0;
-  --color-mist: #d7e5f5;
-  --color-navy: #16336e;
+  --color-ochre: #8b5e34; /* 학습·과제·독서 */
+  --color-sienna: #b4532a; /* 여행 */
 
   /* 의미 색 (테마에 따라 변경) */
   --color-bg: var(--bg);
@@ -50,7 +49,7 @@
   --surface: #faf6ec;
   --block: #2d4a37; /* 색 블록 섹션 배경 */
   --block-fg: #f3ecdd;
-  --cat: #e8572a;
+  --cat: #c4623d;
   --cat-ink: #f3ecdd; /* 강조색 위 글자색 */
   color-scheme: light;
 }
@@ -67,16 +66,16 @@
 }
 
 /* 카테고리별 강조색 */
-[data-cat='competition'] { --cat: #e8572a; }
-[data-cat='research'] { --cat: #2e6fc0; }
-[data-cat='project'] { --cat: #f4b323; --cat-ink: #1a1a17; }
-[data-cat='study'], [data-cat='assignment'], [data-cat='reading'] { --cat: #2d4a37; }
-[data-cat='travel'] { --cat: #16336e; }
-[data-cat='special'] { --cat: #e8572a; }
+[data-cat='competition'] { --cat: #c4623d; }
+[data-cat='research'] { --cat: #557a46; }
+[data-cat='project'] { --cat: #d8a849; --cat-ink: #1a1a17; }
+[data-cat='study'], [data-cat='assignment'], [data-cat='reading'] { --cat: #8b5e34; }
+[data-cat='travel'] { --cat: #b4532a; }
+[data-cat='special'] { --cat: #c4623d; }
 [data-cat='activity'] { --cat: #1a1a17; }
-:root[data-theme='dark'] [data-cat='research'] { --cat: #6fa4ea; }
-:root[data-theme='dark'] [data-cat='travel'] { --cat: #8fb4ec; }
-:root[data-theme='dark'] :is([data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat: #8fbf9d; }
+:root[data-theme='dark'] [data-cat='research'] { --cat: #8fbf9d; }
+:root[data-theme='dark'] [data-cat='travel'] { --cat: #f0a27a; }
+:root[data-theme='dark'] :is([data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat: #d9b48a; }
 :root[data-theme='dark'] [data-cat='activity'] { --cat: #efe7d6; --cat-ink: #1a1a17; }
 :root[data-theme='dark'] :is([data-cat='research'], [data-cat='travel'], [data-cat='study'], [data-cat='assignment'], [data-cat='reading']) { --cat-ink: #1a1a17; }
 

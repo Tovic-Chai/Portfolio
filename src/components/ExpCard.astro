@@ -36,11 +36,11 @@ const year = (e.period.start || e.period.end).slice(0, 7).replace('-', '.');
 {
   variant === 'tile' && (
     <a href={expUrl(e)} data-cat={e.category} class="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-line transition-shadow hover:ring-[var(--cat)]">
-      <div class="relative aspect-[16/10] overflow-hidden bg-[var(--cat)]">
+      <div class:list={['relative overflow-hidden', c?.image ? 'aspect-[16/10]' : 'aspect-[16/7] bg-paper-2 dark:bg-surface']}>
         {c?.image ? (
           <Image src={c.image} alt={c.media.alt} widths={[480, 800]} sizes="(min-width: 768px) 33vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
-          <div class="flex size-full items-end p-5 text-[var(--cat-ink)]">
+          <div class="flex size-full items-end justify-between border-t-4 border-[var(--cat)] p-5 text-[var(--cat)]">
             <span class="display-en text-5xl opacity-30">{e.title.slice(0, 1)}</span>
           </div>
         )}
